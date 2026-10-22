@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="100%" height="100%" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="sh2" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.1"/>
+    </filter>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="820" fill="url(#bg2)"/>
+
+  <!-- Title -->
+  <text x="600" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">
+    End-to-End System Architecture &amp; 7-Step Encrypted Protocol Flow
+  </text>
+  <text x="600" y="62" text-anchor="middle" font-size="13.5" fill="#475569">
+    Threat Model: Semi-Honest Parties (Untrusted Server &amp; up to t−1 Colluding Committee Members) · Output: Strictly 1 Bit
+  </text>
+
+  <!-- PHASE 1: HOSPITALS & KEYGEN (STEPS 1, 2, 3) -->
+  <g filter="url(#sh2)">
+    <rect x="30" y="85" width="350" height="620" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="30" y="85" width="350" height="44" rx="12" fill="#dbeafe"/>
+    <text x="205" y="113" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e40af">
+      PHASE I: HOSPITALS &amp; SETUP (Steps 1–3)
+    </text>
+
+    <!-- Step 1 -->
+    <rect x="48" y="145" width="314" height="145" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="62" y="168" font-size="13.5" font-weight="700" fill="#1d4ed8">Step 1: Collective Key Generation (CKG)</text>
+    <text x="62" y="190" font-size="12" fill="#1e293b">• Committee of n hospitals (H₁, H₂, H₃).</text>
+    <text x="62" y="208" font-size="12" fill="#1e293b">• Each Hᵢ holds ONLY secret share sᵢ ∈ R_q.</text>
+    <text x="62" y="226" font-size="12" fill="#1e293b">• Joint Public Key: pk = (∑ pᵢ, a) ∈ R_q².</text>
+    <text x="62" y="244" font-size="12" font-weight="600" fill="#1e40af">• No single party can decrypt alone.</text>
+    <rect x="62" y="254" width="285" height="24" rx="4" fill="#dbeafe"/>
+    <text x="204" y="270" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">H₁ (s₁)  |  H₂ (s₂)  |  H₃ (s₃)  →  Joint pk</text>
+
+    <!-- Step 2 -->
+    <rect x="48" y="308" width="314" height="175" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="62" y="331" font-size="13.5" font-weight="700" fill="#1d4ed8">Step 2: Hospital Vector SIMD Encryption</text>
+    <text x="62" y="353" font-size="12" fill="#1e293b">• Rare variants (MAF &lt; 1%) mapped to 0/1:</text>
+    <text x="74" y="371" font-size="12" font-family="Consolas, monospace" fill="#0f172a">b = (0, 1, 0, 0, 1, ..., 0) ∈ {0,1}^m</text>
+    <text x="62" y="391" font-size="12" fill="#1e293b">• Active variant count (norm): |b| = ∑ b_k</text>
+    <text x="62" y="409" font-size="12" fill="#1e293b">• Encrypted with BFV / BGV under pk:</text>
+    <text x="74" y="427" font-size="12" font-weight="600" fill="#1d4ed8">Many positions packed into 1 ciphertext</text>
+    <text x="74" y="445" font-size="12" font-family="Consolas, monospace" fill="#0f172a">ct_b = Enc_pk(b),  ct_|b| = Enc_pk(|b|)</text>
+
+    <!-- Step 3 -->
+    <rect x="48" y="501" width="314" height="182" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="62" y="524" font-size="13.5" font-weight="700" fill="#15803d">Step 3: Clinician Query Encryption</text>
+    <text x="62" y="546" font-size="12" fill="#1e293b">• Clinician has undiagnosed query patient a:</text>
+    <text x="74" y="564" font-size="12" font-family="Consolas, monospace" fill="#0f172a">a = (0, 1, 1, 0, 1, ..., 0) ∈ {0,1}^m</text>
+    <text x="62" y="584" font-size="12" fill="#1e293b">• Computes query norm |a| = ∑ a_k</text>
+    <text x="62" y="602" font-size="12" fill="#1e293b">• Encrypts query under the SAME joint key pk:</text>
+    <text x="74" y="622" font-size="12" font-family="Consolas, monospace" fill="#166534">ct_a = Enc_pk(a),  ct_|a| = Enc_pk(|a|)</text>
+    <text x="62" y="646" font-size="12" fill="#15803d">• Sends (ct_a, ct_|a|) to server for matching.</text>
+  </g>
+
+  <!-- PHASE 2: UNTRUSTED CLOUD SERVER (STEP 4) -->
+  <g filter="url(#sh2)">
+    <rect x="425" y="85" width="350" height="620" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <rect x="425" y="85" width="350" height="44" rx="12" fill="#ccfbf1"/>
+    <text x="600" y="113" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f766e">
+      PHASE II: UNTRUSTED SERVER (Step 4)
+    </text>
+
+    <!-- Step 4A: Inner Product -->
+    <rect x="443" y="145" width="314" height="235" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+    <text x="457" y="168" font-size="13.5" font-weight="700" fill="#0f766e">Step 4a: Homomorphic Inner Product (ip)</text>
+    <text x="457" y="192" font-size="12" fill="#1e293b">1. Slot-by-Slot Ciphertext Multiplication:</text>
+    <rect x="457" y="202" width="286" height="30" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+    <text x="600" y="222" text-anchor="middle" font-size="12.5" font-family="Consolas, monospace" font-weight="700" fill="#0f766e">
+      ct_prod = EvalMult(ct_a, ct_b)
+    </text>
+    <text x="457" y="252" font-size="12" fill="#1e293b">2. Sum Slots via log₂(m) Rotations:</text>
+    <rect x="457" y="262" width="286" height="48" rx="5" fill="#ffffff" stroke="#99f6e4"/>
+    <text x="600" y="282" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#0f172a">
+      for i = 0 to log₂(m) − 1:
+    </text>
+    <text x="600" y="300" text-anchor="middle" font-size="12" font-family="Consolas, monospace" font-weight="700" fill="#0f766e">
+      ct_ip ← ct_ip + Rotate(ct_ip, 2^i)
+    </text>
+    <text x="457" y="332" font-size="12" fill="#1e293b">• Result: Encrypted shared rare variants</text>
+    <text x="469" y="350" font-size="12.5" font-weight="700" fill="#0f766e">ip = ⟨a, b⟩ = ∑ a_k · b_k  (Depth = 1)</text>
+
+    <!-- Step 4B: Division-Free Jaccard Score Offset -->
+    <rect x="443" y="400" width="314" height="283" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+    <text x="457" y="424" font-size="13.5" font-weight="700" fill="#b45309">Step 4b: Division-Free Score Offset (d)</text>
+    <text x="457" y="446" font-size="12" fill="#1e293b">• Standard Jaccard requires division (impossible</text>
+    <text x="469" y="463" font-size="12" fill="#1e293b">directly in BFV integer ring Z_t):</text>
+    <rect x="457" y="474" width="286" height="36" rx="5" fill="#ffffff" stroke="#fde68a"/>
+    <text x="600" y="497" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">
+      J(a,b) = ip / (|a| + |b| − ip) ≥ p / q
+    </text>
+    <text x="457" y="530" font-size="12" fill="#1e293b">• Cross-multiply to eliminate division:</text>
+    <rect x="457" y="540" width="286" height="42" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="600" y="566" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350f">
+      d = (p + q)·ip − p·(|a| + |b|) ≥ 0
+    </text>
+    <text x="457" y="604" font-size="12" fill="#1e293b">• Server computes linear combination:</text>
+    <text x="469" y="624" font-size="12" font-family="Consolas, monospace" font-weight="700" fill="#b45309">
+      ct_d = (p+q)·ct_ip − p·(ct_|a| + ct_|b|)
+    </text>
+    <text x="457" y="650" font-size="12" font-weight="600" fill="#0f766e">✓ Multiplicative Depth stays strictly 1!</text>
+    <text x="457" y="668" font-size="12" fill="#475569">✓ Server learns ZERO information about ip or d.</text>
+  </g>
+
+  <!-- PHASE 3: COMMITTEE COMPARISON & 1-BIT RELEASE (STEPS 5, 6, 7) -->
+  <g filter="url(#sh2)">
+    <rect x="820" y="85" width="350" height="620" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="820" y="85" width="350" height="44" rx="12" fill="#ede9fe"/>
+    <text x="995" y="113" text-anchor="middle" font-size="15.5" font-weight="700" fill="#5b21b6">
+      PHASE III: 1-BIT DECISION (Steps 5–7)
+    </text>
+
+    <!-- Step 5 -->
+    <rect x="838" y="145" width="314" height="205" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="852" y="168" font-size="13.5" font-weight="700" fill="#6d28d9">Step 5: Compare d ≥ 0 (1 Encrypted Bit)</text>
+    <text x="852" y="190" font-size="12" fill="#1e293b">• Challenge: Decrypting ct_d directly leaks the</text>
+    <text x="864" y="207" font-size="12" fill="#1e293b">exact score margin d; pure FHE sign is slow.</text>
+    <text x="852" y="229" font-size="12" font-weight="700" fill="#5b21b6">• Mitigation / Hybrid FHE-to-MPC Design:</text>
+    <text x="864" y="248" font-size="12" fill="#1e293b">1. Committee converts ct_d into additive</text>
+    <text x="876" y="265" font-size="12" fill="#1e293b">secret shares [d]ᵢ ∈ Z_t (no plaintext d).</text>
+    <text x="864" y="284" font-size="12" fill="#1e293b">2. Lightweight MPC comparison (MP-SPDZ)</text>
+    <text x="876" y="301" font-size="12" fill="#1e293b">evaluates boolean bit: b = ([d] ≥ 0).</text>
+    <text x="852" y="325" font-size="11.5" font-style="italic" fill="#4c1d95">Benchmarked head-to-head as part of RQ1.</text>
+
+    <!-- Step 6 -->
+    <rect x="838" y="368" width="314" height="165" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="852" y="391" font-size="13.5" font-weight="700" fill="#6d28d9">Step 6: t-of-n Threshold Decryption</text>
+    <text x="852" y="413" font-size="12" fill="#1e293b">• At least t committee hospitals participate.</text>
+    <text x="852" y="432" font-size="12" fill="#1e293b">• Each member adds Noise Flooding first:</text>
+    <text x="864" y="452" font-size="12" font-family="Consolas, monospace" font-weight="700" fill="#5b21b6">
+      hᵢ = c₁·sᵢ + e_flood,i  (σ_flood ≥ 2^40)
+    </text>
+    <text x="852" y="474" font-size="12" fill="#1e293b">• Protects secret key shares sᵢ from leakage.</text>
+    <rect x="852" y="486" width="286" height="32" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="995" y="507" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">
+      Output: Strictly 1 Bit b ∈ {0, 1}
+    </text>
+
+    <!-- Step 7 -->
+    <rect x="838" y="550" width="314" height="133" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="852" y="573" font-size="13.5" font-weight="700" fill="#b91c1c">Step 7: Per-Clinician Query Budget (B)</text>
+    <text x="852" y="595" font-size="12" fill="#1e293b">• Each answer releases ≤ 1 bit of entropy.</text>
+    <text x="852" y="614" font-size="12" fill="#1e293b">• Enforces maximum query budget B per</text>
+    <text x="864" y="631" font-size="12" fill="#1e293b">clinician to block Beacon / repeated-query</text>
+    <text x="864" y="648" font-size="12" fill="#1e293b">patient reconstruction (studied in RQ2).</text>
+  </g>
+
+  <!-- Connecting Arrows Between Phases -->
+  <line x1="380" y1="395" x2="420" y2="395" stroke="#2563eb" stroke-width="3" marker-end="url(#arrBlue)"/>
+  <line x1="380" y1="590" x2="420" y2="590" stroke="#0d9488" stroke-width="3" marker-end="url(#arrTeal)"/>
+  <line x1="775" y1="530" x2="815" y2="250" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrPurple)"/>
+
+  <!-- Bottom Summary Banner -->
+  <rect x="30" y="725" width="1140" height="72" rx="10" fill="#1e293b"/>
+  <text x="600" y="753" text-anchor="middle" font-size="14.5" font-weight="700" fill="#f8fafc">
+    Key Design Guarantee: The untrusted server never sees plaintext genomes or scores; the clinician receives ONLY b ∈ {0, 1}.
+  </text>
+  <text x="600" y="777" text-anchor="middle" font-size="13" fill="#94a3b8">
+    Tools: OpenFHE (Python 3.12 / C++) for Joint-Key BFV &amp; Noise-Flooded Decryption  |  TenSEAL (Single-Key)  |  MP-SPDZ (MPC Baseline)  |  Lattigo (Go Fallback)
+  </text>
+</svg>
