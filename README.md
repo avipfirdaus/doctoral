@@ -1,33 +1,33 @@
 # Encrypted Similar-Patient Search for Rare Disease
 
 **PhD Research Project** · *Graduate School of Environmental, Life, Natural Science and Technology, Okayama University*  
-**Researcher:** @avip  
-**Start Date:** October 2026  
+**Researcher:** `@avip`  
+**Start Date:** October 2026 (36-Month Doctoral Program)
 
 ---
 
 ## 1. Research Overview & Clinical Background
-This research builds a privacy-preserving similar-patient search system for rare genetic diseases across multiple hospitals. Participating hospitals keep patient genomes encrypted under a collective public key, a committee of hospitals jointly decrypts **only a 1-bit answer (`1 = Similar`, `0 = Not Similar`)**, and this work empirically measures both the computational cost and the information leakage of doing so.
+This research builds a privacy-preserving similar-patient search system for rare genetic diseases across multiple hospitals. Participating hospitals keep patient genomes encrypted under a collective public key ($pk$ generated via Distributed Key Generation with no central Key Authority), an untrusted cloud server evaluates division-free Jaccard similarity homomorphically at **Multiplicative Depth = 1**, and the hospital committee jointly extracts **only a 1-bit Boolean answer (`1 = Similar`, `0 = Not Similar`)** via noise-flooded decryption-to-shares and lightweight MPC (`edaBits`).
 
 - **Why Rare Disease Needs Multi-Hospital Search:** Rare-disease patients are geographically scattered across institutions; a single hospital typically holds too few cases ($0$–$2$) to establish statistical power or confirm a diagnosis.
-- **Why Genomic Privacy is Critical:** Human genomes are permanent and uniquely identifying (affecting biological relatives as well). Prior work on Genomic Beacons (**Shringarpure & Bustamante, *AJHG* 2015**; **von Thenen et al., *Bioinformatics* 2019**) demonstrated that even simple *Yes/No* per-variant answers allow patient re-identification in as few as **5 queries** when exploiting Linkage Disequilibrium (LD).
-- **Claimed Novelty:** Application to rare-disease similarity search and rigorous empirical evidence (head-to-head cost benchmark against MPC/MP-SPDZ and formal repeated-query leakage analysis), *not* inventing a new cryptographic primitive.
+- **Why Genomic Privacy is Critical:** Human genomes are permanent and uniquely identifying (affecting biological relatives as well). Prior work on Genomic Beacons (**Shringarpure & Bustamante, *AJHG* 2015**; **von Thenen et al., *Bioinformatics* 2019**; **Ayoz et al., *PoPETs* 2021**; **Saleem, Cicek, & Sav, *Bioinformatics* 2025, `btaf273`**) demonstrated that continuous similarity scores or unbudgeted queries allow patient re-identification and genome reconstruction via Linkage Disequilibrium (LD).
+- **Claimed Novelty:** Co-design of **Depth-1 Division-Free Jaccard Cross-Multiplication in SIMD Integer FHE (BFV/BGV)** with **Single-Scalar Hybrid FHE-to-MPC 1-Bit Extraction**, backed by head-to-head empirical benchmarks against pure MPC (`MP-SPDZ`) across LAN/WAN and calibrated **Fano's Inequality** leakage bounds under a per-clinician **Query Budget $B$**.
 
 ---
 
-## 2. Breakdown of the 3 Core Reference Journals & Research Gap
+## 2. Breakdown of the Core Reference Journals & Research Gap
 
 ![Literature Breakdown & Research Gap](figures/1_literature_gap_positioning.svg)
 
-1. **PRISM — *Akkaya, Erdoğmuş, & Akgün (Bioinformatics, Oct 2025)***
-   - **Contribution:** Implements Threshold BFV in OpenFHE with Distributed Key Generation (DKG, no trusted dealer) and `ADD-IN` linear encoding ($17\times$–$22\times$ speedup over `MUL-IN`) for rare disease variant filtering.
-   - **Gap:** Restricted to **Mendelian Family Trio filtering** (Proband, Mother, Father). Cannot compute cross-patient similarity metrics (Jaccard) across unrelated individuals or output a 1-bit threshold comparison.
-2. **FAMHE — *Froelicher et al. (Nature Communications, 2021)* & *Geva et al. (PNAS, 2023)***
+1. **PRISM — *Akkaya, Erdoğmuş, & Akgün (Bioinformatics, Vol. 41, Issue 10, Oct 2025, `btaf468`, doi:10.1093/bioinformatics/btaf468)***
+   - **Contribution:** Implements Threshold BFV in OpenFHE with Distributed Key Generation (DKG, no trusted dealer) and `MUL-IN` / `ADD-IN` encodings ($17\times$–$22\times$ speedup) for rare disease variant filtering.
+   - **Verified Full-Text Gap:** Engineered for **locus-by-locus Mendelian inheritance filtering (`recessive`, `dominant`, and `*de novo*` across family trios and affected/unaffected cohorts)**—checking whether the *exact same single variant locus* is shared across affected individuals and absent in unaffected controls. Cannot compute pairwise multi-locus set similarity (Jaccard $J(\mathbf{q}, \mathbf{x}_i) \ge a/b$) across unrelated patients or evaluate an FHE-to-MPC 1-bit comparison gate.
+2. **FAMHE — *Froelicher et al. (Nature Communications, 2021, 12, 5910)* & *Geva et al. (PNAS, Vol. 120, No. 33, `e2304415120`, Aug 2023)***
    - **Contribution:** Establishes multi-hospital Collective Key Generation (CKG), Collective Key Switching (CKS), and noise-flooded threshold decryption ($\sigma_{\text{flood}} \ge 2^{40} \cdot \sigma_{\text{RLWE}}$ via the Smudging Lemma) in Lattigo and OpenFHE.
    - **Gap:** Designed for **macro-level cohort statistics** (Kaplan-Meier survival curves, Cox regression, GWAS). Does not address individual rare-variant similarity search or division-free 1-bit decision isolation.
-3. **Gong et al. — *(IEEE Transactions on Dependable and Secure Computing / TDSC, Nov–Dec 2025)***
-   - **Contribution:** Achieves sublinear $O(\log M)$ sequence similarity queries over encrypted genomes using Searchable Symmetric Encryption (SSE) and a hierarchical **GE-Tree** index on a single cloud server.
-   - **Gap:** Relies on a **single-owner symmetric key** (unsuitable for mutually distrustful hospitals) and suffers from **high information leakage** (leaks search patterns, tree traversal access patterns, and distance scores).
+3. **PGSSQ — *Gong et al. (IEEE TDSC, Vol. 22, Issue 6, pp. 6058–6073, Nov–Dec 2025)* & *Namazi et al. (Bioinformatics, Vol. 41, Issue 3, Mar 2025, `btae754`)***
+   - **Contribution:** Gong et al. achieve sublinear $\mathcal{O}(\log N)$ similarity queries via SSE + **GE-Tree**; Namazi et al. introduce Multi-Key FHE across independent hospital keys.
+   - **Gap:** Gong et al. rely on a **single-owner symmetric key** and leak search/access patterns and distance scores; Namazi et al. suffer from multi-key ciphertext/relinearization expansion and output raw distance values.
 
 ---
 
@@ -35,12 +35,12 @@ This research builds a privacy-preserving similar-patient search system for rare
 
 ![How BFV Works on Genomic Data](figures/4_genomic_to_fhe_visual_guide.svg)
 
-1. **VCF to Binary Vector (`0/1`):** Biallelic SNPs are filtered from VCF files and mapped to binary vectors $a, b \in \{0,1\}^m$ (`1` = carrier `0/1` or `1/1`, `0` = normal reference `0/0`), with active variant counts $|a| = \sum a_k$ and $|b| = \sum b_k$.
-2. **BFV SIMD Slot Packing (`N = 8,192`):** Instead of encrypting each variant separately, all $m = 4,096$ binary variant positions of a patient are packed into a **single BFV polynomial ciphertext** ($\approx 422\text{ KB}$).
-3. **Encrypted Inner Product (`ip = ⟨a, b⟩`):** The server multiplies ciphertexts slot-by-slot (`ct_a × ct_b`, keeping `1` only where both patients carry the mutation) and sums the slots using $\log_2(m) = 12$ Galois rotations so Slot 0 holds the exact shared mutation count $ip$.
-4. **Division-Free Jaccard Offset & 1-Bit Decision:**
-   $$J(a,b) = \frac{ip}{|a| + |b| - ip} \ge \frac{p}{q} \iff d = (p+q)\,ip - p\,(|a|+|b|) \ge 0$$
-   The hospital committee jointly decrypts **only the 1-bit boolean answer** $b = (d \ge 0) \in \{0,1\}$.
+1. **VCF to Sparse Binary Vector (`0/1`):** Rare biallelic SNPs ($\text{MAF}_{\text{ref}} < 1\%$) are filtered from VCF files and mapped to binary carrier vectors $\mathbf{q}, \mathbf{x}_i \in \{0,1\}^L$ (`1` = carrier `0/1` or `1/1`, `0` = normal reference `0/0`), with pre-computed active variant counts $|\mathbf{q}| = \sum q_j$ and $|\mathbf{x}_i| = \sum x_{i,j}$.
+2. **BFV SIMD Slot Packing (`n = 8,192`):** All $L \in \{4096, 8192\}$ binary variant positions of a patient are packed into a **single BFV polynomial ciphertext** ($\approx 422\text{ KB}$).
+3. **Encrypted Inner Product (`⟨q, x_i⟩`):** The server multiplies ciphertexts slot-by-slot (`ct_q × ct_x`) and sums the slots using $\log_2(4096)=12$ Galois column rotations (plus $1$ row-swap rotation for $L=8192$) so Slot 0 holds the exact shared mutation count $\langle \mathbf{q}, \mathbf{x}_i \rangle$.
+4. **Division-Free Jaccard Offset & Hybrid 1-Bit Decision:**
+   $$J(\mathbf{q}, \mathbf{x}_i) = \frac{\langle \mathbf{q}, \mathbf{x}_i \rangle}{|\mathbf{q}| + |\mathbf{x}_i| - \langle \mathbf{q}, \mathbf{x}_i \rangle} \ge \frac{a}{b} \iff Z_i = (a+b)\,\langle \mathbf{q}, \mathbf{x}_i \rangle - a\,(|\mathbf{q}|+|\mathbf{x}_i|) \ge 0$$
+   The hospital committee converts $\llbracket Z_i \rrbracket$ to additive secret shares via noise-flooded PCKS and extracts **only the 1-bit Boolean answer** $b_i = \mathbb{I}(Z_i \ge 0) \in \{0,1\}$ (or cohort disjunction $B_{\text{OR}} = \bigvee_i b_i \in \{0,1\}$) in `MP-SPDZ`.
 
 ---
 
@@ -50,28 +50,27 @@ This research builds a privacy-preserving similar-patient search system for rare
 
 ---
 
-## 5. Dataset Strategy (1000 Genomes JPT + Japanese Ecosystem) & Preliminary Results
+## 5. Dataset Strategy (1000 Genomes JPT + Japanese Ecosystem) & Exploratory Baseline
 
 ![Dataset Strategy & Evaluation Plan](figures/3_dataset_and_experimental_plan.svg)
 
 ### Public Japanese Cohort & Database Mapping
-- **1000 Genomes JPT (104 Japanese Individuals, Tokyo — Chr 22):** Open VCF dataset used for technical testing and single-population ancestry control.
-- **jMorp / ToMMo (54KJPN):** Japanese population allele frequency reference (local equivalent of `gnomAD`).
+- **1000 Genomes JPT ($N=104$ Japanese Individuals, Tokyo — Chr 22):** Open VCF dataset used for technical testing and single-population ancestry control.
+- **jMorp / ToMMo (54KJPN):** Japanese population allele frequency reference (local equivalent of `gnomAD`, used to define $\text{MAF}_{\text{ref}} < 1\%$).
 - **MGeND:** Japanese clinical pathogenic variant repository (local equivalent of `ClinVar`).
 - **IRUD (Initiative on Rare and Undiagnosed Diseases):** Japan's national rare-disease diagnostic network, where **Okayama University Hospital is an official clinical hub** (target for future IRB-approved real data).
 
-### Preliminary Single-Key BFV Exploration (104 JPT $\times$ 4,096 SNPs via TenSEAL)
-- **Correctness (S1 `ct×pt` & S2 `ct×ct`):** **100% exact agreement** across all 103 comparisons against plaintext.
-- **Key Generation Time:** `0.49 s` (`poly_modulus_degree = 8192`, `plain_modulus = 1,032,193`).
-- **Ciphertext Size per Patient:** `~422 KB` (for 4,096 packed SNPs).
-- **Encrypted Evaluation Time (`ct×ct`):** `102.2 ms / patient` (`10.52 s` total across 103 target individuals).
+### Pre-Repository Single-Key BFV Exploration vs. Current Pipeline
+- Prior to setting up this repository, an external exploratory test (`prep_jpt.py` + `demo_hamming_he.py` on $104$ JPT $\times 4,096$ common SNPs with $\text{MAF} \ge 5\%$ in TenSEAL) measured baseline single-key BFV arithmetic: `0.49 s` KeyGen, `~422 KB` ciphertext/patient, `102.2 ms/patient` (`ct×ct`), and `100%` arithmetic agreement.
+- **Important Methodological Upgrade:** That early exploration used common SNPs ($\text{MAF} \ge 5\%$), Hamming distance, and decrypted Top-5 scores. All current research in this repository upgrades to **rare variants ($\text{MAF}_{\text{ref}} < 1\%$)**, **Exact Division-Free Jaccard Offset $Z_i$**, and **Strict 1-Bit Release via Hybrid FHE-to-MPC**.
 
 ---
 
-## 6. Repository Contents
-- [`presentation_tuesday_oct20.md`](presentation_tuesday_oct20.md) — Complete 9-slide progress report presentation + English speaking script & Sensei-friendly explanations.
-- [`figures/1_literature_gap_positioning.svg`](figures/1_literature_gap_positioning.svg) — Visual breakdown of the 3 core reference papers and research gap.
-- [`figures/2_system_architecture_and_protocol_flow.svg`](figures/2_system_architecture_and_protocol_flow.svg) — Visual diagram of the 3-phase architecture and 7-step protocol flow.
-- [`figures/3_dataset_and_experimental_plan.svg`](figures/3_dataset_and_experimental_plan.svg) — Visual diagram of Step 0 Japanese JPT data pipeline and the 5-point evaluation plan.
-- [`figures/4_genomic_to_fhe_visual_guide.svg`](figures/4_genomic_to_fhe_visual_guide.svg) — Step-by-step concrete visual guide showing how BFV encryption works on genomic VCF vectors.
-- [`fhe_genomic_sandbox.py`](fhe_genomic_sandbox.py) — Python sandbox script verifying division-free Jaccard equivalence.
+## 6. Repository Contents (`C:\Users\ubvip\Documents\1 okadai\doctoral`)
+- [`CLAUDE.md`](CLAUDE.md) & [`AGENTS.md`](AGENTS.md) — Single source of truth and workspace synchronization rules for Claude Code & Antigravity.
+- [`MASTER_RESEARCH_PLAN_FOR_CLAUDE.md`](MASTER_RESEARCH_PLAN_FOR_CLAUDE.md) — Complete technical specification, 7-step protocol, and guardrails.
+- [`SLR_dan_Roadmap_PhD_3Tahun.md`](SLR_dan_Roadmap_PhD_3Tahun.md) & [`SLR_Research_Gap_Analysis.md`](SLR_Research_Gap_Analysis.md) — Comprehensive 2021–2026 Systematic Literature Review, 6 Research Gaps, verified DOIs, calibrated Fano bounds, and 36-Month PhD Publication Roadmap.
+- [`MODUL_BELAJAR_FROM_SCRATCH.md`](MODUL_BELAJAR_FROM_SCRATCH.md) — Zero-to-hero textbook with visual guides (`Genomic_Data_Funnel_From_3Billion_to_8192_FHE.png` and `figures/FHE_Genomic_Encryption_Pipeline.png`).
+- [`presentation_tuesday_oct20.md`](presentation_tuesday_oct20.md), [`Presentasi_PhD_Genomic_Search_3Tahun.pptx`](Presentasi_PhD_Genomic_Search_3Tahun.pptx), & [`PhD_Proposal_V2_Concise_English.pptx`](PhD_Proposal_V2_Concise_English.pptx) — Presentation decks and scripts.
+- [`fhe_genomic_sandbox.py`](fhe_genomic_sandbox.py) — Plaintext exact rational equivalence & statistical retrieval power sandbox (`fractions.Fraction`).
+- `claude_workspace/` — Dedicated workspace subfolder for Claude Code's experimental scripts (`scripts/`), outputs (`outputs/`), and figures (`figures/`).

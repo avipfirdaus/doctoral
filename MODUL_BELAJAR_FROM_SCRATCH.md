@@ -1,245 +1,150 @@
-# BUKU PANDUAN BELAJAR DARI NOL (ZERO-TO-HERO GUIDE)
-## Memahami Topik Disertasi: *"Privacy-Preserving Similar-Patient Search on Genomic Data"*
-*(Dirancang khusus untuk pembaca dengan dasar Kriptografi Klasik seperti AES & RSA yang baru pertama kali masuk ke bidang Genomik, FHE, dan MPC)*
+# MODUL BELAJAR DARI NOL (ZERO-TO-HERO):
+## Privacy-Preserving Similar-Patient Search on Genomic Data
+*(Disusun Khusus untuk Background Kriptografi Klasik [AES/RSA] menuju Genomic Security, FHE, MPC, LSH & ZKP — Tersinkronisasi Penuh dengan `CLAUDE.md`)*
+
+> **Daftar File Visual Pendukung di Folder Ini (`C:\Users\ubvip\Documents\1 okadai\doctoral`):**
+> 1. `Genomic_Data_Funnel_From_3Billion_to_8192_FHE.png` — Visualisasi penyaringan data DNA dari 3,08 miliar huruf hingga 8.192 slot vektor biner FHE (Kotak 1 & Kotak 2).
+> 2. `figures/FHE_Genomic_Encryption_Pipeline.png` — Visualisasi 7 langkah enkripsi dan komputasi kemiripan pasien di atas FHE (Kotak 1 s/d Kotak 7).
 
 ---
 
-## PETA KONSEP BESAR (BIG PICTURE DALAM 1 MENIT)
+# BAGIAN 0: BEDAH TUNTAS KOTAK 1 & KOTAK 2 (DARI 3 MILIAR HURUF DNA MENJADI VEKTOR BINER `0` DAN `1`)
+*(Rangkuman Utuh dari Seluruh Tanya-Jawab Fundamental Biologi & Struktur Data Genomik)*
 
-Bayangkan Anda sedang membangun **"Mesin Pencari Pasien Kembar Genetik Rahasia"** antar-rumah sakit:
-1. **Masalahnya:** Dokter di RS A punya pasien penyakit langka. Dokter ingin bertanya ke RS B: *"Apakah di RS B ada pasien yang mutasi DNA-nya mirip minimal 50% dengan pasien saya?"* Tapi hukum melarang RS A dan RS B memperlihatkan data DNA pasien.
-2. **Kenapa AES/RSA biasa tidak cukup?** Karena AES harus didekripsi dulu baru bisa dihitung kemiripannya. Jika didekripsi di server cloud, data DNA bocor ke pemilik server cloud.
-3. **Solusi Bertahap PhD Anda (3 Tahun):**
-   - **Tahun 1 (C1 & J1 Q1):** Menghitung kemiripan DNA dalam keadaan terenkripsi menggunakan **FHE (BFV/BGV)** dengan trik **Kali Silang (*Cross-Multiplication*)** agar tidak perlu operasi pembagian, lalu menggunakan **MPC** agar jawaban yang keluar **hanya 1 bit (`1` = Mirip, `0` = Tidak)** sehingga pencuri data tidak bisa menebak sisa DNA pasien.
-   - **Tahun 2 (C2 & J2 Q1):** Mempercepat pencarian untuk 100.000 pasien menggunakan **Laci Indeks Rahasia (*Oblivious LSH*)** dan menggabungkan banyak rumah sakit menggunakan **Kunci Bersama (*Multiparty FHE*)**.
-   - **Tahun 3 (Opsional J3 Q1):** Mencegah dokter curang yang memasukkan angka palsu menggunakan **Bukti Tanpa Membuka Rahasia (*Zero-Knowledge Proof* / ZKP)**.
+Sebelum masuk ke rumus kriptografi, bagian ini merangkum secara utuh dan berurutan seluruh jawaban atas pertanyaan mendasar mengenai bagaimana data biologis manusia yang sangat besar diubah menjadi deretan angka `0` dan `1` yang siap dienkripsi.
+
+![Diagram Penyaringan Data Genomik 3 Miliar ke 8192 Slot FHE](Genomic_Data_Funnel_From_3Billion_to_8192_FHE.png)
 
 ---
 
-## MODUL 1: Memahami Data Genomik dari Nol (DNA $\to$ SNP $\to$ VCF $\to$ Vektor Biner)
-
-Anda **tidak perlu** menjadi ahli biologi. Di mata ilmu komputer dan kriptografi, data genomik hanyalah **barisan angka `0` dan `1`**. Begini asal-usulnya secara urut:
-
-### 1.1 Apa itu DNA dan Sekuens Genom?
-- Tubuh manusia memiliki buku instruksi genetik (DNA) yang terdiri dari **3 miliar huruf** yang disusun dari 4 alfabet kimia: **`A`, `C`, `G`, `T`**.
-- Fakta mengejutkan: **99,9% dari 3 miliar huruf tersebut SAMA PERSIS** pada semua manusia di bumi!
-
-### 1.2 Apa itu SNP (*Single Nucleotide Polymorphism*)?
-- Karena 99,9% hurufnya sama, ilmuwan medis hanya peduli pada **0,1% lokasi titik huruf yang berbeda** antar-manusia.
-- Titik lokasi di mana satu huruf DNA bisa berbeda antar-orang disebut **SNP** (dibaca: *snip*).
-- Contoh di posisi ke-1000 pada Kromosom 22:
-  - Mayoritas manusia normal punya huruf **`C`** (disebut *Reference Allele*).
-  - Sebagian kecil orang mengalami mutasi menjadi huruf **`T`** (disebut *Variant / Alternate Allele*).
-
-### 1.3 Apa itu File VCF (*Variant Call Format*) & Bagaimana Mengubahnya Jadi Vektor `0` dan `1`?
-- Ketika pasien melakukan tes DNA di rumah sakit, mesin *sequencing* menghasilkan file teks bernama **VCF**.
-- File VCF hanya mencatat posisi SNP mana saja yang mengalami mutasi:
-  - Jika pada titik SNP ke-$j$ pasien **tidak mengalami mutasi** (normal) $\to$ kita beri nilai **`0`**.
-  - Jika pada titik SNP ke-$j$ pasien **mengalami mutasi** (membawa varian penyakit) $\to$ kita beri nilai **`1`**.
-- **Kesimpulan Modul 1:**
-  Di dalam program komputer Anda, 1 orang pasien direpresentasikan sebagai **vektor biner sepanjang $L$ titik SNP**.
-  Contoh untuk $L = 5$ titik SNP:
-  - **Pasien Kueri Dokter ($\mathbf{q}$):** `[1, 0, 1, 1, 0]` *(artinya pasien ini punya mutasi di titik ke-1, ke-3, dan ke-4).*
-  - **Pasien di Database RS ($\mathbf{x}$):** `[1, 1, 1, 0, 0]` *(artinya pasien ini punya mutasi di titik ke-1, ke-2, dan ke-3).*
+### 0.1. Berapa Jumlah Pasti Huruf DNA Manusia? Apakah Pas 3.000.000.000?
+- **Angka 3 Miliar adalah pembulatan** agar mudah disebut.
+- Jumlah pastinya menurut standar referensi terbaru (**GRCh38 / hg38** atau **T2T-CHM13**) adalah sekitar **3.088.269.832 ($\approx 3,08$ miliar) huruf** untuk **1 set genom (haploid)**.
+- Karena setiap manusia mewarisi **1 set dari Ayah** dan **1 set dari Ibu**, di dalam setiap sel tubuh manusia sebenarnya terdapat sepasang untai DNA ($\approx 6,17$ miliar huruf). Dalam komputasi genomik, 1 set urutan dari Nomor Urut `1` sampai `3.088.269.832` dijadikan sistem koordinat standar.
+- **Analogi Buku:** Bayangkan Buku Resep Manusia yang memiliki **3.088.269.832 nomor halaman/kotak huruf**, di mana setiap kotak hanya boleh diisi oleh salah satu dari 4 huruf basa nitrogen: **A** (*Adenine*), **C** (*Cytosine*), **G** (*Guanine*), atau **T** (*Thymine*).
 
 ---
 
-## MODUL 2: Bagaimana Mengukur Kemiripan Dua Pasien? (Indeks Jaccard)
+### 0.2. Apa Itu "Kamus Referensi" (GRCh38)? Dari Mana Asalnya & Bagaimana Yakin Itu Mewakili Mayoritas Manusia?
+Saat mesin laboratorium membaca DNA pasien, mesin tidak langsung tahu mana yang mutasi tanpa pembanding. Pembanding standar dunia tersebut bernama **Human Reference Genome (GRCh38 / hg38)** yang dikelola oleh *Genome Reference Consortium*.
 
-Sekarang kita punya dua vektor biner:
-- Pasien Kueri $\mathbf{q} = [1, 0, 1, 1, 0]$
-- Pasien Database $\mathbf{x} = [1, 1, 1, 0, 0]$
-
-Bagaimana cara komputer menentukan apakah kedua pasien ini "mirip"?
-
-### 2.1 Mengapa Tidak Memakai Pencocokan Biasa (Hamming Distance)?
-- Dalam genomik penyakit langka, mutasi (`1`) itu sangat jarang. Dari $1.000$ titik SNP, seorang pasien mungkin hanya punya $10$ titik yang bernilai `1`, sedangkan $990$ titik lainnya bernilai `0` (normal).
-- Jika kita menghitung semua titik yang sama (termasuk `0` ketemu `0`), maka dua orang dengan penyakit yang **sama sekali berbeda** akan terlihat **98% mirip** hanya karena sama-sama punya angka `0` di 980 tempat!
-
-### 2.2 Solusi Standar Medis: *Jaccard Similarity*
-Oleh karena itu, bioinformatika menggunakan **Indeks Kemiripan Jaccard** $J(\mathbf{q}, \mathbf{x})$, yang **hanya membandingkan posisi yang bernilai `1` (mutasi aktif)**:
-
-$$J(\mathbf{q}, \mathbf{x}) = \frac{|\mathbf{q} \cap \mathbf{x}|}{|\mathbf{q} \cup \mathbf{x}|} = \frac{\text{Jumlah titik di mana KEDUANYA bernilai } 1 \text{ (Irisan)}}{\text{Jumlah titik di mana MINIMAL SALAH SATU bernilai } 1 \text{ (Gabungan)}}$$
-
-**Contoh Hitung Tangan dengan Angka Kecil:**
-Mari kita hitung untuk $\mathbf{q} = [1, 0, 1, 1, 0]$ dan $\mathbf{x} = [1, 1, 1, 0, 0]$:
-1. **Hitung Irisan $|\mathbf{q} \cap \mathbf{x}|$ (titik yang sama-sama `1`):**
-   Caranya sangat mudah di matematika: **kalikan elemen seletak lalu jumlahkan (*Inner Product* / *Dot Product*)**:
-   $$\langle \mathbf{q}, \mathbf{x} \rangle = (1\times 1) + (0\times 1) + (1\times 1) + (1\times 0) + (0\times 0) = 1 + 0 + 1 + 0 + 0 = \mathbf{2}$$
-   *(Benar! Mereka sama-sama bernilai `1` di posisi ke-1 dan ke-3).*
-2. **Hitung Total Mutasi Masing-Masing (Norma / Bobot Hamming):**
-   - Jumlah angka `1` pada $\mathbf{q}$: $|\mathbf{q}| = 1 + 0 + 1 + 1 + 0 = \mathbf{3}$.
-   - Jumlah angka `1` pada $\mathbf{x}$: $|\mathbf{x}| = 1 + 1 + 1 + 0 + 0 = \mathbf{3}$.
-3. **Hitung Gabungan $|\mathbf{q} \cup \mathbf{x}|$:**
-   Rumus himpunan dasar SMP:
-   $$|\mathbf{q} \cup \mathbf{x}| = |\mathbf{q}| + |\mathbf{x}| - \langle \mathbf{q}, \mathbf{x} \rangle = 3 + 3 - 2 = \mathbf{4}$$
-4. **Hitung Skor Jaccard:**
-   $$J(\mathbf{q}, \mathbf{x}) = \frac{\text{Irisan}}{\text{Gabungan}} = \frac{2}{4} = \mathbf{0.5} \quad (50\%)$$
-
-Jika dokter menetapkan ambang batas kemiripan $\tau = \frac{1}{2}$ (50%), maka karena $0.5 \ge 0.5$, Pasien $\mathbf{x}$ dinyatakan **MIRIP (Match = `1`)**!
+1. **Sejarah Awal (20–60 Pendonor):**
+   Saat *Human Genome Project* selesai tahun 2003, buku referensi awal memang disusun dari gabungan DNA sekitar 20–60 pendonor anonim sebagai "Titik Nol".
+2. **Validasi Modern pada Jutaan Manusia (*1000 Genomes Project*, *ToMMo jMorp*, & *gnomAD*):**
+   Setelah teknologi *Next-Generation Sequencing* (NGS) menjadi murah, para ilmuwan memetakan DNA dari:
+   - **2.504 orang** dari 26 populasi dunia (*1000 Genomes Project*, termasuk **104 orang Jepang di Tokyo [JPT]**),
+   - **54.000+ orang Jepang** di database **ToMMo jMorp (54KJPN)**,
+   - Lebih dari **800.000 hingga 1.000.000+ manusia** lintas benua di database **gnomAD** (*Genome Aggregation Database*) dan **UK Biobank**.
+3. **Kesimpulan Statistik & Definisi Varian Langka ($\text{MAF}_{\text{ref}} < 1\%$):**
+   - Huruf yang dimiliki oleh mayoritas umat manusia ($>99\%$ populasi) ditetapkan sebagai **`REF` (Normal = `0`)**, sedangkan huruf minoritas ditetapkan sebagai **Varian/Mutasi `ALT` (`1`)**.
+   - **Penting untuk Step 0 Riset Kita:** Karena sampel publik JPT hanya berjumlah $N = 104$ orang ($208$ kromosom haplotipe), frekuensi $< 1\%$ di dalam sampel JPT saja berarti paling banyak hanya 2 salinan alel (*singleton/doubleton*). Oleh sebab itu, status **"Varian Langka ($\text{MAF} < 1\%$)"** didefinisikan terhadap **frekuensi populasi referensi eksternal ($\text{MAF}_{\text{ref}} < 1\%$ pada 1000G EAS/Global, ToMMo jMorp 54KJPN, atau gnomAD)**—atau $\text{MAC} \in \{1,\dots,4\}$ ($\text{MAF}_{\text{JPT}} \le 2\%$) bila diuji mandiri pada file VCF JPT—ditambah penyisipan (*planting*) $k=20$ varian patogenik langka dari **ClinVar / MGeND**.
 
 ---
 
-## MODUL 3: Dari AES & RSA Menuju *Fully Homomorphic Encryption* (FHE)
-
-Anda sudah memahami **AES** dan **RSA**. Sekarang mari kita hubungkan pengetahuan Anda ke **FHE (BFV/BGV)**.
-
-### 3.1 Mengapa AES Tidak Bisa Dipakai?
-- Pada **AES**, jika angka `3` dienkripsi menjadi `0x8F2A` dan angka `5` menjadi `0x19C4`, Anda **tidak bisa** menjumlahkan `0x8F2A + 0x19C4` untuk mendapatkan enkripsi dari `8`.
-- AES mengacak bit secara total (*confusion & diffusion*). Untuk menghitung kemiripan Jaccard dengan AES, server cloud harus mendekripsi data dulu $\to$ **Privasi Bocor!**
-
-### 3.2 Jembatan dari RSA (Yang Sudah Anda Kenal) ke Homomorphic Encryption
-Ingat rumus enkripsi **RSA**: untuk pesan $m$, *ciphertext*-nya adalah $E(m) = m^e \bmod N$.
-Apa yang terjadi jika server mengalikan dua *ciphertext* RSA tanpa tahu kunci rahasianya?
-$$E(m_1) \times E(m_2) = (m_1^e \times m_2^e) \bmod N = (m_1 \times m_2)^e \bmod N = E(m_1 \times m_2)$$
-Lihat! Ketika didekripsi oleh pemilik kunci, hasilnya adalah $m_1 \times m_2$!
-- Sifat di mana kita bisa melakukan operasi matematika langsung di atas *ciphertext* disebut **Homomorphic Encryption**.
-- Sayangnya, RSA hanya bisa **perkalian** (tidak bisa penjumlahan, dan tidak aman karena sifatnya deterministik).
-
-### 3.3 Apa Itu FHE (*Fully Homomorphic Encryption*: Skema BFV, BGV, dan CKKS)?
-Pada tahun 2009–2014, para kriptografer menemukan FHE berbasis **Kisi Polinomial (*Lattice / Ring-LWE*)** yang mendukung **PENJUMLAHAN sekaligus PERKALIAN** di atas data terenkripsi:
-- **Penjumlahan Homomorfik (`EvalAdd`):** $\llbracket a \rrbracket + \llbracket b \rrbracket = \llbracket a + b \rrbracket$
-- **Perkalian Homomorfik (`EvalMult`):** $\llbracket a \rrbracket \times \llbracket b \rrbracket = \llbracket a \times b \rrbracket$
-
-Ada 2 keluarga besar FHE yang sering muncul di paper Anda:
-1. **BFV & BGV (*Exact Integer FHE*):**
-   - Bekerja khusus untuk **bilangan bulat eksak** (seperti `0`, `1`, `2`, `-5` modulo bilangan prima $t$).
-   - Hasil dekripsinya **100% tepat tanpa koma meleset sedikit pun**.
-2. **CKKS (*Approximate Floating-Point FHE*):**
-   - Bekerja untuk bilangan desimal/pecahan, tetapi hasilnya **tidak eksak** (selalu ada galat/*noise* di belakang koma, misalnya `0.5000` bisa berubah menjadi `0.4982`). Untuk mutasi penyakit langka, galat ini berbahaya!
-
-### 3.4 Apa Itu "SIMD Batching" dan "Multiplicative Depth" di FHE?
-Dua istilah ini selalu muncul di paper FHE:
-1. **SIMD Batching (1 Amplop Isi 8.192 Angka):**
-   - Di BFV/BGV, satu *ciphertext* bukanlah satu angka, melainkan sebuah polinomial derajat $n = 8.192$.
-   - Artinya, kita bisa memasukkan **8.192 titik SNP** milik satu pasien ke dalam **1 *ciphertext* tunggal**!
-   - Saat kita mengalikan *ciphertext* dokter $\llbracket \mathbf{q} \rrbracket$ dengan *ciphertext* pasien $\llbracket \mathbf{x} \rrbracket$, ke-8.192 titik SNP dikalikan serentak dalam **1 kali operasi (< 5 milidetik)**!
-2. **Multiplicative Depth (Kedalaman Perkalian & Noise):**
-   - Agar aman, setiap *ciphertext* FHE diberi sedikit "derau acak" (*noise*).
-   - Setiap kali Anda menjumlahkan dua *ciphertext*, *noise*-nya hanya bertambah sedikit.
-   - **TAPI setiap kali Anda mengalikan dua *ciphertext* (`EvalMult`), *noise*-nya membengkak secara eksponensial!**
-   - Jika Anda melakukan terlalu banyak perkalian beruntun (misalnya $(a \times b) \times c \times d \dots$, disebut *Multiplicative Depth* tinggi), *noise*-nya akan meluap dan merusak data! Untuk membersihkan *noise* tersebut diperlukan proses bernama **Bootstrapping** yang sangat lambat (memakan waktu detik hingga menit).
-   - **Prinsip Emas FHE:** Semakin kecil *Multiplicative Depth* protokol Anda (ideal: **Depth = 1**), semakin cepat dan ringan sistem Anda!
+### 0.3. Mengapa 99,9% Huruf DNA Sama Persis di Halaman yang Sama pada Semua Manusia?
+Jika kita membandingkan DNA dua manusia secara acak dari nomor halaman `1` sampai `3.088.269.832`, maka **99,9% ($\approx 3.083.000.000$ halaman) berisi huruf yang sama persis di lokasi halaman yang sama** karena kombinasi 2 alasan ilmiah:
+1. **Alasan 1 — Titik Vital / *Purifying Selection* ($\approx 5\% - 10\%$ dari genom):**
+   Bagian ini mengatur mesin dasar sel, jantung, dan otak. Jika terjadi mutasi yang merusak di titik ini (*Lethal Mutation*), janin **gagal berkembang sejak fase awal embrio**. Akibatnya, semua manusia yang berhasil lahir dan hidup **pasti memiliki huruf yang 100% identik** di titik-titik vital ini.
+2. **Alasan 2 — Warisan Leluhur yang Sama & Penyalinan DNA yang Akurat ($\approx 90\%$ sisanya):**
+   Seluruh manusia modern berasal dari leluhur yang sama dan mesin penyalin DNA sangat akurat, sehingga miliaran halaman lainnya belum berubah sejak zaman nenek moyang manusia. Karena 99,9% halaman ini sama pada semua orang, komputer **mengabaikannya**.
 
 ---
 
-## MODUL 4: Memahami GAP 1 & Solusi Pertama Anda (Cross-Multiplication di BFV/BGV)
-
-Sekarang Anda langsung paham mengapa terjadi **GAP 1** di literatur:
-- Kita ingin menghitung Jaccard Similarity:
-  $$J(\mathbf{q}, \mathbf{x}) = \frac{|\mathbf{q} \cap \mathbf{x}|}{|\mathbf{q} \cup \mathbf{x}|} \ge \tau$$
-- Skema **BFV/BGV** hanya punya tombol tambah (`+`), kurang (`-`), dan kali (`×`) atas bilangan bulat. **TIDAK ADA operasi pembagian (`÷`) di dalam BFV/BGV!**
-- Para peneliti terdahulu akhirnya menyerah:
-  - Ada yang mengirimkan angka pembilang $|\mathbf{q} \cap \mathbf{x}|$ dan penyebut $|\mathbf{q} \cup \mathbf{x}|$ ke dokter agar dibagi sendiri $\to$ **Bocor!**
-  - Ada yang pindah ke CKKS dan mengaproksimasi pembagian dengan deret polinomial pangkat 15 $\to$ **Lambat (Depth tinggi) dan tidak akurat!**
-
-### Solusi Cerdas Anda (Paper C1 — Tahun 1): *Division-Free Cross-Multiplication*
-Misalkan ambang batas kemiripan yang dicari dokter adalah pecahan rasional $\tau = \frac{\tau_{\text{num}}}{\tau_{\text{den}}}$ (contoh: $\tau = 50\% = \frac{1}{2}$, berarti $\tau_{\text{num}} = 1$ dan $\tau_{\text{den}} = 2$).
-Kita tulis ulang pertidaksamaan Jaccard menggunakan kali silang SMP:
-$$\frac{|\mathbf{q} \cap \mathbf{x}_i|}{|\mathbf{q} \cup \mathbf{x}_i|} \ge \frac{\tau_{\text{num}}}{\tau_{\text{den}}} \iff \tau_{\text{den}} \cdot |\mathbf{q} \cap \mathbf{x}_i| - \tau_{\text{num}} \cdot |\mathbf{q} \cup \mathbf{x}_i| \ge 0$$
-
-Substitusikan $|\mathbf{q} \cap \mathbf{x}_i| = \langle \mathbf{q}, \mathbf{x}_i \rangle$ dan $|\mathbf{q} \cup \mathbf{x}_i| = |\mathbf{q}| + |\mathbf{x}_i| - \langle \mathbf{q}, \mathbf{x}_i \rangle$:
-$$Z_i = (\tau_{\text{den}} + \tau_{\text{num}})\langle \mathbf{q}, \mathbf{x}_i \rangle - \tau_{\text{num}}|\mathbf{q}| - \tau_{\text{num}}|\mathbf{x}_i| \ge 0$$
-
-**Mengapa rumus $Z_i$ ini menjadi terobosan untuk C1?**
-1. **Nol Pembagian:** Tidak ada operasi pembagian sama sekali! Semua bilangan bulat eksak.
-2. **Multiplicative Depth = 1:** Hanya ada **satu kali perkalian** antara kueri $\mathbf{q}$ dan data pasien $\mathbf{x}_i$ (saat menghitung $\langle \mathbf{q}, \mathbf{x}_i \rangle$). Tidak butuh *bootstrapping*!
-3. **100% Akurat:** Jika $Z_i \ge 0$, pasti $J(\mathbf{q}, \mathbf{x}_i) \ge \tau$. Jika $Z_i < 0$, pasti $J(\mathbf{q}, \mathbf{x}_i) < \tau$.
+### 0.4. Membedakan 0,1% Titik Variasi (SNP): Variasi Normal (*Benign*) vs. Mutasi Penyakit (*Pathogenic*)
+Di luar 99,9% halaman yang sama tadi, terdapat sekitar **0,1% ($\approx 4 \text{ hingga } 5 \text{ juta}$ halaman per orang)** yang hurufnya berbeda dari Kamus Referensi, disebut **SNP (*Single Nucleotide Polymorphism*)**.
+1. **Variasi Fisik Normal (*Benign SNP* — $>98\%$ dari SNP):** Hanya membedakan warna mata, rambut lurus/ikal, atau golongan darah. Tidak dipakai untuk mencari penyakit langka.
+2. **Titik Mutasi Penyakit (*ClinVar / MGeND Panel*):** Titik SNP langka yang terbukti secara klinis dan molekuler memicu penyakit genetik langka. Terdaftar resmi dengan kode internasional **`rsID`** di database **ClinVar** (AS) dan **MGeND** (Jepang).
 
 ---
 
-## MODUL 5: Memahami GAP 2, Serangan Biologis *Linkage Disequilibrium* (LD), & Solusi MPC 1-Bit Anda (Jurnal J1 Q1)
-
-Mungkin Anda bertanya: *"Kalau server cloud sudah berhasil menghitung $\llbracket Z_i \rrbracket$ dengan FHE, kenapa tidak langsung dikirim saja $\llbracket Z_i \rrbracket$ itu ke dokter untuk didekripsi?"*
-
-Di sinilah letak **GAP 2** dan inti dari **Jurnal Q1 Pertama Anda (J1)**:
-
-### 5.1 Bahaya Jika Dokter Melihat Angka $Z_i$ (Atau Skor Kemiripan)
-Misalkan $\tau = \frac{1}{2}$ ($\tau_{\text{num}}=1, \tau_{\text{den}}=2$), sehingga rumus kita adalah $Z_i = 3\langle \mathbf{q}, \mathbf{x}_i \rangle - |\mathbf{q}| - |\mathbf{x}_i|$.
-- Jika dokter mendekripsi $\llbracket Z_i \rrbracket$ dan mendapatkan angka bulat **$Z_i = -12$**, dokter tahu persis seberapa jauh kuerinya dari pasien tersebut.
-- **Serangan Perturbasi 2 Kueri:**
-  - Kueri 1: Dokter mengirim $\mathbf{q}^{(0)}$, mendapat $Z^{(0)} = -12$.
-  - Kueri 2: Dokter mengubah **satu titik SNP saja** pada lokasi sensitif ke-$j^*$ (misal gen kanker payudara BRCA1) dari `0` menjadi `1`.
-  - Jika pada Kueri 2 nilai $Z^{(1)}$ naik menjadi $-10$ (bertambah $+2$), dokter **langsung tahu 100% bahwa pasien di rumah sakit tersebut positif mengidap mutasi kanker pada titik $j^*$!**
-
-### 5.2 Apa Itu *Linkage Disequilibrium* (LD) & Serangan Beacon?
-- Di biologi genetika manusia, titik-titik SNP yang berdekatan di kromosom **diwariskan secara bergandengan (*Linkage Disequilibrium* / LD)**.
-- Analogi sederhana: Bayangkan di suatu populasi, **95% orang yang punya mutasi di Titik #1 pasti juga punya mutasi di Titik #2 dan Titik #3**. Tabel korelasi ini (disebut matriks LD) bersifat publik dan bisa diunduh siapa saja dari internet (1000 Genomes Project).
-- Jadi, walaupun rumah sakit menyembunyikan Titik #1, jika sistem membocorkan skor kemiripan pada titik-titik di sekitarnya, penyerang dapat menggunakan rumus optimasi matematika (*Saleem et al., Bioinformatics 2025*) untuk **menebak/merekonstruksi hingga 70% isi DNA pasien**!
-
-### 5.3 Solusi Anda: *Hybrid FHE-to-MPC dengan Rilis Strictly 1-Bit* + Bukti *Fano's Inequality*
-Agar penyerang tidak bisa melakukan serangan selisih skor maupun serangan LD:
-- Dokter **DILARANG** melihat angka $Z_i$ (tidak boleh tahu apakah $Z_i = -12$ atau $Z_i = -10$).
-- Dokter **HANYA BOLEH** menerima **1 bit boolean tunggal** $b_i \in \{0, 1\}$:
-  - $b_i = 1$ jika $Z_i \ge 0$ (Pasien Mirip)
-  - $b_i = 0$ jika $Z_i < 0$ (Pasien Tidak Mirip)
-- Perhatikan apa yang terjadi pada Serangan 2 Kueri tadi jika outputnya hanya 1 bit:
-  - Kueri 1 ($Z^{(0)} = -12$) $\to$ Dokter hanya menerima angka **`0`**.
-  - Kueri 2 ($Z^{(1)} = -10$) $\to$ Dokter tetap hanya menerima angka **`0`**!
-  - Tidak ada perubahan output ($\Delta b = 0$)! Penyerang **buta total** dan tidak mendapatkan informasi apa pun tentang mutasi pasien!
-
-### 5.4 Bagaimana Cara Mengekstrak 1 Bit Tanda ($Z_i \ge 0$) dengan MPC (*Multi-Party Computation*)?
-Karena FHE lambat dalam mengecek tanda positif/negatif, kita gunakan jembatan ke **MPC (*Additive Secret Sharing*)**:
-1. **Apa itu *Additive Secret Sharing*?**
-   Cara menyembunyikan angka rahasia $Z_i = -12$ dengan memecahnya menjadi dua angka acak di dua server yang tidak bersekongkol:
-   - Server Cloud 1 memegang angka $\langle Z_i \rangle_1 = +540$
-   - Server Komite 2 memegang angka $\langle Z_i \rangle_2 = -552$
-   - Perhatikan: Server 1 hanya melihat $+540$ (acak), Server 2 hanya melihat $-552$ (acak). Tapi jika dijumlahkan: $540 + (-552) = -12$!
-2. **Jembatan FHE-ke-MPC Anda:**
-   - Server Cloud menambahkan angka peredam acak $r_i$ di dalam FHE: $\llbracket Z_i + r_i \rrbracket$.
-   - Server Komite mendekripsi $\llbracket Z_i + r_i \rrbracket$ sehingga Server Cloud memegang $\langle Z_i \rangle_1 = -r_i$ dan Server Komite memegang $\langle Z_i \rangle_2 = Z_i + r_i$.
-   - Kedua server menjalankan protokol ringan (`edaBits` di *framework* **MP-SPDZ**) hanya untuk mengecek bit tanda (*Most Significant Bit* / MSB) apakah $\langle Z_i \rangle_1 + \langle Z_i \rangle_2 \ge 0$, lalu mengirimkan hasil **1 bit (`0` atau `1`)** ke dokter!
-3. **Apa Itu *Fano's Inequality* (Bukti Teoritis Anda di J1)?**
-   - Dalam Teori Informasi (Claude Shannon), **Ketaksamaan Fano** adalah rumus matematika yang menghitung **batas minimum kesalahan tebakan penyerang ($P_e$)** jika jumlah informasi yang bocor dibatasi maksimal 1 bit per kueri:
-     $$P_e \ge 1 - \frac{K + 1}{L \cdot \bar{h}_{\text{LD}}}$$
-   - Artinya: Jika seorang pasien punya $L = 100.000$ titik SNP (dengan entropi efektif pasca-LD $\bar{h}_{\text{LD}} = 0.25$, yaitu $25.000$ bit rahasia) dan dokter dibatasi maksimal $K = 500$ kueri, maka **peluang penyerang gagal menebak DNA pasien adalah minimal $1 - \frac{501}{25000} = 98,0\%$!**
+### 0.5. Apa Arti "5 Halaman" di Gambar vs. Angka `8.192` dan `100.000`?
+1. **Formulir Kuesioner Standar (Urutan Alamat Wajib Fix):**
+   Seluruh rumah sakit ($H_1, H_2, H_3$) menyepakati daftar urutan alamat halaman SNP penyakit yang **100% sama persis** sepanjang $L$ slot (misal $L = 4.096$ atau $8.192$ titik). Lima angka `[1, 0, 1, 1, 0]` di gambar hanyalah **5 slot pertama** yang diperbesar agar bisa dihitung langsung dengan mata.
+2. **Mengapa Wadah FHE Berukuran Persis `8.192` ($2^{13}$)?**
+   Angka `8.192` berasal dari **syarat matematika Lattice FHE** ($\mathcal{R}_q = \mathbb{Z}_{q_{\text{mod}}}[X]/(X^n + 1)$), di mana algoritma *Number Theoretic Transform* (NTT) mewajibkan derajat polinomial $n$ berupa perpangkatan dua ($n = 2^{13} = 8.192$ slot, yang diorganisasikan sebagai matriks $2 \times 4.096$).
+3. **Bagaimana Jika Panel Penyakit Ada `100.000` Titik atau Ditemukan Titik Baru?**
+   - Untuk $L = 100.000$ titik SNP, data cukup dibagi ke dalam **13 wadah (*batches*) FHE** ($13 \times 8.192 = 106.496$ slot, sisa slot kosong diisi angka `0` / *zero-padding*).
+   - Jika ditemukan titik mutasi penyakit baru di masa depan, cukup ditambahkan ke slot kosong berikutnya (*Append-Only*).
 
 ---
 
-## MODUL 6: Memahami Algoritma Tahun 2 & Tahun 3 (LSH, Multiparty FHE, dan ZKP)
+# BAGIAN 1: GAMBARAN BESAR & MASALAH UTAMA (THE BIG PICTURE)
 
-Setelah Tahun 1 selesai, di Tahun 2 dan Tahun 3 Anda meningkatkan sistem tersebut agar siap dipakai di biobank raksasa dan jaringan banyak rumah sakit:
-
-### 6.1 Tahun 2 (Paper C2): *Oblivious LSH Sub-Linear Indexing* (Menutup GAP 4)
-- **Masalah:** Di Tahun 1, jika biobank punya $N = 100.000$ pasien, server FHE harus menghitung rumus $Z_i$ sebanyak $100.000$ kali (*Linear Scan* $O(N)$).
-- **Apa itu LSH (*Locality-Sensitive Hashing*)?**
-  - LSH adalah algoritma yang merangkum vektor SNP pasien menjadi "kode pos genetik" pendek, lalu memasukkan pasien-pasien yang kode posnya mirip ke dalam **laci (*bucket*) yang sama**.
-  - Saat dokter mencari pasien, kita cukup memeriksa **1 laci saja** (misal isi 1 laci hanya 2.500 pasien, sehingga pencarian **40x lebih cepat**!).
-- **Masalah Kebocoran LSH Biasa:** Jika server cloud melihat kita membuka "Laci Nomor 7", server cloud jadi tahu kelompok genetik pasien kita (*Access Pattern Leakage*).
-- **Solusi Anda (*Homomorphic Multiplexer*):**
-  - Kita memiliki $B$ laci yang ukurannya disamakan.
-  - Dokter mengirim daftar kunci laci terenkripsi: $\big[\llbracket 0 \rrbracket, \llbracket 0 \rrbracket, \dots, \llbracket 1 \rrbracket_{\text{Laci 7}}, \dots, \llbracket 0 \rrbracket\big]$.
-  - Server mengalikan setiap laci dengan daftar tersebut dan menjumlahkannya. Karena semuanya dikalikan di dalam FHE, **server tidak tahu laci mana yang dikalikan $\llbracket 1 \rrbracket$ dan mana yang dikalikan $\llbracket 0 \rrbracket$**, tetapi hasil akhirnya hanya berisi pasien dari Laci Nomor 7!
-
-### 6.2 Tahun 2/3 (Jurnal J2 Q1): *Multiparty FHE Lintas Rumah Sakit* (Menutup GAP 5)
-- **Masalah:** Bagaimana jika data pasien tersebar di $M = 10$ Rumah Sakit berbeda di berbagai kota (jaringan WAN)?
-  - Kalau pakai *Multi-Key FHE* biasa (*Namazi et al., 2025*), ukuran amplop enkripsinya membengkak 10x lipat.
-- **Solusi Anda (*Multiparty / Threshold BFV via Lattigo*):**
-  - Ke-10 rumah sakit membuat **1 Kunci Publik Bersama ($pk_{\text{fed}}$)**, sementara potongan kunci rahasianya ($sk_1, \dots, sk_{10}$) dipegang masing-masing RS.
-  - Kehebatannya: Ukuran amplop *ciphertext* **tetap kecil (sama ukurannya dengan 1 RS!)** walaupun jumlah rumah sakit bertambah jadi 20 atau 50 RS, dan komunikasinya di internet (WAN) hanya butuh **2 putaran singkat**.
-
-### 6.3 Tahun 3 (Opsional Jurnal J3-B Q1): *Zero-Knowledge Proof (ZKP)* (Menutup GAP 6)
-- **Masalah:** Bagaimana jika dokter pengueri berbuat curang? Bukannya mengenkripsi angka biner `0` atau `1`, ia malah mengenkripsi angka `1.000.000` pada satu titik SNP untuk memaksa rumus $Z_i$ menjadi positif!
-- **Solusi Anda (*Lattice ZK-PoK*):**
-  - Perhatikan sifat matematika sederhana ini: di seluruh alam semesta, hanya angka **`0`** dan **`1`** yang memenuhi persamaan:
-    $$q \times (q - 1) = 0$$
-    *(Jika $q=0 \implies 0\times(-1)=0$. Jika $q=1 \implies 1\times 0 = 0$. Jika $q=1.000.000 \implies \neq 0$!)*
-  - Dengan **Zero-Knowledge Proof (ZKP)**, dokter melampirkan "sertifikat bukti matematis" bahwa semua angka di dalam amplop FHE-nya memenuhi $q_j(q_j - 1) = 0$ (artinya 100% biner jujur), tanpa server bisa melihat apakah angka tersebut `0` atau `1`!
+Bayangkan **Rumah Sakit 1 ($H_1$)** memiliki pasien anak dengan penyakit genetik langka. Dokter ingin mencari apakah di **Rumah Sakit 2 ($H_2$)** atau **Rumah Sakit 3 ($H_3$)** ada pasien dengan mutasi DNA langka yang serupa.
+- **Mengapa Tidak Bisa Pakai AES atau RSA?** Karena AES dan RSA tidak bisa menghitung kemiripan di atas data yang sedang terenkripsi (*Cloud Server* harus membuka kunci terlebih dahulu, yang berarti membocorkan DNA pasien).
+- **Solusi Kita:** Menggunakan **Multiparty / Threshold Homomorphic Encryption (BFV/BGV)** yang dipadukan dengan **Komite Rumah Sakit MPC (`MP-SPDZ`)**.
 
 ---
 
-## RINGKASAN KAMUS ISTILAH CEPAT (CHEAT SHEET UNTUK PRESENTASI)
+# BAGIAN 2: RUMUS KEMIRIPAN PASIEN (JACCARD SIMILARITY & NOTASI STANDAR)
 
-| Istilah Teknis di Slide | Arti Sederhananya dalam 1 Kalimat |
-| :--- | :--- |
-| **SNP & VCF** | Titik lokasi mutasi DNA manusia yang diubah menjadi barisan angka biner `0` (normal) dan `1` (mutasi). |
-| **Jaccard Similarity** | Rumus mengukur kemiripan dua pasien dengan membagi jumlah mutasi yang sama (Irisan) dengan total gabungan mutasi keduanya (Gabungan). |
-| **BFV / BGV (Integer FHE)** | Enkripsi yang memungkinkan penjumlahan dan perkalian bilangan bulat secara eksak tanpa membuka kunci, tapi tidak punya tombol pembagian. |
-| **SIMD Batching** | Kemampuan FHE memasukkan 8.192 titik SNP ke dalam 1 amplop enkripsi sehingga bisa dikalikan serentak dalam sekali jalan. |
-| **Cross-Multiplication** | Trik kali silang kita ($Z_i = (\tau_{\text{den}}+\tau_{\text{num}})\langle \mathbf{q},\mathbf{x}_i\rangle - \tau_{\text{num}}|\mathbf{q}| - \tau_{\text{num}}|\mathbf{x}_i| \ge 0$) untuk mengecek kemiripan Jaccard di FHE tanpa operasi pembagian. |
-| **Linkage Disequilibrium (LD)** | Sifat biologis di mana mutasi DNA yang bersebelahan saling berkorelasi, yang bisa dipakai pencuri data untuk menebak sisa DNA jika sistem membocorkan skor kemiripan. |
-| **MPC & Secret Sharing** | Memecah angka rahasia menjadi dua angka acak di dua server berbeda untuk mengekstrak hanya 1 bit tanda (`1` = Mirip, `0` = Tidak). |
-| **Fano's Inequality** | Teorema matematika yang membuktikan bahwa jika output dibatasi 1 bit per kueri, pencuri data pasti gagal $\ge 98\%$ dalam menebak DNA pasien. |
-| **Oblivious LSH + Multiplexer** | Mengelompokkan 100.000 pasien ke dalam laci-laci kemiripan dan mengambil 1 laci secara buta menggunakan perkalian FHE agar pencariannya 40x lebih cepat tanpa ketahuan laci mana yang dibuka. |
-| **Multiparty FHE (Lattigo)** | Enkripsi FHE dengan kunci bersama untuk banyak rumah sakit di mana ukuran datanya tetap kecil (konstan) dan hemat trafik internet (WAN). |
-| **Zero-Knowledge Proof (ZKP)** | Bukti matematis ($q(q-1)=0$) untuk memastikan dokter tidak memasukkan angka palsu di luar `0` dan `1` ke dalam kueri terenkripsi. |
+Dalam seluruh kode dan naskah makalah kita, digunakan **notasi standar tunggal** berikut:
+- **Vektor Pasien Kueri $\mathbf{q} \in \{0,1\}^L$:** Misalnya $[1, 0, 1, 1, 0]$ $\rightarrow$ jumlah mutasi aktif $|\mathbf{q}| = 3$.
+- **Vektor Pasien Database $\mathbf{x}_i \in \{0,1\}^L$:** Misalnya $[1, 1, 0, 1, 0]$ $\rightarrow$ jumlah mutasi aktif $|\mathbf{x}_i| = 3$.
+- **Irisan (*Inner Product*):** $\langle \mathbf{q}, \mathbf{x}_i \rangle = \sum_{j=1}^L q_j x_{i,j} = 1(1) + 0(1) + 1(0) + 1(1) + 0(0) = \mathbf{2}$.
+- **Gabungan (*Union*):** $|\mathbf{q} \cup \mathbf{x}_i| = |\mathbf{q}| + |\mathbf{x}_i| - \langle \mathbf{q}, \mathbf{x}_i \rangle = 3 + 3 - 2 = \mathbf{4}$.
+- **Rumus Jaccard Similarity ($J$):**
+  $$J(\mathbf{q}, \mathbf{x}_i) = \frac{\langle \mathbf{q}, \mathbf{x}_i \rangle}{|\mathbf{q}| + |\mathbf{x}_i| - \langle \mathbf{q}, \mathbf{x}_i \rangle} = \frac{2}{4} = \mathbf{0,50}$$
+
+---
+
+# BAGIAN 3: ENKRIPSI DATA GENOM DENGAN FHE (KOTAK 3 S/D KOTAK 6)
+
+![Alur 7 Langkah Enkripsi Genomik dengan FHE](figures/FHE_Genomic_Encryption_Pipeline.png)
+
+### 3.1. Pembangkitan Kunci Kolektif Tanpa *Trusted Dealer* (CKG / DKG)
+Berbeda dengan sistem kriptografi terpusat yang memakai satu "Key Authority", pada sistem multi-rumah sakit kita (**Step 1**):
+- **Tidak ada *Key Authority* tunggal!** Komite rumah sakit ($H_1, H_2, H_3$) menjalankan protokol **Collective / Distributed Key Generation (CKG/DKG)** untuk membentuk satu Kunci Publik Bersama $pk$.
+- Kunci rahasia $s$ terpecah menjadi bagian-bagian rahasia $s_1, s_2, s_3$ di masing-masing rumah sakit ($s = s_1 + s_2 + s_3$), sehingga tidak ada satu pun rumah sakit atau server cloud yang bisa mendekripsi data seorang diri!
+
+### 3.2. Evaluasi *Inner Product* & *Row-Swap* di Dalam FHE (Step 4)
+1. Saat menghitung $\langle \mathbf{q}, \mathbf{x}_i \rangle$ di atas *ciphertext* BFV/BGV berderajat $n = 8.192$, struktur `BatchEncoder` membagi $8.192$ slot menjadi matriks **2 baris $\times$ 4.096 kolom**.
+2. Oleh karena itu, setelah mengalikan slot demi slot (`EvalMult(ct_q, ct_x)`), *Cloud Server* melakukan **$\log_2(4096) = 12$ kali rotasi kolom (`EvalRotate` + `EvalAdd`) ditambah 1 kali rotasi pertukaran baris (`EvalRotateRows` / *row-swap*)** agar **Slot 0** berisi hasil penjumlahan utuh dari seluruh $8.192$ slot!
+
+### 3.3. Solusi *Cross-Multiplication Score Offset* $Z_i$ & Dua Guard Keamanan (Gap 1 — Multiplicative Depth = 1)
+Untuk menguji apakah kemiripan Jaccard melewati ambang batas rasional $\tau = \frac{a}{b}$ (dengan bilangan bulat positif $a, b \in \mathbb{Z}^+$, misalnya $\frac{a}{b} = \frac{1}{2}$), kita mengalikan silang penyebutnya sehingga operasi pembagian hilang sepenuhnya:
+$$\frac{\langle \mathbf{q}, \mathbf{x}_i \rangle}{|\mathbf{q}| + |\mathbf{x}_i| - \langle \mathbf{q}, \mathbf{x}_i \rangle} \ge \frac{a}{b} \iff Z_i = (a + b)\,\langle \mathbf{q}, \mathbf{x}_i \rangle - a\,(|\mathbf{q}| + |\mathbf{x}_i|) \ge 0$$
+- **Guard 1 (Mencegah Bug Vektor Kosong $0/0$):** Kueri dan rekam wajib memiliki minimal 1 mutasi aktif ($1 \le |\mathbf{q}|, |\mathbf{x}_i| \le w_{\max} = 500$). Jika kedua vektor kosong ($|\mathbf{q}|=0, |\mathbf{x}_i|=0$), Jaccard $0/0$ tidak terdefinisi namun $Z_i = 0$ akan menghasilkan bit `1` palsu. Dengan syarat $|\mathbf{q}| \ge 1$, maka jika irisan $\langle \mathbf{q}, \mathbf{x}_i \rangle = 0$, nilai $Z_i = -a(|\mathbf{q}| + |\mathbf{x}_i|) \le -a < 0$ pasti bernilai negatif (menghasilkan bit `0`).
+- **Guard 2 (Mencegah *Modular Wrap-Around*):** Kita menetapkan **`plain_modulus` default $t = 1.032.193$** (rentang bertanda $[-516.096, +516.096]$) sehingga nilai negatif $Z_i$ tidak pernah meluber (*wrap-around*) menjadi positif (sedangkan $t = 65.537$ hanya aman jika bobot dibatasi $|\mathbf{q}|, |\mathbf{x}_i| \le w_{\max} = 500$).
+
+Pada contoh kita ($a=1, b=2, \langle \mathbf{q}, \mathbf{x}_i \rangle = 2, |\mathbf{q}|=3, |\mathbf{x}_i|=3$):
+$$Z_i = (1 + 2)(2) - 1(3 + 3) = 6 - 6 = \mathbf{0} \ge 0 \implies b_i = \mathbf{1} \text{ (MATCH!)}$$
+Seluruh perhitungan $\llbracket Z_i \rrbracket$ di sisi *Cloud Server* hanya membutuhkan **Multiplicative Depth = 1**!
+
+---
+
+# BAGIAN 4: MENGAPA SKOR TIDAK BOLEH DIBUKA & BAGAIMANA KOMITE RS MENGEKSTRAKSI 1 BIT? (STEP 5–7)
+
+### 4.1. Bahaya Merilis Skor Kemiripan atau $Z_i$ (Serangan *Linkage Disequilibrium*)
+Jika nilai $Z_i$, jumlah irisan $\langle \mathbf{q}, \mathbf{x}_i \rangle$, atau skor persentase didekripsi langsung kepada dokter, penyerang dapat mengirim kueri berulang yang diubah 1 lokus demi 1 lokus dan memanfaatkan matriks korelasi **Linkage Disequilibrium (LD)** (*Saleem, Cicek, & Sav, Bioinformatics 2025, `btaf273`*) untuk merekonstruksi genom pasien di database.
+
+### 4.2. Jembatan *Noise-Flooded Decryption-to-Shares* & Komite MPC (`edaBits`)
+Bagaimana cara mengecek apakah $Z_i \ge 0$ tanpa membuka angka $Z_i$ dan tanpa memakai "Key Authority" tunggal?
+1. **Step 5 (*Noise-Flooded Distributed Decryption-to-Shares* / PCKS):**
+   *Cloud Server* mengirimkan *ciphertext* skalar $\llbracket Z_i \rrbracket$ kepada **Komite Rumah Sakit ($H_1, H_2, H_3$)**. Alih-alih mendekripsi menjadi angka terbuka, setiap rumah sakit $H_m$ menyuntikkan derau pelindung statistik (**Noise Flooding** $\sigma_{\text{flood}} \ge 2^{40} \cdot \sigma_{\text{RLWE}}$ sesuai *Smudging Lemma* pada *Froelicher et al., 2021* & *Geva et al., PNAS 2023*) dan menghasilkan pecahan rahasia aditif (*additive secret shares*):
+   $$[Z_i]_1 + [Z_i]_2 + [Z_i]_3 \equiv Z_i \pmod t$$
+   Tidak ada satu pun rumah sakit yang mengetahui nilai $Z_i$!
+2. **Step 6 (Ekstraksi Tanda 1-Bit di *MP-SPDZ* via `edaBits`):**
+   Komite rumah sakit menjalankan sirkuit perbandingan ringan menggunakan **`edaBits`** (*Escudero et al., CRYPTO 2020*; *Keller, ACM CCS 2020*) di dalam **MP-SPDZ** hanya pada 1 angka skalar yang sudah dipecah tadi untuk mengekstrak bit tanda:
+   $$b_i = \mathbb{I}(Z_i \ge 0) \in \{0, 1\}$$
+   Sistem mendukung **2 Mode Output 1-Bit**:
+   - **Mode A (Cohort Existence — 1 Bit per Kueri):** Komite menghitung gerbang OR *oblivious* $B_{\text{OR}} = \bigvee_{i=1}^N b_i \in \{0,1\}$ (1 bit total untuk seluruh database).
+   - **Mode B (Per-Patient Flag — 1 Bit per Pasien Target):** Komite mengeluarkan $b_i \in \{0,1\}$ (1 bit informasi tentang pasien $\mathbf{x}_i$).
+3. **Step 7 (Anggaran Kueri Klinis $B$ & Rasio Entropi Genomik Tersisa yang Rigorous):**
+   Dengan membatasi setiap dokter pada **Query Budget $B = 10\text{ hingga }20$ kueri**, identitas entropi kondisional Shannon ($\frac{H(\mathbf{X}_i \mid \mathbf{b}_{1:B})}{H(\mathbf{X}_i)} \ge 1 - \frac{B \cdot H_2(\alpha)}{H(\mathbf{X}_i)}$) menjamin bahwa pada panel varian langka 1-*ciphertext* ($L = 8.192$, $\text{MAF}_{\text{ref}} < 1\%$, entropi $H(\mathbf{X}_i) \approx 370–655\text{ bit}$), minimal **$94,6\%–99,2\%$ entropi varian langka pasien tetap tersembunyi** (dan **$\ge 98,0\%$** hingga $B = 500$ kueri pada panel eksome penuh $L = 100.000$ SNP).
+
+---
+
+# BAGIAN 5: TANTANGAN SKALA BIOBANK & MULTI-RUMAH SAKIT (TAHUN 2 — C2 & J2 Q1)
+
+1. **Masalah Pencarian Linier $\mathcal{O}(N)$ pada Ratusan Ribu Pasien (Gap 4 — Target C2):**
+   Pada Tahun 2, kita merancang **Oblivious MinHash LSH Blocking** dengan *static dummy bucket padding* ($B_{\max}$) agar waktu pencarian menjadi sub-linier tanpa membocorkan pola akses *bucket*.
+2. **Skalabilitas Federasi $M$ Rumah Sakit Lintas WAN (Gap 5 — Target J2 Q1):**
+   Menggabungkan $M = 3\text{ hingga }10$ rumah sakit dengan skema **$t$-of-$M$ Threshold BFV** (ukuran *ciphertext* tetap konstan $\mathcal{O}(1)$) serta modul **Private Variant Set Alignment** untuk menyelaraskan daftar SNP antar-rumah sakit.
+
+---
+
+# BAGIAN 6: MENGANTISIPASI KLIEN JAHAT (*MALICIOUS CLIENT*) DENGAN ZKP (TAHUN 3 — J3-B Q1)
+
+Bagaimana jika pengirim kueri adalah penyerang aktif (*Malicious Adversary*) yang sengaja memasukkan angka bukan `0` dan `1` (misalnya memasukkan `[999999, 0, 0, ...]` ke dalam *ciphertext* $\llbracket \mathbf{q} \rrbracket$) untuk mengisolasi 1 lokus SNP tertentu?
+- **Solusi Tahun 3 (J3-B Q1):** Kita mengintegrasikan **Lattice-Based Zero-Knowledge Proof of Ciphertext Well-Formedness (ZK-PoK)**. Sebelum kueri diproses, klien wajib melampirkan bukti matematis $\pi$ yang membuktikan bahwa setiap slot $q_j \in \{0,1\}$ (memenuhi $q_j(q_j - 1) = 0$) dan jumlah mutasi $|\mathbf{q}|$ berada dalam batas biologis wajar $[w_{\min}, w_{\max}]$ **tanpa membocorkan isi kueri $\mathbf{q}$ sedikit pun!**
