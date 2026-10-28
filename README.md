@@ -54,11 +54,13 @@ This research builds a privacy-preserving similar-patient search system for rare
 
 ![Dataset Strategy & Evaluation Plan](figures/3_dataset_and_experimental_plan.svg)
 
-### Public Japanese Cohort & Database Mapping
-- **1000 Genomes JPT ($N=104$ Japanese Individuals, Tokyo — Chr 22):** Open VCF dataset used for technical testing and single-population ancestry control.
-- **jMorp / ToMMo (54KJPN):** Japanese population allele frequency reference (local equivalent of `gnomAD`, used to define $\text{MAF}_{\text{ref}} < 1\%$).
-- **MGeND:** Japanese clinical pathogenic variant repository (local equivalent of `ClinVar`).
-- **IRUD (Initiative on Rare and Undiagnosed Diseases):** Japan's national rare-disease diagnostic network, where **Okayama University Hospital is an official clinical hub** (target for future IRB-approved real data).
+### 3-Tier Public Dataset Strategy (Q1 / IEEE Transactions Standard) & Japanese Ecosystem Mapping
+All three real-human evaluation tiers are extracted from the **same 1000 Genomes Project Phase 3 Chromosome 22 VCF** (`ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz`, $\approx 204\text{ MB}$):
+- **Tier 1a — 1000 Genomes JPT ($N=104$ Japanese Individuals, Tokyo — $208$ haplotypes):** Single-population homogeneous cohort for **C1** and ancestry-bias control in **J1**.
+- **Tier 1b — 1000 Genomes EAS ($N=504$ East Asian Individuals — $1,008$ haplotypes):** Regional super-population (`JPT` + `CHB` + `CHS` + `CDX` + `KHV`) where $\text{MAF}_{\text{EAS}} < 1\%$ ($1\text{–}10$ allele copies) is statistically well-resolved without singleton degeneracy.
+- **Tier 2 — Full 1000 Genomes Phase 3 (`ALL`, $N=2,504$ Unrelated Individuals — $5,008$ haplotypes):** Partitioned across **$M=3$ hospitals ($H_1=835, H_2=835, H_3=834$)** for Q1 / *IEEE Transactions*-grade empirical scalability benchmarks in **J1** ($N \in \{104, 504, 1000, 2504\}$ and $L \in \{4096, 8192, 100000\}$).
+- **Tier 3 — NCBI ClinVar Pathogenic Spike-In & Biobank Resampling ($N=10,000$–$100,000$):** Genuine Chromosome 22 `CLNSIG=Pathogenic/Likely_pathogenic` coordinates from **NCBI ClinVar** (and **MGeND**, Japan's clinical variant database) spiked into case patients ($k=20$ loci at $70\%$–$100\%$ penetrance), plus LD-preserving **HAPGEN2 / msprime** scaling.
+- **jMorp / ToMMo (54KJPN) & IRUD:** Japanese population allele frequency reference (`jMorp`, local equivalent of `gnomAD`) and Japan's national rare-disease diagnostic network (`IRUD`, where **Okayama University Hospital is an official clinical hub** for future IRB-approved real data).
 
 ### Pre-Repository Single-Key BFV Exploration vs. Current Pipeline
 - Prior to setting up this repository, an external exploratory test (`prep_jpt.py` + `demo_hamming_he.py` on $104$ JPT $\times 4,096$ common SNPs with $\text{MAF} \ge 5\%$ in TenSEAL) measured baseline single-key BFV arithmetic: `0.49 s` KeyGen, `~422 KB` ciphertext/patient, `102.2 ms/patient` (`ct×ct`), and `100%` arithmetic agreement.

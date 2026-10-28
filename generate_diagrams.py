@@ -58,10 +58,10 @@ svg_literature = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 76
 
     <rect x="48" y="290" width="329" height="130" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
     <text x="60" y="312" font-size="13" font-weight="700" fill="#b91c1c">Limitation / Research Gap:</text>
-    <text x="60" y="333" font-size="12" fill="#7f1d1d">✗ Restricted to Mendelian Family Trio filtering</text>
-    <text x="72" y="349" font-size="12" fill="#7f1d1d">(Proband + Mother + Father inheritance).</text>
-    <text x="60" y="369" font-size="12" fill="#7f1d1d">✗ Cannot compute cross-patient similarity</text>
-    <text x="72" y="385" font-size="12" fill="#7f1d1d">(Jaccard) across unrelated individuals.</text>
+    <text x="60" y="333" font-size="12" fill="#7f1d1d">✗ Restricted to locus-by-locus Mendelian filtering</text>
+    <text x="72" y="349" font-size="12" fill="#7f1d1d">(Recessive, Dominant, de novo on trios &amp; cohorts).</text>
+    <text x="60" y="369" font-size="12" fill="#7f1d1d">✗ Cannot compute pairwise multi-locus Jaccard</text>
+    <text x="72" y="385" font-size="12" fill="#7f1d1d">similarity across unrelated patients.</text>
     <text x="60" y="405" font-size="12" fill="#7f1d1d">✗ No 1-bit threshold comparison gate.</text>
   </g>
 

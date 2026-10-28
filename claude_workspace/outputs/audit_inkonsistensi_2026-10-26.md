@@ -77,7 +77,7 @@ Keputusan baru dari Sensei: **syarat lulus = published** (bukan submitted/accept
 - SQUiD (Blindenbach 2024): roadmap = MHE via Lattigo, komite multi-institusi; gap file = BGV via PALISADE/OpenFHE, cloud tunggal.
 - PRISM: roadmap/README = btaf468 (Vol. 41 No. 10, Okt 2025); gap file = btae717 dan label "TFHE BGV/BFV".
 - Namazi 2025: btaf082 (roadmap) vs btae754 (gap file). Saleem 2025: daftar penulis berbeda, DOI btae788.
-- Al Aziz 2024: *Information* 15(3), 158 (roadmap) vs 15(2), info15020084 (gap file); satu mengatakan TFHE paralel, satu GPU-TFHE.
+- Al Aziz 2024: *Information* 15(3), 158 (roadmap) vs 15(2), info15020084 (gap file); satu mengatakan TFHE paralel, satu GPU-TFHE. **[Diperiksa 26 Okt, putaran 4: kedua kutipan alternatif ini SALAH — 15(2):84 = "Directed Criminal Networks…" dan 15(3):158 = "Detect with Style…", keduanya paper lain. Kutipan yang benar: *Information* 15(1), 40, `10.3390/info15010040`. Baris ini dipertahankan hanya sebagai catatan riwayat audit.]**
 - Entri #4 roadmap tertulis "Match Quest Authors" (bukan sitasi nyata). Entri #9, #11, #12, #13, #15 adalah deskripsi generik ("Fed-LSH frameworks", "Venkatesan et al." dll.), bukan sitasi yang dapat diverifikasi.
 - edaBits diatribusikan ke "Keller, Crypto 2020"; edaBits adalah Escudero dkk. (CRYPTO 2020); MP-SPDZ adalah Keller (CCS 2020).
 - Roadmap mengklaim PRISMA dan ">60 studi primer", tetapi matriks hanya memuat 14–15 entri dan tidak ada log penyaringan.

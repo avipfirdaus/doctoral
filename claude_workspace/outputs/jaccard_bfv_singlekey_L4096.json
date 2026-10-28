@@ -1,0 +1,31 @@
+{
+  "script": "jaccard_bfv_singlekey.py",
+  "data": "SYNTHETIC (planted k=20 signature, 85% penetrance, 15 cases)",
+  "scheme": {"library": "tenseal 0.3.18", "type": "BFV", "poly_modulus_degree": 8192, "plain_modulus": 1032193, "L": 4096, "ciphertexts_per_vector": 1, "multiplicative_depth": 1},
+  "cohort": {"N": 104, "db_size_per_query": 99, "n_queries": 5, "active_variants_min_median_max": [5, 26, 55]},
+  "thresholds": ["1/2", "1/3", "3/4"],
+  "pairs_evaluated": 495,
+  "score_evaluations": 1485,
+  "exactness": {"ip_mismatches": 0, "Z_mismatches": 0, "bit_mismatches_vs_Fraction": 0, "guard2_violations": 0, "Z_range_observed": [-279, 7], "signed_limit_pm": 516096, "pairs_with_Z_equal_0_(J_equals_threshold)": 0},
+  "latency": {
+    "keygen_incl_galois_s": 0.729,
+    "encrypt_patient_vector+norm_ms": {"n": 99, "median_ms": 11.13, "p95_ms": 13.94, "mean_ms": 11.62},
+    "encrypt_query_vector+norm_ms": {"n": 5, "median_ms": 10.94, "p95_ms": 13.99, "mean_ms": 11.44},
+    "dot_ct_x_ct_per_pair_ms": {"n": 495, "median_ms": 48.55, "p95_ms": 57.67, "mean_ms": 49.78},
+    "affine_Z_per_threshold_ms": {"n": 495, "median_ms": 0.57, "p95_ms": 0.73, "mean_ms": 0.6},
+    "decrypt_test_only_per_pair_ms": {"n": 495, "median_ms": 3.98, "p95_ms": 4.85, "mean_ms": 4.13}
+  },
+  "ciphertext_size_KB_per_vector": 422.4,
+  "retrieval_on_labels(synthetic_unless_real)": {
+    "1/2": {"tp": 0, "fp": 0, "fn": 50, "tn": 445},
+    "1/3": {"tp": 5, "fp": 0, "fn": 45, "tn": 445},
+    "3/4": {"tp": 0, "fp": 0, "fn": 50, "tn": 445}
+  },
+  "edge_cases": {
+    "empty_vs_empty_without_guard": {"Z": 0, "bit_if_unguarded": 1, "note": "J(0,0)=0/0 undefined but Z=0 would give bit 1; Guard 1 rejects |q|<1"},
+    "disjoint_example": {"Z": -6, "bit": 0},
+    "identical_example(w=5)": {"Z": 5, "bit": 1},
+    "encrypted_boundary_pair_J=1/2": {"Z_decrypted(test only)": 0, "bit": 1, "expected_bit": 1}
+  },
+  "caveat": "Z decrypted for verification only; protocol never decrypts Z. Synthetic data unless --npy is given. TenSEAL dot() cannot sum 8192 slots in one ciphertext (error 'step count too large'), so L=8192 uses 2 ciphertexts of 4096 slots per vector. The single-ciphertext 12 column rotations + 1 row swap design needs SEAL/OpenFHE and is NOT tested here."
+}

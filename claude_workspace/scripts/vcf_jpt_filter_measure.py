@@ -2,36 +2,37 @@
 """
 vcf_jpt_filter_measure.py
 =========================
-Measures how three definitions of "rare biallelic SNP" (MAF < 1%) change the
-patient vectors x_i in {0,1}^L built from the 1000 Genomes Phase 3 JPT cohort
-(N = 104 -> 208 haplotypes).  Project: Encrypted Similar-Patient Search for
-Rare Disease (PhD @avip, Okayama University).
+Measures how four definitions of "rare biallelic SNP" (MAF < 1%) change the
+patient vectors x_i in {0,1}^L built from the 3-Tier 1000 Genomes Phase 3
+Chromosome 22 cohort:
+  - Tier 1a (--pop JPT): N = 104 Japanese in Tokyo (208 haplotypes)
+  - Tier 1b (--pop EAS): N = 504 East Asian super-population (1,008 haplotypes)
+  - Tier 2  (--pop ALL): N = 2,504 Full 1000G Phase 3 unrelated cohort (5,008 haplotypes)
+Project: Encrypted Similar-Patient Search for Rare Disease (PhD @avip, Okayama University).
 
 Filters (all: biallelic SNP only; carrier = >=1 copy of the MINOR allele):
-  A1  reference population : EAS_AF  minor-allele freq < 0.01  AND MAC_JPT >= 1
-  A2  reference population : global AF minor-allele freq < 0.01 AND MAC_JPT >= 1
-  B   in-sample strict     : MAF_JPT < 0.01   -> MAC_JPT in {1,2}   (of 208)
-  C   in-sample loose      : MAF_JPT <= 0.02  -> MAC_JPT in {1,2,3,4}
+  A1  reference population : EAS_AF  minor-allele freq < 0.01  AND in-cohort MAC >= 1
+  A2  reference population : global AF minor-allele freq < 0.01 AND in-cohort MAC >= 1
+  B   in-sample strict     : in-cohort MAF < 0.01
+  C   in-sample loose      : in-cohort MAF <= 0.02
 
 For each filter and L in {4096, 8192} (default) it samples L variants from the
 filter's candidate pool (seeded, uniform, without replacement; if the pool has
 < L variants, ALL are used and the row is flagged SHORTFALL) and reports, over
 the N patients: min / median / mean / max of |x_i|, number of empty vectors
 (|x_i| == 0), and number of vectors violating the project guard
-1 <= |x_i| <= w_max (default 500).
+1 <= |x_i| <= w_max (default 500). Also optionally cross-references NCBI ClinVar
+pathogenic/likely-pathogenic Chr22 loci (--clinvar-vcf).
 
 NOTE: this is a plaintext measurement script. It touches no encryption and
 releases no scores; it only characterises the input vectors (Step 0).
 
-Usage (real data, Chr22):
+Usage (real data, Chr22 across 3 Tiers):
   python vcf_jpt_filter_measure.py \
       --vcf ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz \
       --panel integrated_call_samples_v3.20130502.ALL.panel --pop JPT \
       --L 4096 8192 --seed 42 --repeats 5 --outdir <claude_workspace/outputs>
-
-Usage (self-test on synthetic data):
-  python vcf_jpt_filter_measure.py --make-synthetic synth.vcf --panel-out synth.panel
-  python vcf_jpt_filter_measure.py --vcf synth.vcf --panel synth.panel --pop JPT
+  # Repeat with --pop EAS (N=504) and --pop ALL (N=2,504)
 """
 import argparse
 import csv
@@ -55,16 +56,45 @@ def open_text(path):
 
 
 def read_panel(panel_path, pop):
+    """Read sample IDs matching sub-pop (e.g. JPT), super-pop (e.g. EAS), or ALL (N=2,504)."""
     samples = []
+    pop_upper = pop.upper()
     with open(panel_path) as fh:
         header = fh.readline().rstrip("\n").split("\t")
         for line in fh:
             f = line.rstrip("\n").split("\t")
-            if len(f) < 2:
+            if len(f) < 2 or not f[0]:
                 continue
-            if f[1] == pop:
+            sub_pop = f[1]
+            super_pop = f[2] if len(f) >= 3 else ""
+            if pop_upper == "ALL" or sub_pop == pop or super_pop == pop:
                 samples.append(f[0])
     return samples
+
+
+def read_clinvar_pathogenic_positions(clinvar_vcf_path, chrom="22"):
+    """Load Chr22 positions annotated as Pathogenic / Likely_pathogenic in NCBI ClinVar VCF."""
+    if not clinvar_vcf_path or not os.path.exists(clinvar_vcf_path):
+        return set()
+    positions = set()
+    with open_text(clinvar_vcf_path) as fh:
+        for line in fh:
+            if line.startswith("#"):
+                continue
+            f = line.rstrip("\n").split("\t")
+            if len(f) < 8:
+                continue
+            c = f[0].replace("chr", "")
+            if c != str(chrom):
+                continue
+            info = f[7]
+            if "Pathogenic" in info or "Likely_pathogenic" in info:
+                if "Conflicting" not in info:
+                    try:
+                        positions.add(int(f[1]))
+                    except ValueError:
+                        pass
+    return positions
 
 
 def info_float(info, key):
@@ -179,14 +209,21 @@ def summarise(w, w_max):
     }
 
 
-def make_synthetic(vcf_out, panel_out, n_jpt=104, n_other=20, n_sites=30000, seed=7):
-    """Neutral-like SFS (P(AC=k) ~ 1/k) with INFO AF / EAS_AF tags."""
+def make_synthetic(vcf_out, panel_out, n_jpt=104, n_eas_other=400, n_other=20, n_sites=30000, seed=7):
+    """Neutral-like SFS (P(AC=k) ~ 1/k) with INFO AF / EAS_AF tags supporting JPT (104), EAS (504), and ALL."""
     rng = random.Random(seed)
-    samples = [f"JPT{i:03d}" for i in range(n_jpt)] + [f"OTH{i:03d}" for i in range(n_other)]
+    jpt_samples = [f"JPT{i:03d}" for i in range(n_jpt)]
+    chb_samples = [f"CHB{i:03d}" for i in range(n_eas_other)]
+    oth_samples = [f"EUR{i:03d}" for i in range(n_other)]
+    samples = jpt_samples + chb_samples + oth_samples
     with open(panel_out, "w") as p:
         p.write("sample\tpop\tsuper_pop\tgender\n")
-        for s in samples:
-            p.write(f"{s}\t{'JPT' if s.startswith('JPT') else 'CEU'}\tX\tmale\n")
+        for s in jpt_samples:
+            p.write(f"{s}\tJPT\tEAS\tmale\n")
+        for s in chb_samples:
+            p.write(f"{s}\tCHB\tEAS\tfemale\n")
+        for s in oth_samples:
+            p.write(f"{s}\tCEU\tEUR\tmale\n")
     ks = list(range(1, 60))
     wts = [1.0 / k for k in ks]
     with open(vcf_out, "w") as v:
@@ -211,7 +248,7 @@ def make_synthetic(vcf_out, panel_out, n_jpt=104, n_other=20, n_sites=30000, see
             gts = []
             for i in range(n_jpt):
                 gts.append(f"{hap[2*i]}|{hap[2*i+1]}")
-            for _ in range(n_other):
+            for _ in range(n_eas_other + n_other):
                 gts.append("0|0")
             v.write(f"22\t{pos}\t.\t{ref}\t{alt}\t100\tPASS\t{info}\tGT\t" + "\t".join(gts) + "\n")
 
@@ -220,7 +257,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--vcf")
     ap.add_argument("--panel")
-    ap.add_argument("--pop", default="JPT")
+    ap.add_argument("--pop", default="JPT", help="Sub-pop (JPT), Super-pop (EAS), or ALL (N=2,504)")
+    ap.add_argument("--clinvar-vcf", default=None, help="Optional NCBI ClinVar VCF (GRCh37 Chr22) to count pathogenic overlaps")
     ap.add_argument("--L", type=int, nargs="+", default=[4096, 8192])
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--repeats", type=int, default=5, help="independent panel samplings per (filter, L)")

@@ -5,11 +5,14 @@ description: Cryptographic, genomic VCF pipeline, and benchmarking rules for the
 
 # FHE Genomic Protocol & Coding Guardrails
 
-## 1. Genomic Data Preprocessing (Step 0)
-- **Cohort:** 1000 Genomes Project Phase 3 VCF — Japanese in Tokyo (**JPT**, $N=104$ diploid individuals / $208$ haplotypes, Chromosome 22) as single-population ancestry control, scaled up to $N=1,000$–$100,000$ via LD-preserving **HAPGEN2 / msprime**.
-- **Rare Variant Definition ($\text{MAF} < 1\%$):**
-  - Filter for biallelic SNPs using **external reference population frequency $\text{MAF}_{\text{ref}} < 1\%$** (`INFO/EAS_AF < 0.01` from 1000G East Asian $N=504$, `INFO/AF < 0.01` from 1000G Global $N=2504$, or ToMMo jMorp 54KJPN / gnomAD) with $\text{MAC}_{\text{JPT}} \ge 1$, OR compare against in-sample $\text{MAC}_{\text{JPT}} \in \{1,2\}$ ($\text{MAF}_{\text{JPT}} < 1\%$) and $\text{MAC}_{\text{JPT}} \in \{1..4\}$ ($\text{MAF}_{\text{JPT}} \le 2\%$).
-  - Plant $k=20$ rare pathogenic variants (guided by **ClinVar / MGeND**) at $70\%$–$100\%$ penetrance into simulated case patients across **3 uneven hospitals ($H_1, H_2, H_3$)**.
+## 1. Genomic Data Preprocessing (Step 0 — 3-Tier Q1 / IEEE Transactions Dataset Strategy)
+- **3-Tier Cohort Hierarchy (from `ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz`):**
+  1. **Tier 1a (`--pop JPT`, $N=104$ diploid individuals / $208$ haplotypes):** Homogeneous Japanese cohort for **C1** and single-population ancestry control in **J1**.
+  2. **Tier 1b (`--pop EAS`, $N=504$ East Asian individuals / $1,008$ haplotypes):** Super-population cohort (`JPT`+`CHB`+`CHS`+`CDX`+`KHV`) where $\text{MAF}_{\text{EAS}} < 1\%$ ($1\text{–}10$ allele copies) avoids singleton degeneracy.
+  3. **Tier 2 (`--pop ALL`, $N=2,504$ unrelated individuals / $5,008$ haplotypes):** Partitioned across **$M=3$ hospitals ($H_1=835, H_2=835, H_3=834$)** for Q1 / *IEEE Transactions* scalability curves ($N \in \{104, 504, 1000, 2504\}$ and $L \in \{4096, 8192, 100000\}$) in **J1**, scaled up to $N=10,000$–$100,000$ via LD-preserving **HAPGEN2 / msprime**.
+- **Rare Variant Definition ($\text{MAF} < 1\%$) & Tier 3 NCBI ClinVar Pathogenic Spike-In:**
+  - Filter for biallelic SNPs using **external reference population frequency $\text{MAF}_{\text{ref}} < 1\%$** (`INFO/EAS_AF < 0.01` from 1000G East Asian $N=504$, `INFO/AF < 0.01` from 1000G Global $N=2504$, or ToMMo jMorp 54KJPN / gnomAD) with in-cohort $\text{MAC} \ge 1$, OR compare against in-sample $\text{MAF} < 1\%$ and $\text{MAF} \le 2\%$.
+  - Plant $k=20$ genuine Chromosome 22 `CLNSIG=Pathogenic/Likely_pathogenic` rare variant coordinates from **NCBI ClinVar (`clinvar.vcf.gz`) / MGeND** at $70\%$–$100\%$ penetrance into simulated case patients across **3 uneven hospitals ($H_1, H_2, H_3$)**.
 - **Binary Carrier Encoding & Non-Empty Guard:** Map genotypes to sparse binary vectors $\mathbf{x}_i \in \{0,1\}^L$ ($L \in \{4096, 8192\}$):
   - `0/0` (Homozygous Reference) $\to 0$
   - `0/1` or `1/1` (Rare Variant Carrier) $\to 1$

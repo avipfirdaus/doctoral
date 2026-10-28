@@ -266,11 +266,11 @@ def create_v2_deck(output_path):
             ("Key Bottleneck:", "• Achieves O(log N) speed, BUT leaks Search & Access Patterns (visited tree branches), enabling LD inference.")
         ]),
         ("(d) Hardware Enclaves\n(TEE: Intel SGX / SEV)", RED_ALERT, [
-            ("What Exists:", "Decrypts VCF inside CPU enclave for near-plaintext matching speed."),
-            ("Key Bottleneck:", "• Vulnerable to silicon side-channel attacks (Prime+Probe, page-fault, ÆPIC Leak).\n• ORAM defense adds 10x–100x overhead.")
+            ("What Exists:", "SGX + Path-ORAM enclaves (e.g., SEDASGX, Li et al., Electronics 2023) run cohort statistical tests (~2.5x faster than non-SGX)."),
+            ("Key Bottleneck:", "• Relies on Intel SGX hardware trust root & microarchitectural side-channel assumptions.\n• SEDASGX targets chi-square/Fisher/LR statistics, not similarity search.")
         ]),
         ("(e) Hybrid Frameworks\n(Our Research Frontier)", GREEN_OK, [
-            ("What Exists:", "Early combinations of HE + MPC or LSH + masking."),
+            ("What Exists:", "IBD kinship LSH + MHE (SF-Relate, Hong et al., Genome Res. 2024) or early HE + MPC."),
             ("Our Breakthrough:", "• Unifies Division-Free BFV/BGV + 1-Bit MPC Release + Oblivious Sub-Linear LSH + Multiparty WAN Federation.")
         ])
     ]
@@ -290,22 +290,22 @@ def create_v2_deck(output_path):
     rows_s4 = [
         ["Prior Research (Authors, Year, Venue)", "What Already Exists (Current SOTA Capability)", "What is Missing / The Limitation (Open Research Gap)", "What We Propose & Which Gap It Closes (Our Novelty)"],
         [
-            "• Parallel BFV/BGV Search (IEEE Access 2023, Q1)\n• Bataa et al. (J. Comput. Biol. 2024, Q2)\n• Al Aziz et al. (Information 2024, Q2)",
-            "• Packs binary SNP vectors into BFV/BGV SIMD slots to compute inner products <q, x_i>.\n• Approximates division in CKKS or sends numerator & denominator to client.",
-            "GAP 1 (Non-Linear Division Bottleneck):\nInteger FHE (BFV/BGV) cannot divide |q cap x_i| / |q cup x_i| for Jaccard similarity. Sending numerator/denominator to the client leaks exact variant counts.",
-            "CLOSES GAP 1 -> Target C1 (IEEE ICCE-TW) & J1 (Q1):\n• Propose Exact Algebraic Cross-Multiplication in BFV/BGV:\n  Z_i = (tau_den + tau_num)<q, x_i> - tau_num|q| - tau_num|x_i| >= 0\n• Evaluates Jaccard threshold in Multiplicative Depth = 1 with ZERO division and ZERO approximation error."
+            "• Akkaya et al. / PRISM (Bioinformatics 2025, Q1, btaf468)\n• Bataa et al. (J. Comput. Biol. 2024, Q2)\n• Al Aziz, Tamal, & Mohammed (Information 2024, 15(1):40, Q2)",
+            "• PRISM uses Threshold BFV + ADD-IN for locus-wise Mendelian filtering (trios & cohorts).\n• Al Aziz et al. use GPU/CPU bitwise TFHE on short gene bit-vectors (m <= 256) for Hamming, banded ED, & set-maximal match (~12 min at m=128).",
+            "GAP 1 (Non-Linear Division Bottleneck):\nInteger FHE (BFV/BGV) cannot divide |q cap x_i| / |q cup x_i| for multi-locus Jaccard similarity, while bitwise TFHE lacks SIMD slot packing throughput.",
+            "CLOSES GAP 1 -> Target C1 (IEEE ICCE-TW) & J1 (Q1):\n• Propose Exact Algebraic Cross-Multiplication in BFV/BGV:\n  Z_i = (a + b)<q, x_i> - a(|q| + |x_i|) >= 0\n• Evaluates Jaccard threshold at Multiplicative Depth = 1 with Guards 1 & 2 (t=1032193) and ZERO division error."
         ],
         [
-            "• Saleem, Sav, Ayoz, Cicek, & Ayday (Bioinformatics 2025, Q1)\n• Blindenbach et al. / SQUiD (Genome Biology 2024, Q1)\n• Ayoz et al. (PoPETs 2021, Q1)",
-            "• SQUiD computes biobank patient similarity scores via Multiparty HE.\n• Saleem et al. (2025) model Single-Stage Joint Optimization LD reconstruction attacks.",
-            "GAP 2 (Continuous Score & Top-k Leakage):\nReleasing continuous similarity scores or Top-k rankings leaks high entropy per query. Attackers exploit public Linkage Disequilibrium (LD) matrices to reconstruct ~70% F1 of target genomes.",
-            "CLOSES GAP 2 -> Target J1 (IEEE Access Q1):\n• Propose Hybrid FHE-to-MPC with Strictly 1-Bit Boolean Release: Cloud masks [[Z_i + r_i]], converts to secret shares, and MPC extracts ONLY the sign bit b_i = I(Z_i >= 0) in {0,1}.\n• Prove Fano's Inequality Lower Bound: Guarantees >= 98% reconstruction error under clinical query budgets."
+            "• Saleem, Cicek, & Sav (Bioinformatics 2025, Q1, btaf273) & Saleem & Sav (2026)\n• Blindenbach et al. / SQUiD (Genome Biology 2024, Q1)\n• Ayoz, Ayday, & Cicek (PoPETs 2021, Q1)",
+            "• SQUiD computes biobank similarity vectors via Multiparty HE.\n• Saleem et al. (2025/2026) prove two-stage & joint optimization LD reconstruction attacks (F1 ~0.70–0.714).",
+            "GAP 2 (Continuous Score & Top-k Leakage):\nReleasing continuous similarity scores or numerators allows 2-query allele perturbation and LD genome reconstruction.",
+            "CLOSES GAP 2 -> Target J1 (IEEE Access Q1):\n• Propose 3-of-3 Multiparty BFV + Hybrid FHE-to-MPC (edaBits) releasing strictly 1 bit (Mode A cohort OR / Mode B per-patient).\n• Prove exact Residual Unrevealed Genomic Entropy Ratio (>=94.6%–99.2% under Query Budget B <= 20)."
         ],
         [
-            "• OpenFHE / SEAL / Lattigo Studies (2022–2025)\n• MP-SPDZ & Match Quest (PoPETs 2025, Q1)",
-            "• Separate benchmarks for FHE-only arithmetic or MPC-only string/distance matching on heterogeneous datasets.",
-            "GAP 3 (Lack of Fair Head-to-Head Benchmark):\nNo standardized apple-to-apple comparison between Pure FHE, Pure MPC (edaBits/GC), and Hybrid FHE-to-MPC on 1000 Genomes VCF across LAN and WAN.",
-            "CLOSES GAP 3 -> Target C1 & J1 (IEEE Access Q1):\n• Build a unified open-source benchmark suite comparing BFV/BGV/CKKS (OpenFHE/SEAL/Lattigo) vs. MP-SPDZ vs. Our Hybrid FHE-to-MPC across N = 500..10,000 patients & L = 1k..100k SNPs on LAN (0.2ms) and WAN (50–100ms)."
+            "• OpenFHE / SEAL / Lattigo Studies (2021–2025)\n• Gao et al. / SecurED (PoPETs 2025(2):479–493, Q1)",
+            "• SecurED computes exact DNA edit distance in 2PC MP-SPDZ (1,000 bp: 0.704s LAN / 8.230s WAN / 255.2 MB GC).\n• Separate FHE vs. MPC benchmarks on different tasks.",
+            "GAP 3 (Lack of Fair Head-to-Head Benchmark):\nNo standardized apple-to-apple comparison between Integer FHE, Pure 3-Party MPC (MP-SPDZ edaBits), and Hybrid FHE-to-MPC on 3-Tier 1000 Genomes VCF across LAN and WAN.",
+            "CLOSES GAP 3 -> Target C1 & J1 (IEEE Access Q1):\n• Build a unified benchmark suite comparing BFV/BGV vs. 3-party MP-SPDZ vs. Our Hybrid FHE-to-MPC across 3-Tier 1000G Phase 3 (N=104 JPT, N=504 EAS, N=2,504 Full + ClinVar, up to N=10,000) on LAN and WAN."
         ]
     ]
 
@@ -352,16 +352,16 @@ def create_v2_deck(output_path):
     rows_s5 = [
         ["Prior Research (Authors, Year, Venue)", "What Already Exists (Current SOTA Capability)", "What is Missing / The Limitation (Open Research Gap)", "What We Propose & Which Gap It Closes (Our Novelty)"],
         [
-            "• Gong et al. / PGSSQ (IEEE TDSC 2025, Q1)\n• Fed-LSH & Encrypted Bloom Filters (BMC Med. Genomics / MDPI 2023–2024, Q2)\n• Prefix-Tree MPC (CBM 2023, Q1)",
-            "• PGSSQ builds a Genomic Evaluation Tree (GE-Tree) achieving sub-linear O(log N) search.\n• Fed-LSH groups similar patients into hash buckets.",
-            "GAP 4 (O(N) Scan vs. Sub-Linear Access Leakage):\nPure FHE/MPC requires slow O(N) linear scans on biobanks (N = 100k), whereas tree/LSH indexes leak Search & Access Patterns (visited tree branches & bucket sizes) to the cloud.",
-            "CLOSES GAP 4 -> Target C2 (IEEE BIBM/RECOMB) & J2 (Q1):\n• Propose 2-Tier Oblivious Sub-Linear Indexing: PRP-shuffled & padded LSH/MinHash buckets extracted blindly via a Homomorphic Multiplexer (PIR-style).\n• Achieves 15x–40x speedup O(N^rho) with >= 99.2% Recall and ZERO access pattern leakage."
+            "• Gong et al. / PGSSQ (IEEE TDSC 2025, 22(6):6058–6073, Q1)\n• Zhu, Ayday, Vitenberg, & Veeraragavan (IEEE TDSC 2022, 19(4):2771–2788, Q1)\n• Hong et al. / SF-Relate (Genome Res. 2024, Q1) & Li et al. / SEDASGX (Electronics 2023, Q2)",
+            "• PGSSQ builds a Genomic Evaluation Tree (GE-Tree) achieving sub-linear O(log N) search.\n• Zhu et al. (2022) cluster PRF-masked Bloom filters by cosine similarity; SF-Relate uses IBD-LSH for kinship.",
+            "GAP 4 (O(N) Scan vs. Sub-Linear Access Leakage):\nPure FHE/MPC requires slow O(N) linear scans on biobanks (N = 100k), whereas tree/Bloom indexes rely on cloud index traversal or leak access patterns.",
+            "CLOSES GAP 4 -> Target C2 (IEEE BIBM/RECOMB) & J2 (Q1):\n• Propose Oblivious MinHash LSH Blocking with static dummy bucket padding (B_max) for sub-linear O(N/B_buckets) biobank search with zero access pattern leakage."
         ],
         [
-            "• Namazi et al. (Bioinformatics 2025, Q1)\n• Sav et al. (PNAS 2023, Q1)\n• Match Quest (PoPETs 2025, Q1)",
-            "• Namazi et al. use Multi-Key FHE (MK-FHE) for independent hospital keys.\n• Sav et al. use Multiparty CKKS for oncology survival regression.",
-            "GAP 5 (Multi-Hospital WAN vs. Relinearization):\nIn MK-FHE, ciphertext size and relinearization keys grow linearly/quadratically with M hospitals. In pure MPC, multi-round comparisons stall over high-latency WANs.",
-            "CLOSES GAP 5 -> Target J2 (IEEE Access Q1 / JBHI Q1):\n• Propose Multi-Hospital Federated Sub-Linear Search using Multiparty/Threshold BFV (Lattigo): Ciphertext size remains CONSTANT O(1) regardless of M hospitals.\n• Constant-Round (2-Round) Distributed Key-Switching & MPC Thresholding over WAN + private VCF locus alignment."
+            "• Namazi et al. (Bioinformatics 2025, btae754, Q1)\n• Geva et al. (PNAS 2023, e2304415120, Q1) & Froelicher et al. / FAMHE (Nat. Comm. 2021, Q1)\n• Gao et al. / SecurED (PoPETs 2025, Q1)",
+            "• Namazi et al. use Multi-Key FHE (MK-FHE) for independent hospital keys.\n• FAMHE & Geva et al. use Multiparty FHE for cohort survival/GWAS.",
+            "GAP 5 (Multi-Hospital WAN vs. Relinearization):\nIn MK-FHE, ciphertext size and relinearization keys grow with M hospitals. In pure MPC, multi-round comparisons stall over high-latency WANs.",
+            "CLOSES GAP 5 -> Target J2 (IEEE Access Q1 / TDSC / JBHI Q1):\n• Upgrade from Year-1 3-of-3 additive to fault-tolerant t-of-M Shamir Threshold BFV (M=5..10 hospitals, tolerating offline hospitals): Ciphertext size remains CONSTANT O(1) over WAN + Private Variant Set Alignment."
         ],
         [
             "• All Semi-Honest Genomic Search Protocols (2021–2025)",
@@ -411,14 +411,14 @@ def create_v2_deck(output_path):
     add_header(s6, "Master Comparison Matrix: Prior SOTA Frameworks vs. Our Proposed PhD Work", "5. At-a-Glance Feature & Security Checklist", 6)
 
     rows_s6 = [
-        ["Evaluation Criterion & Research Gap", "Integer FHE\n(IEEE Access '23)", "SQUiD MHE\n(Genome Biol. '24)", "Multi-Key FHE\n(Namazi, Bioinfo. '25)", "PGSSQ GE-Tree\n(Gong, TDSC '25)", "Match Quest MPC\n(PoPETs '25)", "OUR PROPOSED PhD\nFRAMEWORK (C1–J3)"],
-        ["1. Exact Jaccard/Cosine without Division Error (Gap 1)", "✗ (No division;\nleaks u, v)", "✗ (Approximate\nCKKS polynomial)", "✗ (Linear Hamming /\nInner Prod. only)", "✗ (Approximate\nEdit Distance)", "✓ (Exact via\nBoolean circuit)", "✓ YES (Exact Cross-Mult.\nin BFV/BGV, Depth=1) [C1/J1]"],
-        ["2. Strictly 1-Bit Output / Defeats LD Attacks (Gap 2)", "✗ (Leaks full\nnumerator/denom.)", "✗ (Leaks continuous\nsimilarity vector)", "✗ (Leaks distance\nscores / ranking)", "✗ (Leaks candidate\nsubset volume)", "✗ (Reveals match\nscores/locations)", "✓ YES (Strictly 1-Bit MSB\n+ Fano's Bound >=98%) [J1]"],
-        ["3. Fair Benchmark: FHE vs. MPC on 1000G LAN/WAN (Gap 3)", "✗ (FHE only,\nLAN only)", "✗ (MHE only,\nno MPC baseline)", "✗ (MK-FHE only)", "✗ (SSE Tree only)", "✗ (2PC only)", "✓ YES (OpenFHE/SEAL/Lattigo\nvs. MP-SPDZ LAN/WAN) [C1/J1]"],
-        ["4. Sub-Linear Biobank Search Speed O(N^rho) (Gap 4)", "✗ (Linear O(N)\nfull scan)", "✗ (Linear O(N)\nfull scan)", "✗ (Linear O(N)\nfull scan)", "✓ (Sub-linear\nO(log N) tree)", "✗ (Linear O(N)\nfull scan)", "✓ YES (15x–40x speedup via\nOblivious LSH) [C2/J2]"],
-        ["5. Zero Search / Access Pattern Leakage (Gap 4)", "✓ (Oblivious\nSIMD scan)", "✓ (Oblivious\nSIMD scan)", "✓ (Oblivious\nSIMD scan)", "✗ (Leaks tree path\n& branch access!)", "✓ (Oblivious\nMPC scan)", "✓ YES (Homomorphic\nMultiplexer / Blind Bucket) [C2]"],
-        ["6. Multi-Hospital WAN Scalability & O(1) Ciphertext (Gap 5)", "✗ (Single-key\nsingle cloud)", "✓ (Multiparty\nLattigo MHE)", "✗ (Ciphertext blows\nup with M hospitals)", "✗ (Single cloud\narchitecture)", "✗ (High RTT rounds\nin WAN)", "✓ YES (Multiparty BFV +\n2-Round WAN Threshold) [J2]"],
-        ["7. Malicious Client Input Verification & LD Budget (Gap 6)", "✗ (Semi-honest\nclient only)", "✗ (Semi-honest\nclient only)", "✗ (Semi-honest\nclient only)", "✗ (Semi-honest\nclient only)", "✗ (Semi-honest\nclient only)", "✓ YES (Lattice ZK-PoK +\nDynamic LD Budget) [J3-B]"]
+        ["Evaluation Criterion & Research Gap", "PRISM Threshold BFV\n(Akkaya, Bioinfo. '25)", "SQUiD MHE\n(Genome Biol. '24)", "Multi-Key FHE\n(Namazi, Bioinfo. '25)", "PGSSQ GE-Tree\n(Gong, TDSC '25)", "SecurED MPC\n(Gao, PoPETs '25)", "OUR PROPOSED PhD\nFRAMEWORK (C1–J3)"],
+        ["1. Exact Multi-Locus Jaccard without Division (Gap 1)", "✗ (Locus-wise Mendelian\ninheritance filter only)", "✗ (Approximate\nCKKS / linear PRS)", "✗ (Linear Hamming /\nInner Prod. only)", "✗ (Approximate\nEdit Distance)", "✗ (Pairwise DNA\nEdit Distance)", "✓ YES (Exact Cross-Mult.\nin BFV/BGV, Depth=1) [C1/J1]"],
+        ["2. Strictly 1-Bit Output / Defeats LD Attacks (Gap 2)", "✗ (Outputs passing\nvariant counts/flags)", "✗ (Leaks continuous\nsimilarity vector)", "✗ (Leaks distance\nscores / ranking)", "✗ (Leaks candidate\nsubset volume)", "✗ (Reveals exact ED\n& threshold bound T')", "✓ YES (Strictly 1-Bit MSB\n+ Entropy Bound >=94.6%) [J1]"],
+        ["3. Fair Benchmark: FHE vs. MPC on 1000G LAN/WAN (Gap 3)", "✗ (FHE only,\nno MPC baseline)", "✗ (MHE only,\nno MPC baseline)", "✗ (MK-FHE only)", "✗ (SSE Tree only)", "✗ (2PC Edit Dist.\nonly)", "✓ YES (OpenFHE/Lattigo\nvs. MP-SPDZ LAN/WAN) [C1/J1]"],
+        ["4. Sub-Linear Biobank Search Speed O(N/B) (Gap 4)", "✗ (Locus-by-locus\nlinear scan)", "✗ (Linear O(N)\nfull scan)", "✗ (Linear O(N)\nfull scan)", "✓ (Sub-linear\nO(log N) tree)", "✗ (Pairwise O(N)\nscan)", "✓ YES (Sub-linear via\nOblivious LSH + Padding) [C2/J2]"],
+        ["5. Zero Search / Access Pattern Leakage (Gap 4)", "✓ (Oblivious\nSIMD scan)", "✓ (Oblivious\nSIMD scan)", "✓ (Oblivious\nSIMD scan)", "✗ (Leaks tree path\n& branch access!)", "✓ (Oblivious\n2PC circuit)", "✓ YES (Static Dummy\nBucket Padding B_max) [C2]"],
+        ["6. Multi-Hospital WAN Scalability & O(1) Ciphertext (Gap 5)", "✓ (Threshold BFV\nacross centers)", "✓ (Multiparty\nBGV/CKKS)", "✗ (Ciphertext blows\nup with M hospitals)", "✗ (Single-owner\nsymmetric key)", "✗ (255–404 MB/pair\ncomm. in WAN)", "✓ YES (3-of-3 in J1 ->\nt-of-M Shamir in J2) [J1/J2]"],
+        ["7. Malicious Client Input Verification & LD Budget (Gap 6)", "✗ (Semi-honest\nclient only)", "✗ (Semi-honest\nclient only)", "✗ (Semi-honest\nclient only)", "✗ (Semi-honest\nclient only)", "✗ (Semi-honest\n2PC only)", "✓ YES (Lattice ZK-PoK +\nDynamic LD Budget) [J3-B]"]
     ]
 
     t_shape6 = s6.shapes.add_table(len(rows_s6), 7, Inches(0.35), Inches(1.25), Inches(12.633), Inches(5.7))

@@ -60,10 +60,10 @@
 
 ### Konten Slide: Breakdown 3 Jurnal Utama
 
-#### 1. **PRISM** — *Akkaya, Erdoğmuş, & Akgün (Bioinformatics, Vol. 41, Oct 2025)*
+#### 1. **PRISM** — *Akkaya, Erdoğmuş, & Akgün (Bioinformatics, Vol. 41, Issue 10, Oct 2025, `btaf468`)*
 * **Judul:** *"PRISM: privacy-preserving rare disease analysis using fully homomorphic encryption"*
-* **Teknik & Kelebihan:** Menggunakan **Threshold BFV (OpenFHE)** dengan *Distributed Key Generation (DKG)* tanpa *trusted dealer*, serta teknik **ADD-IN** (mengubah logika boolean menjadi penjumlahan integer, $17\times$–$22\times$ lebih cepat).
-* **Keterbatasan / Gap:** Hanya untuk **Mendelian Family Trio Filtering** (mencocokkan anak dengan ayah & ibu kandung untuk mutasi *recessive / dominant / de novo*). **Tidak bisa** mencari kemiripan (*Jaccard similarity*) antar-pasien lintas rumah sakit dan tidak mengeluarkan keputusan 1-bit.
+* **Teknik & Kelebihan:** Menggunakan **Threshold BFV (OpenFHE)** dengan *Distributed Key Generation (DKG)* tanpa *trusted dealer*, serta teknik **`MUL-IN` & `ADD-IN`** (mengubah logika penyaringan menjadi penjumlahan integer, $17\times$–$22\times$ lebih cepat).
+* **Keterbatasan / Gap:** Hanya untuk **penyaringan pewarisan Mendel lokus-demi-lokus (*locus-by-locus Mendelian inheritance filtering*: *recessive / dominant / de novo* pada trio keluarga maupun kohort kasus/kontrol — memeriksa apakah lokus tunggal yang persis sama dimiliki bersama oleh sampel terdampak). **Tidak bisa** menghitung kemiripan himpunan multi-lokus berpasangan (*Jaccard similarity*) antar-pasien lintas rumah sakit dan tidak mengeluarkan keputusan ambang batas 1-bit.
 
 #### 2. **FAMHE & Geva et al.** — *Froelicher et al. (Nature Comm. 2021) & Geva et al. (PNAS 2023)*
 * **Judul:** *"Truly privacy-preserving federated analytics for precision medicine with multiparty homomorphic encryption"*
