@@ -5,3 +5,6 @@ __pycache__/
 *.log
 .ipynb_checkpoints/
 ~$*
+*.vcf.gz
+claude_workspace/outputs/converted/chr22_variants_part*.csv
+
