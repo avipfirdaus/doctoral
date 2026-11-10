@@ -13,3 +13,4 @@ _archive/**/*.vcf.gz
 
 node_modules/
 package-lock.json
+.ghostex/
