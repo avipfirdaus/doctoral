@@ -1,0 +1,8 @@
+{
+  "name": "doctoral-presentation-generators",
+  "private": true,
+  "description": "Generators for presentations/ (see CLAUDE.md §5). Run `npm install` here once.",
+  "dependencies": {
+    "pptxgenjs": "3.12.0"
+  }
+}

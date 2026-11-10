@@ -1,8 +1,26 @@
+// Builds presentations/vcf_understanding/VCF_Understanding_1000G_v1_2026-11-10.pptx
+// Setup once:  cd presentations/generators && npm install      (installs pptxgenjs into ./node_modules)
+// Run:         node presentations/generators/build_vcf_understanding_deck.js
+// Env:  DECK_OUT=<file.pptx> writes elsewhere (e.g. a test copy); PPTX_THEME_JS=<path> overrides the theme helper.
+// For a new version, bump _vN_<date> in OUT (CLAUDE.md §5D) instead of overwriting.
+const path = require("path");
+const os = require("os");
+const fs = require("fs");
+// Let both this script and the skill's apply_theme.js find pptxgenjs in ./node_modules.
+process.env.NODE_PATH = [path.join(__dirname, "node_modules"), process.env.NODE_PATH || ""].filter(Boolean).join(path.delimiter);
+require("module").Module._initPaths();
 const pptxgen = require("pptxgenjs");
-// Output: presentations/vcf_understanding/ (bump _vN_<date> for a new version — CLAUDE.md §5D).
-const OUT = require("path").join(__dirname, "..", "vcf_understanding", "VCF_Understanding_1000G_v1_2026-11-10.pptx");
-// NOTE: applyTheme path below points to a cloud-sandbox skill folder; adjust it to run locally.
-const { applyTheme } = require("/root/.claude/skills/synced/2e932cb3-d906-47d3-9a05-87ec0253307b_636ac387-3e13-402a-bd8d-8e453e1b3935/pptx/scripts/apply_theme.js");
+
+const OUT = process.env.DECK_OUT || path.join(__dirname, "..", "vcf_understanding", "VCF_Understanding_1000G_v1_2026-11-10.pptx");
+const FIG = path.join(__dirname, "..", "..", "claude_workspace", "figures");   // fig_*.png live here
+const fig = (name) => path.join(FIG, name);
+
+// Theme helper from the synced "pptx" Claude skill, resolved from the current user's home
+// (works on Linux /home/vipkas and Windows C:\Users\ubvip alike).
+const THEME_JS = process.env.PPTX_THEME_JS || path.join(os.homedir(), ".claude", "skills", "synced",
+  "2e932cb3-d906-47d3-9a05-87ec0253307b_636ac387-3e13-402a-bd8d-8e453e1b3935", "pptx", "scripts", "apply_theme.js");
+if (!fs.existsSync(THEME_JS)) { console.error("Theme helper not found: " + THEME_JS + "\nSet PPTX_THEME_JS to apply_theme.js of the pptx skill."); process.exit(1); }
+const { applyTheme } = require(THEME_JS);
 
 const THEME = { name: "VCF Academic", headFontFace: "Cambria", bodyFontFace: "Calibri",
   colors: { dk1:"1A2238", lt1:"FFFFFF", dk2:"0C447C", lt2:"F3F5F9", accent1:"0C447C", accent2:"4F7F2A",
@@ -154,7 +172,7 @@ function arrow(s, x1, y, x2, col=GRAY) {
 {
   const s = slide("Reading real records: one row is one variant, one column is one person", "Reading real data",
    "These are real records taken from the first part of the chr22 file (selected rows, not every consecutive row). The ID column is a dot because no rsID is assigned in this file. Colours group columns by role.");
-  s.addImage({ path:"fig_vcf_top.png", x:0.6, y:1.35, w:12.13, h:4.05, altText:"Annotated first records of the chr22 VCF with column groups" });
+  s.addImage({ path:fig("fig_vcf_top.png"), x:0.6, y:1.35, w:12.13, h:4.05, altText:"Annotated first records of the chr22 VCF with column groups" });
   card(s,0.6,5.55,3.9,1.3,"Locus","CHROM and POS give the exact place on the genome.",BLUE,T.blue,{bs:13});
   card(s,4.72,5.55,3.9,1.3,"Alleles","REF is the reference letter, ALT the changed one.",GREEN,T.green,{bs:13});
   card(s,8.83,5.55,3.9,1.3,"Genotypes","One cell per person: 0|0, 0|1, 1|0 or 1|1.",PURPLE,T.purple,{bs:13});
@@ -164,7 +182,7 @@ function arrow(s, x1, y, x2, col=GRAY) {
 {
   const s = slide("Column dictionary and the INFO field decoded", "Reading real data",
    "AC counts alternate alleles among 5,008 chromosomes (2,504 people times two). AF equals AC divided by AN. Rare means AF below 1 percent.");
-  s.addImage({ path:"fig_vcf_bottom.png", x:0.6, y:1.35, w:12.13, h:3.66, altText:"Column dictionary and decoded INFO keys" });
+  s.addImage({ path:fig("fig_vcf_bottom.png"), x:0.6, y:1.35, w:12.13, h:3.66, altText:"Column dictionary and decoded INFO keys" });
   card(s,0.6,5.2,3.9,1.65,"AC and AN","AC = how many copies of ALT are observed. AN = total copies examined (5,008).",AMBER,T.amber,{bs:13});
   card(s,4.72,5.2,3.9,1.65,"AF","AF = AC / AN, the allele frequency in the whole cohort.",AMBER,T.amber,{bs:13});
   card(s,8.83,5.2,3.9,1.65,"Rare variant","We call a variant rare when its frequency is below 1% (AF < 0.01).",RED,T.red,{bs:13});
@@ -214,7 +232,7 @@ function arrow(s, x1, y, x2, col=GRAY) {
 {
   const s = slide("Population labels come from the panel file, not from the VCF", "Reading real data",
    "The VCF only has sample IDs. To find JPT people we look them up in the panel, then compute JPT allele frequency as AC_JPT divided by 208 (104 people times 2).");
-  s.addImage({ path:"fig_panel_jpt.png", x:2.0, y:1.3, w:9.33, h:4.4, altText:"Joining VCF sample IDs with the panel to derive JPT frequency" });
+  s.addImage({ path:fig("fig_panel_jpt.png"), x:2.0, y:1.3, w:9.33, h:4.4, altText:"Joining VCF sample IDs with the panel to derive JPT frequency" });
   card(s,0.6,5.85,12.13,1.0,"Key point","The VCF's EAS_AF refers to all 504 East Asians; JPT frequency must be computed from genotypes.",BLUE,T.blue,{hs:14,bs:13.5});
 }
 
@@ -222,7 +240,7 @@ function arrow(s, x1, y, x2, col=GRAY) {
 {
   const s = slide("The whole process in one picture: from VCF rows to a single yes/no bit", "Rare-disease matching",
    "Read left to right. Steps 1 to 4 happen inside each hospital: VCF rows are matched to the shared panel, turned into a bit vector and encrypted. The cloud computes on ciphertext only. The hospital committee decrypts jointly into secret shares, and an MPC step releases just one bit.");
-  s.addImage({ path:"fig_process_flow.png", x:1.47, y:1.4, w:10.4, h:5.37, altText:"Process flow from VCF to encrypted vector to one released bit" });
+  s.addImage({ path:fig("fig_process_flow.png"), x:1.47, y:1.4, w:10.4, h:5.37, altText:"Process flow from VCF to encrypted vector to one released bit" });
 }
 
 // 10 VCF -> vector

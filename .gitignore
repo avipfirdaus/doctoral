@@ -11,3 +11,5 @@ data/raw/*
 data/processed/**/*.npy
 _archive/**/*.vcf.gz
 
+node_modules/
+package-lock.json

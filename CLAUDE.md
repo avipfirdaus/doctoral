@@ -196,5 +196,5 @@ Always use these exact verified citations across all manuscripts:
 - **Commit `a009239`** (reorganisasi) di-rebase di atas `d4991ba` dari Windows (deck VCF Understanding 20 slide).
 - **Deck VCF Understanding dirapikan:** `presentations/vcf_understanding/VCF_Understanding_1000G_v1_2026-11-10.pptx`,
   naskah `presentations/notes/Penjelasan_VCF_Understanding_1000G_v1_2026-11-10.md`, generator
-  `presentations/generators/build_vcf_understanding_deck.js` (path `applyTheme` masih menunjuk folder skill sandbox cloud);
+  `presentations/generators/build_vcf_understanding_deck.js` (portabel: tema dicari di `~/.claude/skills/synced/…/pptx`, gambar dari `claude_workspace/figures/`; setup `npm install` di folder itu; diuji 2026-11-10: 20 slide, teks & tema sama, gambar identik piksel);
   `make_vcf_annotated.py` lama → `_archive/claude_workspace/scripts/make_vcf_annotated_v1.py` (versi aktif: `_v5`).
