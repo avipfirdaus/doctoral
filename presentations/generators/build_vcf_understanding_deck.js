@@ -1,4 +1,7 @@
 const pptxgen = require("pptxgenjs");
+// Output: presentations/vcf_understanding/ (bump _vN_<date> for a new version — CLAUDE.md §5D).
+const OUT = require("path").join(__dirname, "..", "vcf_understanding", "VCF_Understanding_1000G_v1_2026-11-10.pptx");
+// NOTE: applyTheme path below points to a cloud-sandbox skill folder; adjust it to run locally.
 const { applyTheme } = require("/root/.claude/skills/synced/2e932cb3-d906-47d3-9a05-87ec0253307b_636ac387-3e13-402a-bd8d-8e453e1b3935/pptx/scripts/apply_theme.js");
 
 const THEME = { name: "VCF Academic", headFontFace: "Cambria", bodyFontFace: "Calibri",
@@ -387,4 +390,4 @@ function arrow(s, x1, y, x2, col=GRAY) {
   card(s,7.3,1.45,5.43,3.9,"Next steps","Build the JPT rare-variant vectors from chr22.\nDecide the variant list shared across hospitals.\nBenchmark BFV inner product versus MP-SPDZ.",PURPLE,T.purple,{bs:14});
 }
 
-(async()=>{ await pres.writeFile({fileName:"VCF_Understanding_1000G.pptx"}); await applyTheme("VCF_Understanding_1000G.pptx",THEME); console.log("ok"); })();
+(async()=>{ await pres.writeFile({fileName:OUT}); await applyTheme(OUT,THEME); console.log("ok"); })();

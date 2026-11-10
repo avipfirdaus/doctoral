@@ -193,3 +193,8 @@ Always use these exact verified citations across all manuscripts:
   - Putuskan arsip: `Progress_Report_1_v1` vs `v2`; `Proposal_Scope_10slides_v3` vs `_with_notes_v3`.
   - VCF Chr22 asli belum diunduh ke `data/raw/`; definisi MAF final belum diputuskan (WP1).
   - Benchmark BFV single-key masih data SINTETIK; belum ada hasil REAL.
+- **Commit `a009239`** (reorganisasi) di-rebase di atas `d4991ba` dari Windows (deck VCF Understanding 20 slide).
+- **Deck VCF Understanding dirapikan:** `presentations/vcf_understanding/VCF_Understanding_1000G_v1_2026-11-10.pptx`,
+  naskah `presentations/notes/Penjelasan_VCF_Understanding_1000G_v1_2026-11-10.md`, generator
+  `presentations/generators/build_vcf_understanding_deck.js` (path `applyTheme` masih menunjuk folder skill sandbox cloud);
+  `make_vcf_annotated.py` lama → `_archive/claude_workspace/scripts/make_vcf_annotated_v1.py` (versi aktif: `_v5`).
