@@ -93,7 +93,7 @@ def main():
     draw.rounded_rectangle([70, y1_top + 80, 1170, y1_bot - 25], radius=12, fill=(239, 246, 255), outline=(59, 130, 246), width=2)
     draw.text((620, y1_top + 110), "KOLOM 1 s/d 8: KAMUS METADATA MUTASI (TERBUKA / PUBLIK)",
               fill=(30, 64, 175), font=f_card_title, anchor="mm")
-    draw.text((620, y1_top + 142), "Diekstrak ke: claude_workspace/outputs/converted_chr22/chr22_variants_part1..3.csv",
+    draw.text((620, y1_top + 142), "Diekstrak ke: data/processed/chr22_csv/chr22_variants_part1..3.csv",
               fill=(29, 78, 216), font=f_mono, anchor="mm")
 
     left_lines = [
@@ -348,7 +348,7 @@ def main():
         if idx < 3:
             draw_right_arrow(draw, bx2 + 4, boxes_4[idx + 1][0] - 4, (y4_top + 78 + y4_bot - 25) // 2)
 
-    out_dir = r"C:\Users\ubvip\Documents\1 okadai\doctoral\claude_workspace\figures"
+    out_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figures")  # claude_workspace/figures
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "complete_pipeline_vcf_to_bfv_jaccard.png")
     img.save(out_path, "PNG")

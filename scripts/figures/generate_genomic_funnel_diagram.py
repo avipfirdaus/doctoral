@@ -2,7 +2,7 @@ import os
 import shutil
 from PIL import Image, ImageDraw, ImageFont
 
-TARGET_DIR = r"C:\Users\ubvip\Documents\1 okadai\doctoral"
+TARGET_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "figures")  # <repo>/figures
 os.makedirs(TARGET_DIR, exist_ok=True)
 
 def get_font(size, bold=False):
@@ -258,14 +258,3 @@ if __name__ == "__main__":
     out_main = os.path.join(TARGET_DIR, "Genomic_Data_Funnel_From_3Billion_to_8192_FHE.png")
     draw_genomic_funnel(out_main)
 
-    # Also copy all previous key deliverables into C:\Users\ubvip\Documents\1 okadai\doctoral
-    prev_files = [
-        (r"c:\Users\ubvip\.gemini\antigravity\scratch\encrypted-genomic-search\figures\FHE_Genomic_Encryption_Pipeline.png", "FHE_Genomic_Encryption_Pipeline.png"),
-        (r"c:\Users\ubvip\.gemini\antigravity\scratch\encrypted-genomic-search\Presentasi_PhD_Genomic_Search_3Tahun.pptx", "Presentasi_PhD_Genomic_Search_3Tahun.pptx"),
-        (r"c:\Users\ubvip\.gemini\antigravity\scratch\encrypted-genomic-search\PhD_Proposal_V2_Concise_English.pptx", "PhD_Proposal_V2_Concise_English.pptx"),
-        (r"C:\Users\ubvip\.gemini\antigravity\brain\8bc75056-b5f2-4bfe-b418-57510f15a648\slr_phd_3year_roadmap.md", "SLR_dan_Roadmap_PhD_3Tahun.md"),
-    ]
-    for src, dst_name in prev_files:
-        if os.path.exists(src):
-            shutil.copy2(src, os.path.join(TARGET_DIR, dst_name))
-            print(f"Copied {dst_name} to {TARGET_DIR}")

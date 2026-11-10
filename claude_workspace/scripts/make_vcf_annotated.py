@@ -1,5 +1,5 @@
 # Generates vcf_annotated_example.svg (annotated VCF example, first 5 records of 1000G Phase 3 chr22).
-# Rows 1-5: CHROM/POS/ID/REF/ALT/AC/AF taken from claude_workspace/outputs/converted_chr22/chr22_variants_part1.csv.
+# Rows 1-5: CHROM/POS/ID/REF/ALT/AC/AF taken from data/processed/chr22_csv/chr22_variants_part1.csv.
 # QUAL/FILTER, GT cells and header text are illustrative/abridged (verify with: zcat <file>.vcf.gz | head).
 # Render to PNG:  rsvg-convert -z 2 -b white -o vcf_annotated_example.png vcf_annotated_example.svg
 # Fonts: DejaVu Sans Condensed / DejaVu Sans Mono.

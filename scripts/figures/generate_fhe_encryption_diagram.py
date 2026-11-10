@@ -240,7 +240,5 @@ def draw_pipeline_diagram(output_path):
     print(f"Saved high-res diagram to: {output_path}")
 
 if __name__ == "__main__":
-    out1 = r"C:\Users\ubvip\Documents\1 okadai\doctoral\figures\FHE_Genomic_Encryption_Pipeline.png"
-    out2 = r"C:\Users\ubvip\.gemini\antigravity\brain\8bc75056-b5f2-4bfe-b418-57510f15a648\FHE_Genomic_Encryption_Pipeline.png"
-    draw_pipeline_diagram(out1)
-    draw_pipeline_diagram(out2)
+    REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo root (works on Windows & Linux clones)
+    draw_pipeline_diagram(os.path.join(REPO_ROOT, "figures", "FHE_Genomic_Encryption_Pipeline.png"))

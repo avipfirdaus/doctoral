@@ -1,7 +1,7 @@
 # Script Presentasi v2: Scope Riset PhD (deck yang sudah kamu update)
 
 **Judul:** Encrypted Similar-Patient Search for Rare Disease
-**File sumber:** `Doctoral_Proposal_Scope_10slides.pptx` (versi terbaru, 12 slide)
+**File sumber:** `presentations/proposal/Proposal_Scope_10slides_v3_2026-10-28.pptx` (versi terbaru, 12 slide)
 **Cara pakai:** tiap slide punya dua bagian.
 - **Intinya (ID):** supaya kamu paham dan hafal alurnya.
 - **Say (EN):** kalimat sederhana yang bisa dibaca atau diucapkan langsung.

@@ -3,7 +3,7 @@
 *(Disusun Khusus untuk Background Kriptografi Klasik [AES/RSA] menuju Genomic Security, FHE, MPC, LSH & ZKP — Tersinkronisasi Penuh dengan `CLAUDE.md`)*
 
 > **Daftar File Visual Pendukung di Folder Ini (`C:\Users\ubvip\Documents\1 okadai\doctoral`):**
-> 1. `Genomic_Data_Funnel_From_3Billion_to_8192_FHE.png` — Visualisasi penyaringan data DNA dari 3,08 miliar huruf hingga 8.192 slot vektor biner FHE (Kotak 1 & Kotak 2).
+> 1. `figures/Genomic_Data_Funnel_From_3Billion_to_8192_FHE.png` — Visualisasi penyaringan data DNA dari 3,08 miliar huruf hingga 8.192 slot vektor biner FHE (Kotak 1 & Kotak 2).
 > 2. `figures/FHE_Genomic_Encryption_Pipeline.png` — Visualisasi 7 langkah enkripsi dan komputasi kemiripan pasien di atas FHE (Kotak 1 s/d Kotak 7).
 
 ---
@@ -13,7 +13,7 @@
 
 Sebelum masuk ke rumus kriptografi, bagian ini merangkum secara utuh dan berurutan seluruh jawaban atas pertanyaan mendasar mengenai bagaimana data biologis manusia yang sangat besar diubah menjadi deretan angka `0` dan `1` yang siap dienkripsi.
 
-![Diagram Penyaringan Data Genomik 3 Miliar ke 8192 Slot FHE](Genomic_Data_Funnel_From_3Billion_to_8192_FHE.png)
+![Diagram Penyaringan Data Genomik 3 Miliar ke 8192 Slot FHE](figures/Genomic_Data_Funnel_From_3Billion_to_8192_FHE.png)
 
 ---
 

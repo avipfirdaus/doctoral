@@ -8,8 +8,10 @@ for the Tuesday, Oct 20 Progress Report Presentation (Sensei-friendly edition):
 """
 
 import os
+_FIG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "figures")  # <repo>/figures
+os.makedirs(_FIG, exist_ok=True)
 
-os.makedirs("figures", exist_ok=True)
+os.makedirs(_FIG, exist_ok=True)
 
 # -------------------------------------------------------------------------
 # DIAGRAM 1: 3 MAIN JOURNALS BREAKDOWN & RESEARCH GAP
@@ -146,7 +148,7 @@ svg_literature = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 76
 </svg>
 """
 
-with open("figures/1_literature_gap_positioning.svg", "w", encoding="utf-8") as f:
+with open(os.path.join(_FIG, "1_literature_gap_positioning.svg"), "w", encoding="utf-8") as f:
     f.write(svg_literature)
 
 # -------------------------------------------------------------------------
@@ -329,7 +331,7 @@ svg_architecture = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 
 </svg>
 """
 
-with open("figures/2_system_architecture_and_protocol_flow.svg", "w", encoding="utf-8") as f:
+with open(os.path.join(_FIG, "2_system_architecture_and_protocol_flow.svg"), "w", encoding="utf-8") as f:
     f.write(svg_architecture)
 
 # -------------------------------------------------------------------------
@@ -482,7 +484,7 @@ svg_dataset = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" 
 </svg>
 """
 
-with open("figures/3_dataset_and_experimental_plan.svg", "w", encoding="utf-8") as f:
+with open(os.path.join(_FIG, "3_dataset_and_experimental_plan.svg"), "w", encoding="utf-8") as f:
     f.write(svg_dataset)
 
 # -------------------------------------------------------------------------
@@ -603,7 +605,7 @@ svg_visual_guide = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 
 </svg>
 """
 
-with open("figures/4_genomic_to_fhe_visual_guide.svg", "w", encoding="utf-8") as f:
+with open(os.path.join(_FIG, "4_genomic_to_fhe_visual_guide.svg"), "w", encoding="utf-8") as f:
     f.write(svg_visual_guide)
 
 print("Successfully generated all 4 SVG diagrams in figures/ directory.")

@@ -658,5 +658,5 @@ def create_v2_deck(output_path):
     print(f"V2 English Presentation saved successfully to: {output_path}")
 
 if __name__ == "__main__":
-    out_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PhD_Proposal_V2_Concise_English.pptx")
+    out_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "proposal", "Proposal_PhD_Concise_EN_v2_2026-10-28.pptx")  # bump vN/date for a new version
     create_v2_deck(out_file)

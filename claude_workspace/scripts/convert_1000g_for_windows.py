@@ -19,8 +19,8 @@ Turns the raw 1000 Genomes files into formats that open directly in Windows
 Pure standard library (openpyxl only for the optional .xlsx).  Reads .vcf and .vcf.gz.
 
 Examples (Windows, PowerShell):
-  python convert_1000g_for_windows.py --panel integrated_call_samples_v3.20130502.ALL.panel --outdir out
-  python convert_1000g_for_windows.py --panel integrated_call_samples_v3.20130502.ALL.panel ^
+  python convert_1000g_for_windows.py --panel data/reference/integrated_call_samples_v3.20130502.ALL.panel --outdir out
+  python convert_1000g_for_windows.py --panel data/reference/integrated_call_samples_v3.20130502.ALL.panel ^
       --vcf ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz --pop JPT --outdir out
 """
 import argparse

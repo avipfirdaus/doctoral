@@ -28,4 +28,5 @@ Always position our work against the verified core literature:
 
 ## 3. Workspace File & Artifact Hygiene (Synchronized Rule)
 - **Claude Code:** Save newly generated scripts, benchmark logs, and intermediate figures in `C:\Users\ubvip\Documents\1 okadai\doctoral\claude_workspace\` (`scripts/`, `outputs/`, `figures/`) unless explicitly instructed by `@avip` to edit/overwrite a root canonical file.
-- **Antigravity:** Save and update canonical root documents, slides, and shared figures in `C:\Users\ubvip\Documents\1 okadai\doctoral` (and `C:\Users\ubvip\Documents\1 okadai\doctoral\figures`).
+- **Antigravity:** Save and update canonical root documents (Markdown) and `papers/` in `C:\Users\ubvip\Documents\1 okadai\doctoral`. **All `.pptx` presentations and all images/diagrams (PNG/SVG, `presentations/`, `figures/`) are made by Claude** (decided 2026-11-10).
+- **GPT / Codex:** Independent reviewer; reports only in `codex_workspace/reviews/`. Manuscripts live in `papers/` (Antigravity). Orchestration briefs and status: `orchestration/` (see `AGENTS.md`). The Windows path above is the Windows clone; on the Linux clone the repo root is `/home/vipkas/Documents/doctoral` (synced via git). Slides (Claude) go to `presentations/`, diagrams (Claude) to `figures/`; versioned names `<Topic>_v<N>_<YYYY-MM-DD>` and superseded files to `_archive/` (CLAUDE.md §5).

@@ -68,11 +68,17 @@ All three real-human evaluation tiers are extracted from the **same 1000 Genomes
 
 ---
 
-## 6. Repository Contents (`C:\Users\ubvip\Documents\1 okadai\doctoral`)
-- [`CLAUDE.md`](CLAUDE.md) & [`AGENTS.md`](AGENTS.md) — Single source of truth and workspace synchronization rules for Claude Code & Antigravity.
-- [`MASTER_RESEARCH_PLAN_FOR_CLAUDE.md`](MASTER_RESEARCH_PLAN_FOR_CLAUDE.md) — Complete technical specification, 7-step protocol, and guardrails.
-- [`SLR_dan_Roadmap_PhD_3Tahun.md`](SLR_dan_Roadmap_PhD_3Tahun.md) & [`SLR_Research_Gap_Analysis.md`](SLR_Research_Gap_Analysis.md) — Comprehensive 2021–2026 Systematic Literature Review, 6 Research Gaps, verified DOIs, calibrated Fano bounds, and 36-Month PhD Publication Roadmap.
-- [`MODUL_BELAJAR_FROM_SCRATCH.md`](MODUL_BELAJAR_FROM_SCRATCH.md) — Zero-to-hero textbook with visual guides (`Genomic_Data_Funnel_From_3Billion_to_8192_FHE.png` and `figures/FHE_Genomic_Encryption_Pipeline.png`).
-- [`presentation_tuesday_oct20.md`](presentation_tuesday_oct20.md), [`Presentasi_PhD_Genomic_Search_3Tahun.pptx`](Presentasi_PhD_Genomic_Search_3Tahun.pptx), & [`PhD_Proposal_V2_Concise_English.pptx`](PhD_Proposal_V2_Concise_English.pptx) — Presentation decks and scripts.
-- [`fhe_genomic_sandbox.py`](fhe_genomic_sandbox.py) — Plaintext exact rational equivalence & statistical retrieval power sandbox (`fractions.Fraction`).
-- `claude_workspace/` — Dedicated workspace subfolder for Claude Code's experimental scripts (`scripts/`), outputs (`outputs/`), and figures (`figures/`).
+## 6. Repository Contents
+Full folder map, ownership and naming/versioning rules: [`CLAUDE.md` §5](CLAUDE.md).
+- Canonical docs (root): [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md), [`MASTER_RESEARCH_PLAN_FOR_CLAUDE.md`](MASTER_RESEARCH_PLAN_FOR_CLAUDE.md), [`SLR_Research_Gap_Analysis.md`](SLR_Research_Gap_Analysis.md), [`SLR_dan_Roadmap_PhD_3Tahun.md`](SLR_dan_Roadmap_PhD_3Tahun.md), [`MODUL_BELAJAR_FROM_SCRATCH.md`](MODUL_BELAJAR_FROM_SCRATCH.md).
+- `data/` — `reference/` (1000G sample panel), `raw/` (VCF, gitignored), `processed/` (Chr22 CSV, carrier matrices).
+- `scripts/` — shared code: `figures/` (diagram generators), `sandbox/fhe_genomic_sandbox.py` (plaintext exact rational equivalence sandbox).
+- `figures/` — canonical diagrams (SVG/PNG).
+- `presentations/` — `proposal/`, `progress_report/` (versioned `.pptx`), `notes/` (speaker scripts), `generators/` (python-pptx).
+- `papers/` — C1 (IEEE ICCE-TW 2027) and J1 (IEEE Access) manuscripts (Antigravity).
+- `claude_workspace/` — Claude Code experiments (`scripts/`, `outputs/`, `figures/`).
+- `codex_workspace/reviews/` — GPT/Codex independent reviews.
+- `orchestration/` — Ghostex multi-agent brief, task briefs, status, reports.
+- `feynman/` — earlier literature drafts and reference PDFs.
+- `_archive/` — superseded versions (safe to wipe).
+- `.claude/skills/` = `.agents/skills/` (identical skills); `.agents/rules/` (Antigravity rule).

@@ -156,7 +156,7 @@ Given binary rare-variant query vector $\mathbf{q} \in \{0,1\}^L$, database pati
 ## 6. Current Progress & Historical Context of Pre-Repository Exploratory Scripts
 
 ### 1. In-Repository Plaintext Algebraic Sandbox (`fhe_genomic_sandbox.py`)
-- Located in the repository root. Uses Python's exact rational `fractions.Fraction` on $100$ simulated patients ($15$ rare-disease cases planted with $k=20$ pathogenic loci at $85\%$ penetrance, $85$ controls) across $L = 4,096$ rare variant loci ($\text{MAF}_{\text{ref}} < 1\%$).
+- Located at `scripts/sandbox/fhe_genomic_sandbox.py`. Uses Python's exact rational `fractions.Fraction` on $100$ simulated patients ($15$ rare-disease cases planted with $k=20$ pathogenic loci at $85\%$ penetrance, $85$ controls) across $L = 4,096$ rare variant loci ($\text{MAF}_{\text{ref}} < 1\%$).
 - Confirms **100.0% exact algebraic equivalence** ($0$ discrepancies across $99$ pairs) between rational Jaccard $J(\mathbf{q}, \mathbf{x}_i) \ge a/b$ and the division-free integer offset $Z_i = (a+b)\langle \mathbf{q}, \mathbf{x}_i \rangle - a(|\mathbf{q}|+|\mathbf{x}_i|) \ge 0$. *(Note: This script is a plaintext mathematical verification sandbox, not an RLWE encryption benchmark).*
 
 ### 2. Pre-Repository Exploratory Scripts (`prep_jpt.py`, `demo_hamming_he.py`, `genomik_demo.py`)

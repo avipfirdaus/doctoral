@@ -728,5 +728,5 @@ def create_deck(output_path):
     print(f"Presentation saved successfully to: {output_path}")
 
 if __name__ == "__main__":
-    out_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Presentasi_PhD_Genomic_Search_3Tahun.pptx")
+    out_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "proposal", "Proposal_PhD_3Tahun_ID_v1_2026-10-28.pptx")  # bump vN/date for a new version
     create_deck(out_file)

@@ -115,16 +115,81 @@ Always use these exact verified citations across all manuscripts:
 
 ---
 
-## 5. Complete Directory Map & Workspace Output Rules (`C:\Users\ubvip\Documents\1 okadai\doctoral`)
-- **Canonical Root Documents:**
-  - `CLAUDE.md`, `AGENTS.md`, `MASTER_RESEARCH_PLAN_FOR_CLAUDE.md`, `SLR_dan_Roadmap_PhD_3Tahun.md`, `SLR_Research_Gap_Analysis.md`, `MODUL_BELAJAR_FROM_SCRATCH.md`, `presentation_tuesday_oct20.md`, `README.md`.
-- **Root Presentations & Visuals:**
-  - `Presentasi_PhD_Genomic_Search_3Tahun.pptx`, `PhD_Proposal_V2_Concise_English.pptx`, `Genomic_Data_Funnel_From_3Billion_to_8192_FHE.png`, and `figures/` (`1_literature_gap_positioning.svg` through `4_genomic_to_fhe_visual_guide.svg`, `FHE_Genomic_Encryption_Pipeline.png`).
-- **Root Python Scripts:**
-  - `fhe_genomic_sandbox.py` (Plaintext exact rational equivalence & statistical power sandbox).
-  - `generate_diagrams.py`, `generate_fhe_encryption_diagram.py`, `generate_genomic_funnel_diagram.py`, `generate_phd_presentation.py`, `generate_phd_presentation_v2_en.py`.
-  - *(Note: Early exploratory scripts `prep_jpt.py`, `demo_hamming_he.py`, and `genomik_demo.py` were executed in an external pre-repository Colab/local test environment and are intentionally not stored in this folder).*
-- **Unified File Location Rule (No Conflict Between `CLAUDE.md` and Skills):**
-  - All files belong inside `C:\Users\ubvip\Documents\1 okadai\doctoral`.
-  - **Claude Code:** Save newly created experimental scripts, benchmark outputs, and intermediate figures inside `C:\Users\ubvip\Documents\1 okadai\doctoral\claude_workspace\` (`scripts/`, `outputs/`, `figures/`) unless `@avip` explicitly instructs you to edit/overwrite a canonical file in the root directory.
-  - **Antigravity:** Save or update canonical documents, slides, and diagrams in `C:\Users\ubvip\Documents\1 okadai\doctoral\` (and `figures/`).
+## 5. Folder Structure, Naming & Versioning Rules (reorganized 2026-11-10)
+
+### A. Two Machines, One Repo
+`C:\Users\ubvip\Documents\1 okadai\doctoral` (Windows PC) and `/home/vipkas/Documents/doctoral` (Linux machine) are two separate clones of `github.com/avipfirdaus/doctoral`, synced only via git. Use the local machine's path; `C:\...\doctoral\X` in older documents means `<repo root>/X`. Uncommitted work on one machine is not visible on the other. All scripts resolve paths relative to the repo root (never hard-code `C:\...` or `/home/...`).
+
+### B. Folder Map (one home per file type — no duplicates across folders)
+```
+<repo root>/
+├── CLAUDE.md, AGENTS.md, README.md, MASTER_RESEARCH_PLAN_FOR_CLAUDE.md,
+│   SLR_Research_Gap_Analysis.md, SLR_dan_Roadmap_PhD_3Tahun.md,
+│   MODUL_BELAJAR_FROM_SCRATCH.md          ← canonical docs ONLY (CLAUDE.md @imports need them at root)
+├── data/
+│   ├── reference/   integrated_call_samples_v3.20130502.ALL.panel (+ future ClinVar subsets)
+│   ├── raw/         VCF *.vcf.gz (gitignored — download per machine)
+│   └── processed/   chr22_csv/ (VCF→CSV), future *.npy carrier matrices (large files gitignored)
+├── scripts/         shared code: figures/ (generate_diagrams_svg.py, generate_fhe_encryption_diagram.py,
+│                    generate_genomic_funnel_diagram.py), sandbox/ (fhe_genomic_sandbox.py)
+├── figures/         canonical diagrams (*.svg, *.png) used by docs/slides/papers
+├── presentations/
+│   ├── proposal/         Proposal_*_vN_YYYY-MM-DD.pptx
+│   ├── progress_report/  Progress_Report_<n>_vN_YYYY-MM-DD.pptx
+│   ├── notes/            speaker scripts / naskah (*.md)
+│   └── generators/       python-pptx generators (write into proposal/ or progress_report/)
+├── papers/          C1_ICCE-TW_2027/, J1_IEEE_Access/ (Antigravity)
+├── claude_workspace/  scripts/ outputs/ figures/ — Claude experiments, benchmark logs, audits
+├── codex_workspace/   reviews/ — GPT/Codex independent review reports
+├── orchestration/     COORDINATOR_BRIEF.md, briefs/, STATUS.md, reports/ (Ghostex multi-agent)
+├── feynman/           older literature drafts + PDFs (Hamming-based; align to Jaccard before reuse)
+├── _archive/          superseded versions, mirrored paths (safe for @avip to wipe)
+├── .claude/skills/ = .agents/skills/   identical skill copies (edit both together)
+└── .agents/rules/project-context.md   Antigravity always-on rule
+```
+*(Early exploratory scripts `prep_jpt.py`, `demo_hamming_he.py`, `genomik_demo.py` ran in an external pre-repository environment and are intentionally not stored here.)*
+
+### C. Who Writes Where
+- **Claude Code:** `claude_workspace/` (`scripts/`, `outputs/`, `figures/`) and `orchestration/`; shared data products go to `data/processed/`. Edits root/canonical files only when `@avip` asks.
+- **Antigravity:** canonical root docs (Markdown) and `papers/` (LaTeX) only; references Claude's figures by path. **All `.pptx` (`presentations/`) and all images/diagrams (`figures/`) are made by Claude.**
+- **GPT / Codex:** only `codex_workspace/reviews/` (read-only elsewhere).
+- **Multi-Agent Orchestration (Ghostex, since 2026-11-10):** a Claude coordinator dispatches Claude / Antigravity (`antigravity`) / GPT-Codex (`codex`) threads via `orchestration/COORDINATOR_BRIEF.md`, `orchestration/briefs/`, `orchestration/STATUS.md`, `orchestration/reports/`. No agent reviews its own work; no commit/push/submit without `@avip` approval.
+
+### D. Naming & Versioning (mandatory for every agent)
+1. **Name pattern:** `<Topic>_v<N>_<YYYY-MM-DD>.<ext>` for documents, slides, figures and reports that evolve (e.g. `Progress_Report_2_v1_2026-12-01.pptx`, `jaccard_bfv_singlekey_results_2026-10-26.md`). Use `_`, no spaces; ASCII only.
+2. **New version = new file:** never overwrite a previous version in place; create `_v<N+1>_<today>` instead. Generators must write the new versioned name (bump the constant in the script).
+3. **Superseded version → `_archive/<same relative path>/`** (via `git mv`), keeping only the latest version in the working folder. Agents never delete files; only `@avip` wipes `_archive/`.
+4. **Data labels:** synthetic results carry `SYNTHETIC` in the filename; real-data results carry `REAL`.
+5. **Dated audit/report files are historical records:** do not rewrite them when paths change later.
+6. Before adding a file, check its folder for an existing version to bump instead of creating a parallel duplicate.
+
+---
+
+## 6. Instruksi Tetap untuk Semua Sesi (ditambahkan 2026-11-10)
+1. Saat meringkas percakapan, pertahankan: keputusan metode, parameter, file yang diubah, dan tugas yang belum selesai.
+2. Sebelum percakapan diringkas: periksa percakapan dan CLAUDE.md, lalu usulkan tambahan HANYA untuk hal yang
+   belum tercatat (keputusan metode yang disepakati, parameter penting, perubahan terakhir, hal yang belum selesai).
+   Jangan menghapus atau menulis ulang isi yang ada. Tampilkan usulan dulu; simpan setelah @avip menyetujui.
+3. Di akhir setiap percakapan yang mengubah file atau menghasilkan keputusan, ingatkan @avip tentang poin 2
+   dan tampilkan usulan tambahan CLAUDE.md. (Didukung hook `PreCompact` + `SessionStart[compact]` di `.claude/settings.json`.)
+4. Pembagian tugas: semua `.pptx` dan semua gambar/diagram (PNG/SVG; `presentations/`, `figures/`) dikerjakan
+   Claude. Antigravity hanya Markdown kanonik dan LaTeX `papers/` (merujuk gambar Claude lewat path).
+   GPT/Codex hanya review (`codex_workspace/reviews/`).
+
+## 7. Log Keputusan & Perubahan
+### 2026-11-10
+- **Orkestrasi multi-agen (Ghostex):** koordinator Claude Opus; thread Claude (kode, benchmark, pptx, gambar),
+  Antigravity (`antigravity`, dokumen + naskah), GPT/Codex (`codex`, reviewer read-only). Tidak ada agen yang
+  mereview kerjanya sendiri. Brief: `orchestration/COORDINATOR_BRIEF.md` (WP1–WP8, 3 gerbang persetujuan).
+- **Dua clone:** Windows `C:\Users\ubvip\Documents\1 okadai\doctoral` dan Linux `/home/vipkas/Documents/doctoral`,
+  sinkron hanya lewat git (`github.com/avipfirdaus/doctoral`).
+- **Reorganisasi repo:** file dipindah ke `data/`, `scripts/`, `figures/`, `presentations/`, `papers/`,
+  `codex_workspace/`, `orchestration/`, `_archive/`. Semua .pptx diganti nama ke pola `_vN_YYYY-MM-DD`.
+  Path `C:\...` yang hard-coded di skrip diganti path relatif repo. Blok penyalin pptx dari folder scratch
+  Antigravity di `generate_genomic_funnel_diagram.py` dihapus. Generator SVG diuji: hasilnya identik byte demi byte.
+- **Belum selesai:**
+  - Commit reorganisasi (sudah di-stage; push dulu dari Windows bila ada perubahan di sana).
+  - Jalankan koordinator Ghostex dan mulai WP1, WP2, WP3, WP3b.
+  - Putuskan arsip: `Progress_Report_1_v1` vs `v2`; `Proposal_Scope_10slides_v3` vs `_with_notes_v3`.
+  - VCF Chr22 asli belum diunduh ke `data/raw/`; definisi MAF final belum diputuskan (WP1).
+  - Benchmark BFV single-key masih data SINTETIK; belum ada hasil REAL.
