@@ -198,3 +198,9 @@ Always use these exact verified citations across all manuscripts:
   naskah `presentations/notes/Penjelasan_VCF_Understanding_1000G_v1_2026-11-10.md`, generator
   `presentations/generators/build_vcf_understanding_deck.js` (portabel: tema dicari di `~/.claude/skills/synced/…/pptx`, gambar dari `claude_workspace/figures/`; setup `npm install` di folder itu; diuji 2026-11-10: 20 slide, teks & tema sama, gambar identik piksel);
   `make_vcf_annotated.py` lama → `_archive/claude_workspace/scripts/make_vcf_annotated_v1.py` (versi aktif: `_v5`).
+- **Commit `e7afcdb`** (generator portabel) dan **`f91801a`** (`.ghostex/` di-gitignore) sudah di-push; `origin/main` = `f91801a`.
+- **Keputusan arsip (@avip):** `Progress_Report_1_v1_2026-10-28` dan `v2_2026-11-10` **dua-duanya dipertahankan**
+  (tanggal berbeda). `Proposal_Scope_10slides_v3_2026-10-28.pptx` (tanpa notes) → `_archive/presentations/proposal/`;
+  versi aktif: `Proposal_Scope_10slides_with_notes_v3_2026-10-28.pptx`.
+- **Koordinator Ghostex ditunda** atas permintaan @avip. Prioritas berikutnya: memantapkan literature review
+  untuk validasi novelty sebelum WP1–WP3b dijalankan.
