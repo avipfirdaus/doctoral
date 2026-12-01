@@ -19,3 +19,4 @@ package-lock.json
 literature/outputs/.drafts/
 literature/outputs/.plans/
 .~lock.*#
+literature/papers/*.pdf
