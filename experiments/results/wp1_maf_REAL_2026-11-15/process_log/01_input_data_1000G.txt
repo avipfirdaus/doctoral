@@ -1,0 +1,14 @@
+# 2026-11-15 19:36:14 JST  ·  cwd: <repo root>  ·  exit code 0
+$ ls -la data/raw/*.vcf.gz* data/reference/*.panel && md5sum data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz && echo '--- samples per population (panel)' && awk 'NR>1{print $3}' data/reference/integrated_call_samples_v3.20130502.ALL.panel | sort | uniq -c && echo -n 'JPT: ' && awk 'NR>1 && $2=="JPT"' data/reference/integrated_call_samples_v3.20130502.ALL.panel | wc -l && echo -n 'ALL: ' && awk 'NR>1' data/reference/integrated_call_samples_v3.20130502.ALL.panel | wc -l
+-rw-rw-r-- 2 vipkas vipkas 205612353 Nov 11 12:07 data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz
+-rw-rw-r-- 2 vipkas vipkas     36251 Nov 11 12:07 data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz.tbi
+-rw-rw-r-- 1 vipkas vipkas     55156 Nov 10 15:18 data/reference/integrated_call_samples_v3.20130502.ALL.panel
+afdf383a32fcef939ca8a468bef23759  data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz
+--- samples per population (panel)
+    661 AFR
+    347 AMR
+    504 EAS
+    503 EUR
+    489 SAS
+JPT: 104
+ALL: 2504

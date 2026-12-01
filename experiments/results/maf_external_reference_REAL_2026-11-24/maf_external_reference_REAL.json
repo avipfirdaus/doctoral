@@ -1,0 +1,2501 @@
+{
+ "label": "REAL",
+ "inputs": {
+  "vcf": "data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+  "panel": "data/reference/integrated_call_samples_v3.20130502.ALL.panel",
+  "gnomad_genomes": "data/raw/gnomad_v2.1.1_2026-11-24/gnomad.genomes.r2.1.1.sites.22.vcf.bgz",
+  "gnomad_exomes": "data/raw/gnomad_v2.1.1_2026-11-24/gnomad.exomes.r2.1.1.sites.22.vcf.bgz",
+  "outdir": "experiments/results/maf_external_reference_REAL_2026-11-24",
+  "L": [
+   4096,
+   8192
+  ],
+  "seed": 42,
+  "repeats": 5,
+  "w_max": 500
+ },
+ "stats_1000G": {
+  "records": 1103547,
+  "biallelic_snps": 1055454,
+  "n_samples_vcf": 2504,
+  "nonstandard_calls": 0,
+  "nonstandard_sites": 0,
+  "pass1_seconds": 103.6,
+  "pass2_seconds": 32.4,
+  "total_seconds": 389.0
+ },
+ "gnomad_genomes": {
+  "records": 3567085,
+  "matched_1000G_biallelic_SNPs": 705217,
+  "duplicate_matches_ignored": 0,
+  "seconds": 203.9
+ },
+ "gnomad_exomes": {
+  "records": 416866,
+  "matched_1000G_biallelic_SNPs": 43559,
+  "duplicate_matches_ignored": 0,
+  "seconds": 44.2
+ },
+ "allele_numbers": {
+  "genomes_AN": {
+   "median": 31374.0,
+   "max": 31416.0
+  },
+  "genomes_AN_eas": {
+   "median": 1558.0,
+   "max": 1560.0
+  },
+  "exomes_AN_eas": {
+   "median": 18054.0,
+   "max": 18394.0
+  },
+  "exomes_AN_eas_jpn": {
+   "median": 142.0,
+   "max": 152.0
+  }
+ },
+ "per_tier_pool": {
+  "JPT": {
+   "A1_EAS_AF<0.01": {
+    "pool": 51673,
+    "found_genomes_any": 30252,
+    "found_genomes_PASS": 28614,
+    "found_exomes_any": 2200,
+    "status_gnomadG_AF_eas": {
+     "usable": 28613,
+     "still_rare": 25866,
+     "becomes_not_rare": 2747,
+     "no_usable_reference": 23060
+    },
+    "status_gnomadG_AF": {
+     "usable": 28614,
+     "still_rare": 24487,
+     "becomes_not_rare": 4127,
+     "no_usable_reference": 23059
+    },
+    "mac_by_gnomadG_status": {
+     "PASS": {
+      "1": {
+       "n": 17998,
+       "frac": 0.629
+      },
+      "2": {
+       "n": 5405,
+       "frac": 0.1889
+      },
+      "3-4": {
+       "n": 3754,
+       "frac": 0.1312
+      },
+      "5-10": {
+       "n": 1457,
+       "frac": 0.0509
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "found_nonPASS": {
+      "1": {
+       "n": 1091,
+       "frac": 0.6661
+      },
+      "2": {
+       "n": 280,
+       "frac": 0.1709
+      },
+      "3-4": {
+       "n": 191,
+       "frac": 0.1166
+      },
+      "5-10": {
+       "n": 76,
+       "frac": 0.0464
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "not_found": {
+      "1": {
+       "n": 17327,
+       "frac": 0.8089
+      },
+      "2": {
+       "n": 2344,
+       "frac": 0.1094
+      },
+      "3-4": {
+       "n": 1251,
+       "frac": 0.0584
+      },
+      "5-10": {
+       "n": 499,
+       "frac": 0.0233
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     }
+    },
+    "corr_1000G_EAS_AF_vs_gnomadG_AF_eas": {
+     "n": 28613,
+     "pearson": 0.9819,
+     "spearman": 0.6809,
+     "median_abs_diff": 0.0014359
+    },
+    "corr_1000G_AF_vs_gnomadG_AF": {
+     "n": 28614,
+     "pearson": 0.9698,
+     "spearman": 0.8115,
+     "median_abs_diff": 0.000639436
+    }
+   },
+   "A2_globalAF<0.01": {
+    "pool": 56571,
+    "found_genomes_any": 35054,
+    "found_genomes_PASS": 33424,
+    "found_exomes_any": 2416,
+    "status_gnomadG_AF_eas": {
+     "usable": 33424,
+     "still_rare": 23441,
+     "becomes_not_rare": 9983,
+     "no_usable_reference": 23147
+    },
+    "status_gnomadG_AF": {
+     "usable": 33424,
+     "still_rare": 33097,
+     "becomes_not_rare": 327,
+     "no_usable_reference": 23147
+    },
+    "mac_by_gnomadG_status": {
+     "PASS": {
+      "1": {
+       "n": 17127,
+       "frac": 0.5124
+      },
+      "2": {
+       "n": 5789,
+       "frac": 0.1732
+      },
+      "3-4": {
+       "n": 5209,
+       "frac": 0.1558
+      },
+      "5-10": {
+       "n": 4475,
+       "frac": 0.1339
+      },
+      "11-50": {
+       "n": 824,
+       "frac": 0.0247
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "found_nonPASS": {
+      "1": {
+       "n": 1036,
+       "frac": 0.6356
+      },
+      "2": {
+       "n": 257,
+       "frac": 0.1577
+      },
+      "3-4": {
+       "n": 194,
+       "frac": 0.119
+      },
+      "5-10": {
+       "n": 130,
+       "frac": 0.0798
+      },
+      "11-50": {
+       "n": 13,
+       "frac": 0.008
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "not_found": {
+      "1": {
+       "n": 17319,
+       "frac": 0.8049
+      },
+      "2": {
+       "n": 2342,
+       "frac": 0.1088
+      },
+      "3-4": {
+       "n": 1250,
+       "frac": 0.0581
+      },
+      "5-10": {
+       "n": 536,
+       "frac": 0.0249
+      },
+      "11-50": {
+       "n": 70,
+       "frac": 0.0033
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     }
+    },
+    "corr_1000G_EAS_AF_vs_gnomadG_AF_eas": {
+     "n": 33424,
+     "pearson": 0.9177,
+     "spearman": 0.8365,
+     "median_abs_diff": 0.002
+    },
+    "corr_1000G_AF_vs_gnomadG_AF": {
+     "n": 33424,
+     "pearson": 0.9627,
+     "spearman": 0.8118,
+     "median_abs_diff": 0.0008391569999999999
+    }
+   },
+   "B_inSample_MAF<0.01": {
+    "pool": 51056,
+    "found_genomes_any": 31300,
+    "found_genomes_PASS": 29790,
+    "found_exomes_any": 2161,
+    "status_gnomadG_AF_eas": {
+     "usable": 29787,
+     "still_rare": 22613,
+     "becomes_not_rare": 7174,
+     "no_usable_reference": 21269
+    },
+    "status_gnomadG_AF": {
+     "usable": 29790,
+     "still_rare": 23604,
+     "becomes_not_rare": 6186,
+     "no_usable_reference": 21266
+    },
+    "mac_by_gnomadG_status": {
+     "PASS": {
+      "1": {
+       "n": 21474,
+       "frac": 0.7208
+      },
+      "2": {
+       "n": 8316,
+       "frac": 0.2792
+      },
+      "3-4": {
+       "n": 0,
+       "frac": 0.0
+      },
+      "5-10": {
+       "n": 0,
+       "frac": 0.0
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "found_nonPASS": {
+      "1": {
+       "n": 1152,
+       "frac": 0.7629
+      },
+      "2": {
+       "n": 358,
+       "frac": 0.2371
+      },
+      "3-4": {
+       "n": 0,
+       "frac": 0.0
+      },
+      "5-10": {
+       "n": 0,
+       "frac": 0.0
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "not_found": {
+      "1": {
+       "n": 17370,
+       "frac": 0.8792
+      },
+      "2": {
+       "n": 2386,
+       "frac": 0.1208
+      },
+      "3-4": {
+       "n": 0,
+       "frac": 0.0
+      },
+      "5-10": {
+       "n": 0,
+       "frac": 0.0
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     }
+    },
+    "corr_1000G_EAS_AF_vs_gnomadG_AF_eas": {
+     "n": 29787,
+     "pearson": 0.9871,
+     "spearman": 0.8407,
+     "median_abs_diff": 0.0015641000000000001
+    },
+    "corr_1000G_AF_vs_gnomadG_AF": {
+     "n": 29790,
+     "pearson": 0.9796,
+     "spearman": 0.8992,
+     "median_abs_diff": 0.00077553
+    }
+   },
+   "C_inSample_MAF<=0.02": {
+    "pool": 62261,
+    "found_genomes_any": 41196,
+    "found_genomes_PASS": 39326,
+    "found_exomes_any": 2560,
+    "status_gnomadG_AF_eas": {
+     "usable": 39323,
+     "still_rare": 26587,
+     "becomes_not_rare": 12736,
+     "no_usable_reference": 22938
+    },
+    "status_gnomadG_AF": {
+     "usable": 39326,
+     "still_rare": 29531,
+     "becomes_not_rare": 9795,
+     "no_usable_reference": 22935
+    },
+    "mac_by_gnomadG_status": {
+     "PASS": {
+      "1": {
+       "n": 21474,
+       "frac": 0.5461
+      },
+      "2": {
+       "n": 8316,
+       "frac": 0.2115
+      },
+      "3-4": {
+       "n": 9536,
+       "frac": 0.2425
+      },
+      "5-10": {
+       "n": 0,
+       "frac": 0.0
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "found_nonPASS": {
+      "1": {
+       "n": 1152,
+       "frac": 0.616
+      },
+      "2": {
+       "n": 358,
+       "frac": 0.1914
+      },
+      "3-4": {
+       "n": 360,
+       "frac": 0.1925
+      },
+      "5-10": {
+       "n": 0,
+       "frac": 0.0
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "not_found": {
+      "1": {
+       "n": 17370,
+       "frac": 0.8246
+      },
+      "2": {
+       "n": 2386,
+       "frac": 0.1133
+      },
+      "3-4": {
+       "n": 1309,
+       "frac": 0.0621
+      },
+      "5-10": {
+       "n": 0,
+       "frac": 0.0
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     }
+    },
+    "corr_1000G_EAS_AF_vs_gnomadG_AF_eas": {
+     "n": 39323,
+     "pearson": 0.9866,
+     "spearman": 0.865,
+     "median_abs_diff": 0.0020464999999999997
+    },
+    "corr_1000G_AF_vs_gnomadG_AF": {
+     "n": 39326,
+     "pearson": 0.9781,
+     "spearman": 0.9207,
+     "median_abs_diff": 0.001174816
+    }
+   }
+  },
+  "EAS": {
+   "A1_EAS_AF<0.01": {
+    "pool": 198241,
+    "found_genomes_any": 113997,
+    "found_genomes_PASS": 108373,
+    "found_exomes_any": 8683,
+    "status_gnomadG_AF_eas": {
+     "usable": 108369,
+     "still_rare": 103344,
+     "becomes_not_rare": 5025,
+     "no_usable_reference": 89872
+    },
+    "status_gnomadG_AF": {
+     "usable": 108373,
+     "still_rare": 90662,
+     "becomes_not_rare": 17711,
+     "no_usable_reference": 89868
+    },
+    "mac_by_gnomadG_status": {
+     "PASS": {
+      "1": {
+       "n": 55160,
+       "frac": 0.509
+      },
+      "2": {
+       "n": 18655,
+       "frac": 0.1721
+      },
+      "3-4": {
+       "n": 16569,
+       "frac": 0.1529
+      },
+      "5-10": {
+       "n": 17989,
+       "frac": 0.166
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "found_nonPASS": {
+      "1": {
+       "n": 3224,
+       "frac": 0.5733
+      },
+      "2": {
+       "n": 1063,
+       "frac": 0.189
+      },
+      "3-4": {
+       "n": 736,
+       "frac": 0.1309
+      },
+      "5-10": {
+       "n": 601,
+       "frac": 0.1069
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "not_found": {
+      "1": {
+       "n": 71196,
+       "frac": 0.8451
+      },
+      "2": {
+       "n": 8411,
+       "frac": 0.0998
+      },
+      "3-4": {
+       "n": 3567,
+       "frac": 0.0423
+      },
+      "5-10": {
+       "n": 1070,
+       "frac": 0.0127
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     }
+    },
+    "corr_1000G_EAS_AF_vs_gnomadG_AF_eas": {
+     "n": 108369,
+     "pearson": 0.9954,
+     "spearman": 0.5938,
+     "median_abs_diff": 0.001
+    },
+    "corr_1000G_AF_vs_gnomadG_AF": {
+     "n": 108373,
+     "pearson": 0.9876,
+     "spearman": 0.7767,
+     "median_abs_diff": 0.00037595600000000004
+    }
+   },
+   "A2_globalAF<0.01": {
+    "pool": 190983,
+    "found_genomes_any": 106725,
+    "found_genomes_PASS": 101288,
+    "found_exomes_any": 8587,
+    "status_gnomadG_AF_eas": {
+     "usable": 101288,
+     "still_rare": 88421,
+     "becomes_not_rare": 12867,
+     "no_usable_reference": 89695
+    },
+    "status_gnomadG_AF": {
+     "usable": 101288,
+     "still_rare": 99988,
+     "becomes_not_rare": 1300,
+     "no_usable_reference": 89695
+    },
+    "mac_by_gnomadG_status": {
+     "PASS": {
+      "1": {
+       "n": 47510,
+       "frac": 0.4691
+      },
+      "2": {
+       "n": 15831,
+       "frac": 0.1563
+      },
+      "3-4": {
+       "n": 13501,
+       "frac": 0.1333
+      },
+      "5-10": {
+       "n": 13371,
+       "frac": 0.132
+      },
+      "11-50": {
+       "n": 11075,
+       "frac": 0.1093
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "found_nonPASS": {
+      "1": {
+       "n": 3104,
+       "frac": 0.5709
+      },
+      "2": {
+       "n": 1005,
+       "frac": 0.1848
+      },
+      "3-4": {
+       "n": 663,
+       "frac": 0.1219
+      },
+      "5-10": {
+       "n": 446,
+       "frac": 0.082
+      },
+      "11-50": {
+       "n": 219,
+       "frac": 0.0403
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "not_found": {
+      "1": {
+       "n": 71139,
+       "frac": 0.8443
+      },
+      "2": {
+       "n": 8377,
+       "frac": 0.0994
+      },
+      "3-4": {
+       "n": 3541,
+       "frac": 0.042
+      },
+      "5-10": {
+       "n": 1004,
+       "frac": 0.0119
+      },
+      "11-50": {
+       "n": 197,
+       "frac": 0.0023
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     }
+    },
+    "corr_1000G_EAS_AF_vs_gnomadG_AF_eas": {
+     "n": 101288,
+     "pearson": 0.9434,
+     "spearman": 0.6861,
+     "median_abs_diff": 0.001
+    },
+    "corr_1000G_AF_vs_gnomadG_AF": {
+     "n": 101288,
+     "pearson": 0.9755,
+     "spearman": 0.7054,
+     "median_abs_diff": 0.00036748339999999997
+    }
+   },
+   "B_inSample_MAF<0.01": {
+    "pool": 198241,
+    "found_genomes_any": 113997,
+    "found_genomes_PASS": 108373,
+    "found_exomes_any": 8683,
+    "status_gnomadG_AF_eas": {
+     "usable": 108369,
+     "still_rare": 103344,
+     "becomes_not_rare": 5025,
+     "no_usable_reference": 89872
+    },
+    "status_gnomadG_AF": {
+     "usable": 108373,
+     "still_rare": 90662,
+     "becomes_not_rare": 17711,
+     "no_usable_reference": 89868
+    },
+    "mac_by_gnomadG_status": {
+     "PASS": {
+      "1": {
+       "n": 55160,
+       "frac": 0.509
+      },
+      "2": {
+       "n": 18655,
+       "frac": 0.1721
+      },
+      "3-4": {
+       "n": 16569,
+       "frac": 0.1529
+      },
+      "5-10": {
+       "n": 17989,
+       "frac": 0.166
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "found_nonPASS": {
+      "1": {
+       "n": 3224,
+       "frac": 0.5733
+      },
+      "2": {
+       "n": 1063,
+       "frac": 0.189
+      },
+      "3-4": {
+       "n": 736,
+       "frac": 0.1309
+      },
+      "5-10": {
+       "n": 601,
+       "frac": 0.1069
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "not_found": {
+      "1": {
+       "n": 71196,
+       "frac": 0.8451
+      },
+      "2": {
+       "n": 8411,
+       "frac": 0.0998
+      },
+      "3-4": {
+       "n": 3567,
+       "frac": 0.0423
+      },
+      "5-10": {
+       "n": 1070,
+       "frac": 0.0127
+      },
+      "11-50": {
+       "n": 0,
+       "frac": 0.0
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     }
+    },
+    "corr_1000G_EAS_AF_vs_gnomadG_AF_eas": {
+     "n": 108369,
+     "pearson": 0.9954,
+     "spearman": 0.5938,
+     "median_abs_diff": 0.001
+    },
+    "corr_1000G_AF_vs_gnomadG_AF": {
+     "n": 108373,
+     "pearson": 0.9876,
+     "spearman": 0.7767,
+     "median_abs_diff": 0.00037595600000000004
+    }
+   },
+   "C_inSample_MAF<=0.02": {
+    "pool": 210808,
+    "found_genomes_any": 126327,
+    "found_genomes_PASS": 120388,
+    "found_exomes_any": 9131,
+    "status_gnomadG_AF_eas": {
+     "usable": 120383,
+     "still_rare": 107126,
+     "becomes_not_rare": 13257,
+     "no_usable_reference": 90425
+    },
+    "status_gnomadG_AF": {
+     "usable": 120388,
+     "still_rare": 98002,
+     "becomes_not_rare": 22386,
+     "no_usable_reference": 90420
+    },
+    "mac_by_gnomadG_status": {
+     "PASS": {
+      "1": {
+       "n": 55160,
+       "frac": 0.4582
+      },
+      "2": {
+       "n": 18655,
+       "frac": 0.155
+      },
+      "3-4": {
+       "n": 16569,
+       "frac": 0.1376
+      },
+      "5-10": {
+       "n": 17989,
+       "frac": 0.1494
+      },
+      "11-50": {
+       "n": 12015,
+       "frac": 0.0998
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "found_nonPASS": {
+      "1": {
+       "n": 3224,
+       "frac": 0.5429
+      },
+      "2": {
+       "n": 1063,
+       "frac": 0.179
+      },
+      "3-4": {
+       "n": 736,
+       "frac": 0.1239
+      },
+      "5-10": {
+       "n": 601,
+       "frac": 0.1012
+      },
+      "11-50": {
+       "n": 315,
+       "frac": 0.053
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "not_found": {
+      "1": {
+       "n": 71196,
+       "frac": 0.8427
+      },
+      "2": {
+       "n": 8411,
+       "frac": 0.0996
+      },
+      "3-4": {
+       "n": 3567,
+       "frac": 0.0422
+      },
+      "5-10": {
+       "n": 1070,
+       "frac": 0.0127
+      },
+      "11-50": {
+       "n": 237,
+       "frac": 0.0028
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     }
+    },
+    "corr_1000G_EAS_AF_vs_gnomadG_AF_eas": {
+     "n": 120383,
+     "pearson": 0.9936,
+     "spearman": 0.6889,
+     "median_abs_diff": 0.001
+    },
+    "corr_1000G_AF_vs_gnomadG_AF": {
+     "n": 120388,
+     "pearson": 0.986,
+     "spearman": 0.8248,
+     "median_abs_diff": 0.000512162
+    }
+   }
+  },
+  "ALL": {
+   "A1_EAS_AF<0.01": {
+    "pool": 945245,
+    "found_genomes_any": 597781,
+    "found_genomes_PASS": 577203,
+    "found_exomes_any": 40477,
+    "status_gnomadG_AF_eas": {
+     "usable": 577171,
+     "still_rare": 572058,
+     "becomes_not_rare": 5113,
+     "no_usable_reference": 368074
+    },
+    "status_gnomadG_AF": {
+     "usable": 577203,
+     "still_rare": 500837,
+     "becomes_not_rare": 76366,
+     "no_usable_reference": 368042
+    },
+    "mac_by_gnomadG_status": {
+     "PASS": {
+      "1": {
+       "n": 169446,
+       "frac": 0.2936
+      },
+      "2": {
+       "n": 75841,
+       "frac": 0.1314
+      },
+      "3-4": {
+       "n": 71299,
+       "frac": 0.1235
+      },
+      "5-10": {
+       "n": 82910,
+       "frac": 0.1436
+      },
+      "11-50": {
+       "n": 103208,
+       "frac": 0.1788
+      },
+      ">50": {
+       "n": 74499,
+       "frac": 0.1291
+      }
+     },
+     "found_nonPASS": {
+      "1": {
+       "n": 9153,
+       "frac": 0.4448
+      },
+      "2": {
+       "n": 3488,
+       "frac": 0.1695
+      },
+      "3-4": {
+       "n": 2640,
+       "frac": 0.1283
+      },
+      "5-10": {
+       "n": 2171,
+       "frac": 0.1055
+      },
+      "11-50": {
+       "n": 2112,
+       "frac": 0.1026
+      },
+      ">50": {
+       "n": 1014,
+       "frac": 0.0493
+      }
+     },
+     "not_found": {
+      "1": {
+       "n": 274893,
+       "frac": 0.7911
+      },
+      "2": {
+       "n": 42427,
+       "frac": 0.1221
+      },
+      "3-4": {
+       "n": 18071,
+       "frac": 0.052
+      },
+      "5-10": {
+       "n": 8624,
+       "frac": 0.0248
+      },
+      "11-50": {
+       "n": 2950,
+       "frac": 0.0085
+      },
+      ">50": {
+       "n": 499,
+       "frac": 0.0014
+      }
+     }
+    },
+    "corr_1000G_EAS_AF_vs_gnomadG_AF_eas": {
+     "n": 577171,
+     "pearson": 0.9966,
+     "spearman": 0.7382,
+     "median_abs_diff": 0.0
+    },
+    "corr_1000G_AF_vs_gnomadG_AF": {
+     "n": 577203,
+     "pearson": 0.9891,
+     "spearman": 0.8085,
+     "median_abs_diff": 0.000367522
+    }
+   },
+   "A2_globalAF<0.01": {
+    "pool": 880724,
+    "found_genomes_any": 533562,
+    "found_genomes_PASS": 513779,
+    "found_exomes_any": 38783,
+    "status_gnomadG_AF_eas": {
+     "usable": 513754,
+     "still_rare": 500827,
+     "becomes_not_rare": 12927,
+     "no_usable_reference": 366970
+    },
+    "status_gnomadG_AF": {
+     "usable": 513779,
+     "still_rare": 503870,
+     "becomes_not_rare": 9909,
+     "no_usable_reference": 366945
+    },
+    "mac_by_gnomadG_status": {
+     "PASS": {
+      "1": {
+       "n": 169446,
+       "frac": 0.3298
+      },
+      "2": {
+       "n": 75841,
+       "frac": 0.1476
+      },
+      "3-4": {
+       "n": 71299,
+       "frac": 0.1388
+      },
+      "5-10": {
+       "n": 82910,
+       "frac": 0.1614
+      },
+      "11-50": {
+       "n": 114283,
+       "frac": 0.2224
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "found_nonPASS": {
+      "1": {
+       "n": 9153,
+       "frac": 0.4627
+      },
+      "2": {
+       "n": 3488,
+       "frac": 0.1763
+      },
+      "3-4": {
+       "n": 2640,
+       "frac": 0.1334
+      },
+      "5-10": {
+       "n": 2171,
+       "frac": 0.1097
+      },
+      "11-50": {
+       "n": 2331,
+       "frac": 0.1178
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "not_found": {
+      "1": {
+       "n": 274893,
+       "frac": 0.7918
+      },
+      "2": {
+       "n": 42427,
+       "frac": 0.1222
+      },
+      "3-4": {
+       "n": 18071,
+       "frac": 0.0521
+      },
+      "5-10": {
+       "n": 8624,
+       "frac": 0.0248
+      },
+      "11-50": {
+       "n": 3147,
+       "frac": 0.0091
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     }
+    },
+    "corr_1000G_EAS_AF_vs_gnomadG_AF_eas": {
+     "n": 513754,
+     "pearson": 0.9872,
+     "spearman": 0.7804,
+     "median_abs_diff": 0.0
+    },
+    "corr_1000G_AF_vs_gnomadG_AF": {
+     "n": 513779,
+     "pearson": 0.9873,
+     "spearman": 0.7198,
+     "median_abs_diff": 0.0003354959
+    }
+   },
+   "B_inSample_MAF<0.01": {
+    "pool": 880724,
+    "found_genomes_any": 533562,
+    "found_genomes_PASS": 513779,
+    "found_exomes_any": 38783,
+    "status_gnomadG_AF_eas": {
+     "usable": 513754,
+     "still_rare": 500827,
+     "becomes_not_rare": 12927,
+     "no_usable_reference": 366970
+    },
+    "status_gnomadG_AF": {
+     "usable": 513779,
+     "still_rare": 503870,
+     "becomes_not_rare": 9909,
+     "no_usable_reference": 366945
+    },
+    "mac_by_gnomadG_status": {
+     "PASS": {
+      "1": {
+       "n": 169446,
+       "frac": 0.3298
+      },
+      "2": {
+       "n": 75841,
+       "frac": 0.1476
+      },
+      "3-4": {
+       "n": 71299,
+       "frac": 0.1388
+      },
+      "5-10": {
+       "n": 82910,
+       "frac": 0.1614
+      },
+      "11-50": {
+       "n": 114283,
+       "frac": 0.2224
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "found_nonPASS": {
+      "1": {
+       "n": 9153,
+       "frac": 0.4627
+      },
+      "2": {
+       "n": 3488,
+       "frac": 0.1763
+      },
+      "3-4": {
+       "n": 2640,
+       "frac": 0.1334
+      },
+      "5-10": {
+       "n": 2171,
+       "frac": 0.1097
+      },
+      "11-50": {
+       "n": 2331,
+       "frac": 0.1178
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     },
+     "not_found": {
+      "1": {
+       "n": 274893,
+       "frac": 0.7918
+      },
+      "2": {
+       "n": 42427,
+       "frac": 0.1222
+      },
+      "3-4": {
+       "n": 18071,
+       "frac": 0.0521
+      },
+      "5-10": {
+       "n": 8624,
+       "frac": 0.0248
+      },
+      "11-50": {
+       "n": 3147,
+       "frac": 0.0091
+      },
+      ">50": {
+       "n": 0,
+       "frac": 0.0
+      }
+     }
+    },
+    "corr_1000G_EAS_AF_vs_gnomadG_AF_eas": {
+     "n": 513754,
+     "pearson": 0.9872,
+     "spearman": 0.7804,
+     "median_abs_diff": 0.0
+    },
+    "corr_1000G_AF_vs_gnomadG_AF": {
+     "n": 513779,
+     "pearson": 0.9873,
+     "spearman": 0.7198,
+     "median_abs_diff": 0.0003354959
+    }
+   },
+   "C_inSample_MAF<=0.02": {
+    "pool": 917634,
+    "found_genomes_any": 570154,
+    "found_genomes_PASS": 549754,
+    "found_exomes_any": 39858,
+    "status_gnomadG_AF_eas": {
+     "usable": 549726,
+     "still_rare": 532520,
+     "becomes_not_rare": 17206,
+     "no_usable_reference": 367908
+    },
+    "status_gnomadG_AF": {
+     "usable": 549754,
+     "still_rare": 514860,
+     "becomes_not_rare": 34894,
+     "no_usable_reference": 367880
+    },
+    "mac_by_gnomadG_status": {
+     "PASS": {
+      "1": {
+       "n": 169446,
+       "frac": 0.3082
+      },
+      "2": {
+       "n": 75841,
+       "frac": 0.138
+      },
+      "3-4": {
+       "n": 71299,
+       "frac": 0.1297
+      },
+      "5-10": {
+       "n": 82910,
+       "frac": 0.1508
+      },
+      "11-50": {
+       "n": 114283,
+       "frac": 0.2079
+      },
+      ">50": {
+       "n": 35975,
+       "frac": 0.0654
+      }
+     },
+     "found_nonPASS": {
+      "1": {
+       "n": 9153,
+       "frac": 0.4487
+      },
+      "2": {
+       "n": 3488,
+       "frac": 0.171
+      },
+      "3-4": {
+       "n": 2640,
+       "frac": 0.1294
+      },
+      "5-10": {
+       "n": 2171,
+       "frac": 0.1064
+      },
+      "11-50": {
+       "n": 2331,
+       "frac": 0.1143
+      },
+      ">50": {
+       "n": 617,
+       "frac": 0.0302
+      }
+     },
+     "not_found": {
+      "1": {
+       "n": 274893,
+       "frac": 0.7911
+      },
+      "2": {
+       "n": 42427,
+       "frac": 0.1221
+      },
+      "3-4": {
+       "n": 18071,
+       "frac": 0.052
+      },
+      "5-10": {
+       "n": 8624,
+       "frac": 0.0248
+      },
+      "11-50": {
+       "n": 3147,
+       "frac": 0.0091
+      },
+      ">50": {
+       "n": 318,
+       "frac": 0.0009
+      }
+     }
+    },
+    "corr_1000G_EAS_AF_vs_gnomadG_AF_eas": {
+     "n": 549726,
+     "pearson": 0.99,
+     "spearman": 0.782,
+     "median_abs_diff": 0.0
+    },
+    "corr_1000G_AF_vs_gnomadG_AF": {
+     "n": 549754,
+     "pearson": 0.9883,
+     "spearman": 0.7667,
+     "median_abs_diff": 0.0003670132
+    }
+   }
+  }
+ },
+ "correlations_all_matched": {
+  "1000G_EAS_AF_vs_gnomadG_AF_eas": {
+   "n": 681864,
+   "pearson": 0.9925,
+   "spearman": 0.8873,
+   "median_abs_diff": 0.0
+  },
+  "1000G_AF_vs_gnomadG_AF": {
+   "n": 681910,
+   "pearson": 0.9855,
+   "spearman": 0.8754,
+   "median_abs_diff": 0.0005601900000000003
+  },
+  "1000G_EAS_AF_vs_gnomadG_AF_eas_on_1000G_EAS_rare": {
+   "n": 579032,
+   "pearson": 0.9972,
+   "spearman": 0.7387,
+   "median_abs_diff": 0.0
+  },
+  "1000G_EAS_AF_vs_gnomadE_AF_eas": {
+   "n": 42068,
+   "pearson": 0.9916,
+   "spearman": 0.8093,
+   "median_abs_diff": 0.0
+  },
+  "1000G_JPT_inSample_AF_vs_gnomadE_AF_eas_jpn": {
+   "n": 41908,
+   "pearson": 0.984,
+   "spearman": 0.8679,
+   "median_abs_diff": 0.0
+  },
+  "gnomadG_AF_eas_vs_gnomadE_AF_eas": {
+   "n": 25775,
+   "pearson": 0.996,
+   "spearman": 0.8283,
+   "median_abs_diff": 0.0
+  }
+ },
+ "external_pools_identity": {
+  "JPT": {
+   "ext_eas_vs_ref_eas": {
+    "n_ext": 29962,
+    "n_1000G": 51673,
+    "intersection": 25866,
+    "ext_only": 4096,
+    "1000G_only": 25807,
+    "jaccard": 0.4638
+   },
+   "ext_glob_vs_ref_glob": {
+    "n_ext": 39293,
+    "n_1000G": 56571,
+    "intersection": 33097,
+    "ext_only": 6196,
+    "1000G_only": 23474,
+    "jaccard": 0.5273
+   },
+   "ext_eas_vs_in_strict": {
+    "n_ext": 29962,
+    "n_1000G": 51056,
+    "intersection": 22613,
+    "ext_only": 7349,
+    "1000G_only": 28443,
+    "jaccard": 0.3872
+   },
+   "mac_ext_eas_pool": {
+    "1": {
+     "n": 17486,
+     "frac": 0.5836
+    },
+    "2": {
+     "n": 5126,
+     "frac": 0.1711
+    },
+    "3-4": {
+     "n": 3974,
+     "frac": 0.1326
+    },
+    "5-10": {
+     "n": 2329,
+     "frac": 0.0777
+    },
+    "11-50": {
+     "n": 789,
+     "frac": 0.0263
+    },
+    ">50": {
+     "n": 258,
+     "frac": 0.0086
+    }
+   },
+   "mac_ext_glob_pool": {
+    "1": {
+     "n": 17523,
+     "frac": 0.446
+    },
+    "2": {
+     "n": 6081,
+     "frac": 0.1548
+    },
+    "3-4": {
+     "n": 5927,
+     "frac": 0.1508
+    },
+    "5-10": {
+     "n": 6295,
+     "frac": 0.1602
+    },
+    "11-50": {
+     "n": 3294,
+     "frac": 0.0838
+    },
+    ">50": {
+     "n": 173,
+     "frac": 0.0044
+    }
+   }
+  },
+  "EAS": {
+   "ext_eas_vs_ref_eas": {
+    "n_ext": 108138,
+    "n_1000G": 198241,
+    "intersection": 103344,
+    "ext_only": 4794,
+    "1000G_only": 94897,
+    "jaccard": 0.509
+   },
+   "ext_glob_vs_ref_glob": {
+    "n_ext": 107268,
+    "n_1000G": 190983,
+    "intersection": 99988,
+    "ext_only": 7280,
+    "1000G_only": 90995,
+    "jaccard": 0.5043
+   },
+   "ext_eas_vs_in_strict": {
+    "n_ext": 108138,
+    "n_1000G": 198241,
+    "intersection": 103344,
+    "ext_only": 4794,
+    "1000G_only": 94897,
+    "jaccard": 0.509
+   },
+   "mac_ext_eas_pool": {
+    "1": {
+     "n": 55002,
+     "frac": 0.5086
+    },
+    "2": {
+     "n": 18426,
+     "frac": 0.1704
+    },
+    "3-4": {
+     "n": 15880,
+     "frac": 0.1468
+    },
+    "5-10": {
+     "n": 14034,
+     "frac": 0.1298
+    },
+    "11-50": {
+     "n": 4246,
+     "frac": 0.0393
+    },
+    ">50": {
+     "n": 550,
+     "frac": 0.0051
+    }
+   },
+   "mac_ext_glob_pool": {
+    "1": {
+     "n": 47238,
+     "frac": 0.4404
+    },
+    "2": {
+     "n": 15930,
+     "frac": 0.1485
+    },
+    "3-4": {
+     "n": 13655,
+     "frac": 0.1273
+    },
+    "5-10": {
+     "n": 13838,
+     "frac": 0.129
+    },
+    "11-50": {
+     "n": 13336,
+     "frac": 0.1243
+    },
+    ">50": {
+     "n": 3271,
+     "frac": 0.0305
+    }
+   }
+  },
+  "ALL": {
+   "ext_eas_vs_ref_eas": {
+    "n_ext": 576852,
+    "n_1000G": 945245,
+    "intersection": 572058,
+    "ext_only": 4794,
+    "1000G_only": 373187,
+    "jaccard": 0.6021
+   },
+   "ext_glob_vs_ref_glob": {
+    "n_ext": 517443,
+    "n_1000G": 880724,
+    "intersection": 503870,
+    "ext_only": 13573,
+    "1000G_only": 376854,
+    "jaccard": 0.5634
+   },
+   "ext_eas_vs_in_strict": {
+    "n_ext": 576852,
+    "n_1000G": 880724,
+    "intersection": 500827,
+    "ext_only": 76025,
+    "1000G_only": 379897,
+    "jaccard": 0.5235
+   },
+   "mac_ext_eas_pool": {
+    "1": {
+     "n": 169351,
+     "frac": 0.2936
+    },
+    "2": {
+     "n": 75664,
+     "frac": 0.1312
+    },
+    "3-4": {
+     "n": 70778,
+     "frac": 0.1227
+    },
+    "5-10": {
+     "n": 80302,
+     "frac": 0.1392
+    },
+    "11-50": {
+     "n": 104732,
+     "frac": 0.1816
+    },
+    ">50": {
+     "n": 76025,
+     "frac": 0.1318
+    }
+   },
+   "mac_ext_glob_pool": {
+    "1": {
+     "n": 169420,
+     "frac": 0.3274
+    },
+    "2": {
+     "n": 75811,
+     "frac": 0.1465
+    },
+    "3-4": {
+     "n": 71249,
+     "frac": 0.1377
+    },
+    "5-10": {
+     "n": 82632,
+     "frac": 0.1597
+    },
+    "11-50": {
+     "n": 104758,
+     "frac": 0.2025
+    },
+    ">50": {
+     "n": 13573,
+     "frac": 0.0262
+    }
+   }
+  }
+ },
+ "impact_rows": [
+  {
+   "tier": "JPT",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 0,
+   "pool_size": 29962,
+   "panel_size": 4096,
+   "min": 75,
+   "median": 107.0,
+   "mean": 108.16,
+   "max": 145,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 1,
+   "pool_size": 29962,
+   "panel_size": 4096,
+   "min": 79,
+   "median": 110.0,
+   "mean": 111.6,
+   "max": 161,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 2,
+   "pool_size": 29962,
+   "panel_size": 4096,
+   "min": 79,
+   "median": 117.0,
+   "mean": 117.65,
+   "max": 160,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 3,
+   "pool_size": 29962,
+   "panel_size": 4096,
+   "min": 90,
+   "median": 125.0,
+   "mean": 125.93,
+   "max": 170,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 4,
+   "pool_size": 29962,
+   "panel_size": 4096,
+   "min": 72,
+   "median": 116.5,
+   "mean": 116.88,
+   "max": 178,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 0,
+   "pool_size": 29962,
+   "panel_size": 8192,
+   "min": 171,
+   "median": 231.0,
+   "mean": 229.96,
+   "max": 329,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 1,
+   "pool_size": 29962,
+   "panel_size": 8192,
+   "min": 159,
+   "median": 229.5,
+   "mean": 227.94,
+   "max": 297,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 2,
+   "pool_size": 29962,
+   "panel_size": 8192,
+   "min": 185,
+   "median": 240.0,
+   "mean": 238.38,
+   "max": 331,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 3,
+   "pool_size": 29962,
+   "panel_size": 8192,
+   "min": 178,
+   "median": 230.0,
+   "mean": 232.08,
+   "max": 320,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 4,
+   "pool_size": 29962,
+   "panel_size": 8192,
+   "min": 170,
+   "median": 232.0,
+   "mean": 234.35,
+   "max": 333,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 0,
+   "pool_size": 39293,
+   "panel_size": 4096,
+   "min": 122,
+   "median": 162.0,
+   "mean": 162.91,
+   "max": 217,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 1,
+   "pool_size": 39293,
+   "panel_size": 4096,
+   "min": 129,
+   "median": 165.0,
+   "mean": 165.35,
+   "max": 208,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 2,
+   "pool_size": 39293,
+   "panel_size": 4096,
+   "min": 116,
+   "median": 153.0,
+   "mean": 153.82,
+   "max": 195,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 3,
+   "pool_size": 39293,
+   "panel_size": 4096,
+   "min": 112,
+   "median": 160.0,
+   "mean": 160.12,
+   "max": 201,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 4,
+   "pool_size": 39293,
+   "panel_size": 4096,
+   "min": 117,
+   "median": 154.0,
+   "mean": 156.12,
+   "max": 212,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 0,
+   "pool_size": 39293,
+   "panel_size": 8192,
+   "min": 246,
+   "median": 314.0,
+   "mean": 312.87,
+   "max": 422,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 1,
+   "pool_size": 39293,
+   "panel_size": 8192,
+   "min": 251,
+   "median": 326.0,
+   "mean": 327.35,
+   "max": 419,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 2,
+   "pool_size": 39293,
+   "panel_size": 8192,
+   "min": 262,
+   "median": 322.0,
+   "mean": 321.97,
+   "max": 403,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 3,
+   "pool_size": 39293,
+   "panel_size": 8192,
+   "min": 250,
+   "median": 317.0,
+   "mean": 318.79,
+   "max": 406,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "JPT",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 4,
+   "pool_size": 39293,
+   "panel_size": 8192,
+   "min": 246,
+   "median": 311.5,
+   "mean": 310.41,
+   "max": 396,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 0,
+   "pool_size": 108138,
+   "panel_size": 4096,
+   "min": 15,
+   "median": 32.0,
+   "mean": 32.8,
+   "max": 65,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 1,
+   "pool_size": 108138,
+   "panel_size": 4096,
+   "min": 15,
+   "median": 34.0,
+   "mean": 35.3,
+   "max": 72,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 2,
+   "pool_size": 108138,
+   "panel_size": 4096,
+   "min": 10,
+   "median": 29.0,
+   "mean": 29.73,
+   "max": 63,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 3,
+   "pool_size": 108138,
+   "panel_size": 4096,
+   "min": 8,
+   "median": 28.0,
+   "mean": 28.25,
+   "max": 64,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 4,
+   "pool_size": 108138,
+   "panel_size": 4096,
+   "min": 19,
+   "median": 35.0,
+   "mean": 35.5,
+   "max": 74,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 0,
+   "pool_size": 108138,
+   "panel_size": 8192,
+   "min": 31,
+   "median": 59.0,
+   "mean": 61.22,
+   "max": 149,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 1,
+   "pool_size": 108138,
+   "panel_size": 8192,
+   "min": 39,
+   "median": 68.0,
+   "mean": 69.28,
+   "max": 121,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 2,
+   "pool_size": 108138,
+   "panel_size": 8192,
+   "min": 37,
+   "median": 66.0,
+   "mean": 67.41,
+   "max": 131,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 3,
+   "pool_size": 108138,
+   "panel_size": 8192,
+   "min": 36,
+   "median": 65.0,
+   "mean": 66.54,
+   "max": 133,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 4,
+   "pool_size": 108138,
+   "panel_size": 8192,
+   "min": 26,
+   "median": 59.0,
+   "mean": 60.67,
+   "max": 124,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 0,
+   "pool_size": 107268,
+   "panel_size": 4096,
+   "min": 37,
+   "median": 61.0,
+   "mean": 61.8,
+   "max": 90,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 1,
+   "pool_size": 107268,
+   "panel_size": 4096,
+   "min": 38,
+   "median": 60.0,
+   "mean": 60.25,
+   "max": 95,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 2,
+   "pool_size": 107268,
+   "panel_size": 4096,
+   "min": 33,
+   "median": 61.0,
+   "mean": 60.71,
+   "max": 95,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 3,
+   "pool_size": 107268,
+   "panel_size": 4096,
+   "min": 36,
+   "median": 60.0,
+   "mean": 60.56,
+   "max": 89,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 4,
+   "pool_size": 107268,
+   "panel_size": 4096,
+   "min": 41,
+   "median": 63.0,
+   "mean": 63.64,
+   "max": 101,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 0,
+   "pool_size": 107268,
+   "panel_size": 8192,
+   "min": 82,
+   "median": 117.0,
+   "mean": 118.51,
+   "max": 184,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 1,
+   "pool_size": 107268,
+   "panel_size": 8192,
+   "min": 80,
+   "median": 122.0,
+   "mean": 123.17,
+   "max": 182,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 2,
+   "pool_size": 107268,
+   "panel_size": 8192,
+   "min": 75,
+   "median": 119.0,
+   "mean": 120.01,
+   "max": 188,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 3,
+   "pool_size": 107268,
+   "panel_size": 8192,
+   "min": 81,
+   "median": 119.0,
+   "mean": 120.55,
+   "max": 169,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "EAS",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 4,
+   "pool_size": 107268,
+   "panel_size": 8192,
+   "min": 80,
+   "median": 118.0,
+   "mean": 119.39,
+   "max": 170,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 0,
+   "pool_size": 576852,
+   "panel_size": 4096,
+   "min": 0,
+   "median": 34.0,
+   "mean": 51.52,
+   "max": 161,
+   "empty": 4,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 1,
+   "pool_size": 576852,
+   "panel_size": 4096,
+   "min": 1,
+   "median": 27.0,
+   "mean": 45.55,
+   "max": 149,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 2,
+   "pool_size": 576852,
+   "panel_size": 4096,
+   "min": 0,
+   "median": 29.0,
+   "mean": 43.58,
+   "max": 141,
+   "empty": 1,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 3,
+   "pool_size": 576852,
+   "panel_size": 4096,
+   "min": 1,
+   "median": 31.0,
+   "mean": 45.17,
+   "max": 140,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 4096,
+   "repeat": 4,
+   "pool_size": 576852,
+   "panel_size": 4096,
+   "min": 1,
+   "median": 31.0,
+   "mean": 46.24,
+   "max": 150,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 0,
+   "pool_size": 576852,
+   "panel_size": 8192,
+   "min": 1,
+   "median": 63.0,
+   "mean": 96.55,
+   "max": 304,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 1,
+   "pool_size": 576852,
+   "panel_size": 8192,
+   "min": 3,
+   "median": 61.0,
+   "mean": 93.92,
+   "max": 288,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 2,
+   "pool_size": 576852,
+   "panel_size": 8192,
+   "min": 4,
+   "median": 61.0,
+   "mean": 93.21,
+   "max": 276,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 3,
+   "pool_size": 576852,
+   "panel_size": 8192,
+   "min": 3,
+   "median": 63.0,
+   "mean": 95.29,
+   "max": 281,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E1_gnomadG_AF_eas<0.01",
+   "L": 8192,
+   "repeat": 4,
+   "pool_size": 576852,
+   "panel_size": 8192,
+   "min": 4,
+   "median": 68.0,
+   "mean": 99.84,
+   "max": 289,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 0,
+   "pool_size": 517443,
+   "panel_size": 4096,
+   "min": 0,
+   "median": 11.0,
+   "mean": 15.21,
+   "max": 49,
+   "empty": 1,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 1,
+   "pool_size": 517443,
+   "panel_size": 4096,
+   "min": 1,
+   "median": 11.0,
+   "mean": 15.49,
+   "max": 56,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 2,
+   "pool_size": 517443,
+   "panel_size": 4096,
+   "min": 1,
+   "median": 12.0,
+   "mean": 15.49,
+   "max": 48,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 3,
+   "pool_size": 517443,
+   "panel_size": 4096,
+   "min": 1,
+   "median": 11.0,
+   "mean": 15.63,
+   "max": 53,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 4096,
+   "repeat": 4,
+   "pool_size": 517443,
+   "panel_size": 4096,
+   "min": 0,
+   "median": 11.0,
+   "mean": 14.52,
+   "max": 50,
+   "empty": 4,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 0,
+   "pool_size": 517443,
+   "panel_size": 8192,
+   "min": 3,
+   "median": 21.0,
+   "mean": 30.2,
+   "max": 95,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 1,
+   "pool_size": 517443,
+   "panel_size": 8192,
+   "min": 3,
+   "median": 23.0,
+   "mean": 29.58,
+   "max": 93,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 2,
+   "pool_size": 517443,
+   "panel_size": 8192,
+   "min": 3,
+   "median": 23.0,
+   "mean": 30.2,
+   "max": 90,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 3,
+   "pool_size": 517443,
+   "panel_size": 8192,
+   "min": 4,
+   "median": 23.0,
+   "mean": 30.0,
+   "max": 92,
+   "empty": 0,
+   "gt_wmax": 0
+  },
+  {
+   "tier": "ALL",
+   "filter": "E2_gnomadG_AF<0.01",
+   "L": 8192,
+   "repeat": 4,
+   "pool_size": 517443,
+   "panel_size": 8192,
+   "min": 4,
+   "median": 24.0,
+   "mean": 32.58,
+   "max": 99,
+   "empty": 0,
+   "gt_wmax": 0
+  }
+ ]
+}

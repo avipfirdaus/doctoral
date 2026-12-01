@@ -1,0 +1,29 @@
+# 2026-11-24 10:45:07 JST  ·  cwd: <repo root>  ·  exit code 0
+$ /usr/bin/time -v python3 experiments/scripts/maf_validation_check.py --vcf data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz --panel data/reference/integrated_call_samples_v3.20130502.ALL.panel --wp1-dir experiments/results/wp1_maf_REAL_2026-11-15 --outdir experiments/results/maf_validation_REAL_2026-11-24 2>&1 | grep -v -E '^\s+(Average|Socket|Signals|Swaps|File system|Page size|Exit status|Minor|Major|Voluntary|Involuntary|Percent|System time|User time)'
+[*] panel: JPT=104 EAS=504 ALL=2504
+[*] pass 1: per-locus allele counts for all biallelic SNPs (3 tiers at once)
+    pass1: 200,000 biallelic SNPs, 19 s
+    pass1: 400,000 biallelic SNPs, 39 s
+    pass1: 600,000 biallelic SNPs, 58 s
+    pass1: 800,000 biallelic SNPs, 77 s
+    pass1: 1,000,000 biallelic SNPs, 97 s
+[*] records=1,103,547 biallelic_SNPs=1,055,454 nonstandard_calls=0 pass1=101.9 s
+[*] pass 2: rebuild |x_i| for 120 WP1 panels
+[*] replication vs WP1: 120/120 rows identical
+[*] total 139.1 s
+[+] wrote experiments/results/maf_validation_REAL_2026-11-24/maf_validation_REAL.json
+    INFO/AC vs recomputed ALL: mismatch=0
+    INFO_AF_vs_recomputed_ALL: max|diff|=4.98e-07 beyond_rounding=0 rare_decision_disagreements=0
+    INFO_EAS_AF_vs_recomputed_EAS: max|diff|=4.92e-05 beyond_rounding=0 rare_decision_disagreements=0
+    JPT ref_eas_vs_in_strict: |A|=51673 |B|=51056 |A&B|=44445 A-B=7228 B-A=6611 identical=False
+    JPT ref_glob_vs_in_strict: |A|=56571 |B|=51056 |A&B|=43870 A-B=12701 B-A=7186 identical=False
+    JPT ref_eas_vs_ref_glob: |A|=51673 |B|=56571 |A&B|=46851 A-B=4822 B-A=9720 identical=False
+    EAS ref_eas_vs_in_strict: |A|=198241 |B|=198241 |A&B|=198241 A-B=0 B-A=0 identical=True
+    EAS ref_glob_vs_in_strict: |A|=190983 |B|=198241 |A&B|=179492 A-B=11491 B-A=18749 identical=False
+    EAS ref_eas_vs_ref_glob: |A|=198241 |B|=190983 |A&B|=179492 A-B=18749 B-A=11491 identical=False
+    ALL ref_eas_vs_in_strict: |A|=945245 |B|=880724 |A&B|=869233 A-B=76012 B-A=11491 identical=False
+    ALL ref_glob_vs_in_strict: |A|=880724 |B|=880724 |A&B|=880724 A-B=0 B-A=0 identical=True
+    ALL ref_eas_vs_ref_glob: |A|=945245 |B|=880724 |A&B|=869233 A-B=76012 B-A=11491 identical=False
+    Command being timed: "python3 experiments/scripts/maf_validation_check.py --vcf data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz --panel data/reference/integrated_call_samples_v3.20130502.ALL.panel --wp1-dir experiments/results/wp1_maf_REAL_2026-11-15 --outdir experiments/results/maf_validation_REAL_2026-11-24"
+    Elapsed (wall clock) time (h:mm:ss or m:ss): 2:19.28
+    Maximum resident set size (kbytes): 787628

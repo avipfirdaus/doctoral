@@ -1,0 +1,25 @@
+# 2026-11-15 20:46:47 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 experiments/scripts/clinvar_chr22_availability.py --clinvar data/raw/clinvar_GRCh37_2026-11-15/clinvar.vcf.gz --vcf data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz --panel data/reference/integrated_call_samples_v3.20130502.ALL.panel --outdir experiments/results/wp1_maf_REAL_2026-11-15
+# ClinVar GRCh37 chr22 P/LP availability (REAL, descriptive; no planting)
+
+ClinVar file: `data/raw/clinvar_GRCh37_2026-11-15/clinvar.vcf.gz`; 1000G: `data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz`; samples JPT=104, EAS=504, ALL=2504
+
+P/LP = first CLNSIG term in {Pathogenic, Likely_pathogenic, Pathogenic/Likely_pathogenic}.
+
+| Quantity | Count |
+|---|---|
+| chr22 P/LP records (all variant types) | 7214 |
+| of which biallelic SNVs (REF/ALT single base) | 3620 |
+| SNVs with review >= 1 star | 3319 |
+| SNVs with review >= 2 stars | 1226 |
+| SNVs present in 1000G chr22 (same POS/REF/ALT) | 43 |
+| ... with 1000G global AF < 0.01 | 43 |
+| ... with 1000G EAS_AF >= 0.01 (not rare in EAS) | 0 |
+| ... with >= 1 carrier in JPT / EAS / ALL | 1 / 8 / 42 |
+| distinct genes among >=1-star SNVs | 96 |
+
+Top genes (>=1-star SNVs): LZTR1 (351), CHEK2 (299), ARSA (227), DEPDC5 (206), NF2 (159), PLA2G6 (121), EP300 (120), SOX10 (103), MYO18B (94), TYMP (94), TRMU (84), MLC1 (74), SMARCB1 (66), SHANK3 (66), TUBGCP6 (60)
+
+## SNVs present in 1000G
+
+[+] wrote experiments/results/wp1_maf_REAL_2026-11-15/clinvar_chr22_PLP_REAL.csv experiments/results/wp1_maf_REAL_2026-11-15/clinvar_chr22_PLP_REAL.md

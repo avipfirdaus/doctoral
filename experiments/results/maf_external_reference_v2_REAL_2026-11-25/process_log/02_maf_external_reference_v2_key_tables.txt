@@ -1,0 +1,27 @@
+# 2026-11-25 08:28:56 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 -I experiments/scripts/maf_external_reference_v2_summary.py experiments/results/maf_external_reference_v2_REAL_2026-11-25/maf_external_reference_v2_REAL.json && md5sum experiments/results/maf_external_reference_v2_REAL_2026-11-25/maf_external_reference_v2_REAL.json
+label=REAL  replication: baseline vs WP1 60/60, status vs v1 12/12
+== status (genomes) per pool: usable / nonPASS / AN0-missing / not_found / external_unknown ==
+  JPT A1 n=51673: 28613 / 1638 / 1 / 21421 / 23060 (44.6%); combined usable 29522
+  EAS A1 n=198241: 108369 / 5624 / 4 / 84244 / 89872 (45.3%); combined usable 112175
+  ALL A2 n=880724: 513779 / 19783 / 0 / 347162 / 366945 (41.7%); combined usable 529904
+== two-direction cross-table (usable loci) ==
+  JPT eas : rare->not 2747/28613 (9.60%) | not->rare 4096/100278 (4.08%) | net +1349
+  JPT glob: rare->not 327/33424 (0.98%) | not->rare 6196/95482 (6.49%) | net +5869
+  EAS eas : rare->not 5025/108369 (4.64%) | not->rare 4794/102832 (4.66%) | net -231
+  EAS glob: rare->not 1300/101288 (1.28%) | not->rare 7280/109931 (6.62%) | net +5980
+  ALL eas : rare->not 5113/577171 (0.89%) | not->rare 4794/102832 (4.66%) | net -319
+  ALL glob: rare->not 9909/513779 (1.93%) | not->rare 13573/166270 (8.16%) | net +3664
+== window 1000G MAF in [0.005, 0.02]: signed MAF diff gnomAD - 1000G ==
+  EAS eas : n=25487 median=-0.00118 mean=+0.00031 q05..q95=[-0.0091,+0.0116] neg=58.9% |z|>1.96=21.4%
+  JPT eas : n=17834 median=-0.00105 mean=+0.00051 q05..q95=[-0.0096,+0.0115] neg=58.0% |z|>1.96=21.2%
+  ALL glob: n=80733 median=-0.00117 mean=-0.00019 q05..q95=[-0.0085,+0.0117] neg=67.0% |z|>1.96=43.6%
+== |x_i| over 5 repeats: median range / max / empty range ==
+  JPT A1 L=4096: baseline 60.5-63/93/0-0 | drop 35-38/66/0-0 | pass_only 67-69/117/0-0
+  JPT A1 L=8192: baseline 123-125/198/0-0 | drop 74-75/128/0-0 | pass_only 134-137/210/0-0
+  EAS A1 L=4096: baseline 15-16/42/0-0 | drop 10-11/38/0-0 | pass_only 19-20/57/0-0
+  EAS A1 L=8192: baseline 32-32/84/0-0 | drop 21-22/66/0-0 | pass_only 39-40/115/0-0
+  ALL A2 L=4096: baseline 6-7/36/8-17 | drop 5-5/35/33-43 | pass_only 8-9/49/2-9
+  ALL A2 L=8192: baseline 12-12/68/0-1 | drop 10-10/64/0-3 | pass_only 16-16/91/0-1
+total seconds 393.4
+4b74bc06756fc9986f7b2a15b12f9938  experiments/results/maf_external_reference_v2_REAL_2026-11-25/maf_external_reference_v2_REAL.json

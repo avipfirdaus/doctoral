@@ -17,10 +17,10 @@ Validasi: ukuran pool filter B (9236) cocok dengan penghitungan independen terpi
 
 ## Cara menjalankan pada data asli (Chr22 Phase 3)
 ```
-python claude_workspace\scripts\vcf_jpt_filter_measure.py ^
+python experiments\scripts\vcf_jpt_filter_measure.py ^
   --vcf ALL.chr22.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz ^
   --panel integrated_call_samples_v3.20130502.ALL.panel --pop JPT ^
-  --L 4096 8192 --seed 42 --repeats 5 --outdir claude_workspace\outputs
+  --L 4096 8192 --seed 42 --repeats 5 --outdir experiments\outputs
 ```
 Catatan: VCF Chr22 ~1,1 juta rekaman x 2504 kolom; pembacaan Python murni memakan beberapa menit. Jika pool < L, baris ditandai SHORTFALL (semua varian dipakai, L efektif lebih kecil).
 Keputusan desain: allele minor ditentukan per definisi (JPT untuk B/C; populasi acuan untuk A1/A2), carrier = ≥1 salinan allele minor; varian monomorfik di JPT dibuang; sampel L varian seragam tanpa pengembalian.

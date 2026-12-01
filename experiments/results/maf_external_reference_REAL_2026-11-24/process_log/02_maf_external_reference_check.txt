@@ -1,0 +1,100 @@
+# 2026-11-24 11:17:51 JST  ·  cwd: <repo root>  ·  exit code 0
+$ /usr/bin/time -v python3 experiments/scripts/maf_external_reference_check.py --vcf data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz --panel data/reference/integrated_call_samples_v3.20130502.ALL.panel --gnomad-genomes data/raw/gnomad_v2.1.1_2026-11-24/gnomad.genomes.r2.1.1.sites.22.vcf.bgz --gnomad-exomes data/raw/gnomad_v2.1.1_2026-11-24/gnomad.exomes.r2.1.1.sites.22.vcf.bgz --outdir experiments/results/maf_external_reference_REAL_2026-11-24
+[*] panel: JPT=104 EAS=504 ALL=2504
+[*] 1000G pass: per-locus allele counts (biallelic SNPs)
+    pass1: 200,000 biallelic SNPs, 20 s
+    pass1: 400,000 biallelic SNPs, 39 s
+    pass1: 600,000 biallelic SNPs, 59 s
+    pass1: 800,000 biallelic SNPs, 79 s
+    pass1: 1,000,000 biallelic SNPs, 98 s
+[*] 1000G biallelic SNPs=1,055,454 (103.6 s)
+[*] gnomAD genomes v2.1.1 chr22
+    gnomad.genomes.r2.1.1.sites.22.vcf.bgz: 2,000,000 records, 379,427 matched, 115 s
+    matched 705,217 of 1,055,454 (203.9 s)
+[*] gnomAD exomes v2.1.1 chr22
+    matched 43,559 (44.2 s)
+    JPT MAC E1 pool: {'1': {'n': 17486, 'frac': 0.5836}, '2': {'n': 5126, 'frac': 0.1711}, '3-4': {'n': 3974, 'frac': 0.1326}, '5-10': {'n': 2329, 'frac': 0.0777}, '11-50': {'n': 789, 'frac': 0.0263}, '>50': {'n': 258, 'frac': 0.0086}}
+    JPT MAC E2 pool: {'1': {'n': 17523, 'frac': 0.446}, '2': {'n': 6081, 'frac': 0.1548}, '3-4': {'n': 5927, 'frac': 0.1508}, '5-10': {'n': 6295, 'frac': 0.1602}, '11-50': {'n': 3294, 'frac': 0.0838}, '>50': {'n': 173, 'frac': 0.0044}}
+    EAS MAC E1 pool: {'1': {'n': 55002, 'frac': 0.5086}, '2': {'n': 18426, 'frac': 0.1704}, '3-4': {'n': 15880, 'frac': 0.1468}, '5-10': {'n': 14034, 'frac': 0.1298}, '11-50': {'n': 4246, 'frac': 0.0393}, '>50': {'n': 550, 'frac': 0.0051}}
+    EAS MAC E2 pool: {'1': {'n': 47238, 'frac': 0.4404}, '2': {'n': 15930, 'frac': 0.1485}, '3-4': {'n': 13655, 'frac': 0.1273}, '5-10': {'n': 13838, 'frac': 0.129}, '11-50': {'n': 13336, 'frac': 0.1243}, '>50': {'n': 3271, 'frac': 0.0305}}
+    ALL MAC E1 pool: {'1': {'n': 169351, 'frac': 0.2936}, '2': {'n': 75664, 'frac': 0.1312}, '3-4': {'n': 70778, 'frac': 0.1227}, '5-10': {'n': 80302, 'frac': 0.1392}, '11-50': {'n': 104732, 'frac': 0.1816}, '>50': {'n': 76025, 'frac': 0.1318}}
+    ALL MAC E2 pool: {'1': {'n': 169420, 'frac': 0.3274}, '2': {'n': 75811, 'frac': 0.1465}, '3-4': {'n': 71249, 'frac': 0.1377}, '5-10': {'n': 82632, 'frac': 0.1597}, '11-50': {'n': 104758, 'frac': 0.2025}, '>50': {'n': 13573, 'frac': 0.0262}}
+[*] 1000G second pass: |x_i| for 60 external-reference panels
+[+] wrote experiments/results/maf_external_reference_REAL_2026-11-24/maf_external_reference_REAL.json
+    AN (genomes) median={'median': 31374.0, 'max': 31416.0}, AN_eas={'median': 1558.0, 'max': 1560.0}
+    corr 1000G_EAS_AF_vs_gnomadG_AF_eas: {'n': 681864, 'pearson': 0.9925, 'spearman': 0.8873, 'median_abs_diff': 0.0}
+    corr 1000G_AF_vs_gnomadG_AF: {'n': 681910, 'pearson': 0.9855, 'spearman': 0.8754, 'median_abs_diff': 0.0005601900000000003}
+    corr 1000G_EAS_AF_vs_gnomadG_AF_eas_on_1000G_EAS_rare: {'n': 579032, 'pearson': 0.9972, 'spearman': 0.7387, 'median_abs_diff': 0.0}
+    corr 1000G_EAS_AF_vs_gnomadE_AF_eas: {'n': 42068, 'pearson': 0.9916, 'spearman': 0.8093, 'median_abs_diff': 0.0}
+    corr 1000G_JPT_inSample_AF_vs_gnomadE_AF_eas_jpn: {'n': 41908, 'pearson': 0.984, 'spearman': 0.8679, 'median_abs_diff': 0.0}
+    corr gnomadG_AF_eas_vs_gnomadE_AF_eas: {'n': 25775, 'pearson': 0.996, 'spearman': 0.8283, 'median_abs_diff': 0.0}
+    JPT A1_EAS_AF<0.01: pool=51673 found_any=30252 foundPASS=28614 status_gnomadG_AF_eas={'usable': 28613, 'still_rare': 25866, 'becomes_not_rare': 2747, 'no_usable_reference': 23060}
+        MAC | PASS: 1=17998 (0.629), 2=5405 (0.1889), 3-4=3754 (0.1312), 5-10=1457 (0.0509), 11-50=0 (0.0), >50=0 (0.0)
+        MAC | found_nonPASS: 1=1091 (0.6661), 2=280 (0.1709), 3-4=191 (0.1166), 5-10=76 (0.0464), 11-50=0 (0.0), >50=0 (0.0)
+        MAC | not_found: 1=17327 (0.8089), 2=2344 (0.1094), 3-4=1251 (0.0584), 5-10=499 (0.0233), 11-50=0 (0.0), >50=0 (0.0)
+    JPT A2_globalAF<0.01: pool=56571 found_any=35054 foundPASS=33424 status_gnomadG_AF={'usable': 33424, 'still_rare': 33097, 'becomes_not_rare': 327, 'no_usable_reference': 23147}
+        MAC | PASS: 1=17127 (0.5124), 2=5789 (0.1732), 3-4=5209 (0.1558), 5-10=4475 (0.1339), 11-50=824 (0.0247), >50=0 (0.0)
+        MAC | found_nonPASS: 1=1036 (0.6356), 2=257 (0.1577), 3-4=194 (0.119), 5-10=130 (0.0798), 11-50=13 (0.008), >50=0 (0.0)
+        MAC | not_found: 1=17319 (0.8049), 2=2342 (0.1088), 3-4=1250 (0.0581), 5-10=536 (0.0249), 11-50=70 (0.0033), >50=0 (0.0)
+    EAS A1_EAS_AF<0.01: pool=198241 found_any=113997 foundPASS=108373 status_gnomadG_AF_eas={'usable': 108369, 'still_rare': 103344, 'becomes_not_rare': 5025, 'no_usable_reference': 89872}
+        MAC | PASS: 1=55160 (0.509), 2=18655 (0.1721), 3-4=16569 (0.1529), 5-10=17989 (0.166), 11-50=0 (0.0), >50=0 (0.0)
+        MAC | found_nonPASS: 1=3224 (0.5733), 2=1063 (0.189), 3-4=736 (0.1309), 5-10=601 (0.1069), 11-50=0 (0.0), >50=0 (0.0)
+        MAC | not_found: 1=71196 (0.8451), 2=8411 (0.0998), 3-4=3567 (0.0423), 5-10=1070 (0.0127), 11-50=0 (0.0), >50=0 (0.0)
+    EAS A2_globalAF<0.01: pool=190983 found_any=106725 foundPASS=101288 status_gnomadG_AF={'usable': 101288, 'still_rare': 99988, 'becomes_not_rare': 1300, 'no_usable_reference': 89695}
+        MAC | PASS: 1=47510 (0.4691), 2=15831 (0.1563), 3-4=13501 (0.1333), 5-10=13371 (0.132), 11-50=11075 (0.1093), >50=0 (0.0)
+        MAC | found_nonPASS: 1=3104 (0.5709), 2=1005 (0.1848), 3-4=663 (0.1219), 5-10=446 (0.082), 11-50=219 (0.0403), >50=0 (0.0)
+        MAC | not_found: 1=71139 (0.8443), 2=8377 (0.0994), 3-4=3541 (0.042), 5-10=1004 (0.0119), 11-50=197 (0.0023), >50=0 (0.0)
+    ALL A1_EAS_AF<0.01: pool=945245 found_any=597781 foundPASS=577203 status_gnomadG_AF_eas={'usable': 577171, 'still_rare': 572058, 'becomes_not_rare': 5113, 'no_usable_reference': 368074}
+        MAC | PASS: 1=169446 (0.2936), 2=75841 (0.1314), 3-4=71299 (0.1235), 5-10=82910 (0.1436), 11-50=103208 (0.1788), >50=74499 (0.1291)
+        MAC | found_nonPASS: 1=9153 (0.4448), 2=3488 (0.1695), 3-4=2640 (0.1283), 5-10=2171 (0.1055), 11-50=2112 (0.1026), >50=1014 (0.0493)
+        MAC | not_found: 1=274893 (0.7911), 2=42427 (0.1221), 3-4=18071 (0.052), 5-10=8624 (0.0248), 11-50=2950 (0.0085), >50=499 (0.0014)
+    ALL A2_globalAF<0.01: pool=880724 found_any=533562 foundPASS=513779 status_gnomadG_AF={'usable': 513779, 'still_rare': 503870, 'becomes_not_rare': 9909, 'no_usable_reference': 366945}
+        MAC | PASS: 1=169446 (0.3298), 2=75841 (0.1476), 3-4=71299 (0.1388), 5-10=82910 (0.1614), 11-50=114283 (0.2224), >50=0 (0.0)
+        MAC | found_nonPASS: 1=9153 (0.4627), 2=3488 (0.1763), 3-4=2640 (0.1334), 5-10=2171 (0.1097), 11-50=2331 (0.1178), >50=0 (0.0)
+        MAC | not_found: 1=274893 (0.7918), 2=42427 (0.1222), 3-4=18071 (0.0521), 5-10=8624 (0.0248), 11-50=3147 (0.0091), >50=0 (0.0)
+    JPT ext_eas_vs_ref_eas: {'n_ext': 29962, 'n_1000G': 51673, 'intersection': 25866, 'ext_only': 4096, '1000G_only': 25807, 'jaccard': 0.4638}
+    JPT ext_glob_vs_ref_glob: {'n_ext': 39293, 'n_1000G': 56571, 'intersection': 33097, 'ext_only': 6196, '1000G_only': 23474, 'jaccard': 0.5273}
+    JPT ext_eas_vs_in_strict: {'n_ext': 29962, 'n_1000G': 51056, 'intersection': 22613, 'ext_only': 7349, '1000G_only': 28443, 'jaccard': 0.3872}
+    EAS ext_eas_vs_ref_eas: {'n_ext': 108138, 'n_1000G': 198241, 'intersection': 103344, 'ext_only': 4794, '1000G_only': 94897, 'jaccard': 0.509}
+    EAS ext_glob_vs_ref_glob: {'n_ext': 107268, 'n_1000G': 190983, 'intersection': 99988, 'ext_only': 7280, '1000G_only': 90995, 'jaccard': 0.5043}
+    EAS ext_eas_vs_in_strict: {'n_ext': 108138, 'n_1000G': 198241, 'intersection': 103344, 'ext_only': 4794, '1000G_only': 94897, 'jaccard': 0.509}
+    ALL ext_eas_vs_ref_eas: {'n_ext': 576852, 'n_1000G': 945245, 'intersection': 572058, 'ext_only': 4794, '1000G_only': 373187, 'jaccard': 0.6021}
+    ALL ext_glob_vs_ref_glob: {'n_ext': 517443, 'n_1000G': 880724, 'intersection': 503870, 'ext_only': 13573, '1000G_only': 376854, 'jaccard': 0.5634}
+    ALL ext_eas_vs_in_strict: {'n_ext': 576852, 'n_1000G': 880724, 'intersection': 500827, 'ext_only': 76025, '1000G_only': 379897, 'jaccard': 0.5235}
+    |x_i| repeat0 (external pool)  vs  WP1 repeat0 (A1 for E1, A2 for E2):
+    JPT E1_gnomadG_AF_eas<0.01 L=4096: pool=29962 median=107.0 max=145 empty=0 (0-0) >wmax=0 | WP1 A1_EAS_AF<0.01: median=60.5 max=92 empty=0
+    JPT E1_gnomadG_AF_eas<0.01 L=8192: pool=29962 median=231.0 max=329 empty=0 (0-0) >wmax=0 | WP1 A1_EAS_AF<0.01: median=125.0 max=172 empty=0
+    JPT E2_gnomadG_AF<0.01 L=4096: pool=39293 median=162.0 max=217 empty=0 (0-0) >wmax=0 | WP1 A2_globalAF<0.01: median=85.0 max=121 empty=0
+    JPT E2_gnomadG_AF<0.01 L=8192: pool=39293 median=314.0 max=422 empty=0 (0-0) >wmax=0 | WP1 A2_globalAF<0.01: median=166.0 max=238 empty=0
+    EAS E1_gnomadG_AF_eas<0.01 L=4096: pool=108138 median=32.0 max=65 empty=0 (0-0) >wmax=0 | WP1 A1_EAS_AF<0.01: median=16.0 max=41 empty=0
+    EAS E1_gnomadG_AF_eas<0.01 L=8192: pool=108138 median=59.0 max=149 empty=0 (0-0) >wmax=0 | WP1 A1_EAS_AF<0.01: median=32.0 max=77 empty=0
+    EAS E2_gnomadG_AF<0.01 L=4096: pool=107268 median=61.0 max=90 empty=0 (0-0) >wmax=0 | WP1 A2_globalAF<0.01: median=24.0 max=44 empty=0
+    EAS E2_gnomadG_AF<0.01 L=8192: pool=107268 median=117.0 max=184 empty=0 (0-0) >wmax=0 | WP1 A2_globalAF<0.01: median=47.0 max=68 empty=0
+    ALL E1_gnomadG_AF_eas<0.01 L=4096: pool=576852 median=34.0 max=161 empty=4 (0-4) >wmax=0 | WP1 A1_EAS_AF<0.01: median=16.0 max=89 empty=20
+    ALL E1_gnomadG_AF_eas<0.01 L=8192: pool=576852 median=63.0 max=304 empty=0 (0-0) >wmax=0 | WP1 A1_EAS_AF<0.01: median=35.0 max=164 empty=2
+    ALL E2_gnomadG_AF<0.01 L=4096: pool=517443 median=11.0 max=49 empty=1 (0-4) >wmax=0 | WP1 A2_globalAF<0.01: median=6.0 max=33 empty=17
+    ALL E2_gnomadG_AF<0.01 L=8192: pool=517443 median=21.0 max=95 empty=0 (0-0) >wmax=0 | WP1 A2_globalAF<0.01: median=12.0 max=55 empty=1
+[*] total 389.0 s
+    Command being timed: "python3 experiments/scripts/maf_external_reference_check.py --vcf data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz --panel data/reference/integrated_call_samples_v3.20130502.ALL.panel --gnomad-genomes data/raw/gnomad_v2.1.1_2026-11-24/gnomad.genomes.r2.1.1.sites.22.vcf.bgz --gnomad-exomes data/raw/gnomad_v2.1.1_2026-11-24/gnomad.exomes.r2.1.1.sites.22.vcf.bgz --outdir experiments/results/maf_external_reference_REAL_2026-11-24"
+    User time (seconds): 573.60
+    System time (seconds): 23.47
+    Percent of CPU this job got: 153%
+    Elapsed (wall clock) time (h:mm:ss or m:ss): 6:29.41
+    Average shared text size (kbytes): 0
+    Average unshared data size (kbytes): 0
+    Average stack size (kbytes): 0
+    Average total size (kbytes): 0
+    Maximum resident set size (kbytes): 1018852
+    Average resident set size (kbytes): 0
+    Major (requiring I/O) page faults: 0
+    Minor (reclaiming a frame) page faults: 386903
+    Voluntary context switches: 1519839
+    Involuntary context switches: 4521
+    Swaps: 0
+    File system inputs: 0
+    File system outputs: 88
+    Socket messages sent: 0
+    Socket messages received: 0
+    Signals delivered: 0
+    Page size (bytes): 4096
+    Exit status: 0

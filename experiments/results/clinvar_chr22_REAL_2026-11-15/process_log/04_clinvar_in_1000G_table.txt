@@ -1,0 +1,49 @@
+# 2026-11-15 20:47:26 JST  ·  cwd: <repo root>  ·  exit code 0
+$ sed -n '/## SNVs present/,/## All chr22/p' experiments/results/wp1_maf_REAL_2026-11-15/clinvar_chr22_PLP_REAL.md | head -n -2
+## SNVs present in 1000G
+
+| POS | REF>ALT | gene | CLNSIG | stars | AF | EAS_AF | carriers JPT/EAS/ALL |
+|---|---|---|---|---|---|---|---|
+| 17669238 | C>T | ADA2 | Pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 17669339 | T>C | ADA2 | Pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 17684454 | G>A | ADA2 | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 17687997 | C>T | ADA2 | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 20030915 | C>T | TANGO2 | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 21336862 | T>A | LZTR1 | Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 21346593 | C>T | LZTR1 | Likely_pathogenic | 3 | 0.000199681 | 0 | 0/0/1 |
+| 21350162 | G>C | LZTR1 | Likely_pathogenic | 1 | 0.000199681 | 0.001 | 1/1/1 |
+| 24896179 | G>C | UPB1 | Likely_pathogenic | 1 | 0 | 0 | 0/0/0 |
+| 24919586 | G>A | UPB1 | Pathogenic/Likely_pathogenic | 2 | 0.000399361 | 0 | 0/0/2 |
+| 26219533 | C>A | MYO18B | Pathogenic | 1 | 0.000199681 | 0 | 0/0/1 |
+| 26422979 | C>T | MYO18B | Likely_pathogenic | 1 | 0.000199681 | 0.001 | 0/1/1 |
+| 29087719 | C>A | CHEK2 | Pathogenic | 1 | 0.000199681 | 0 | 0/0/1 |
+| 29107895 | A>G | CHEK2 | Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 29121229 | A>C | CHEK2 | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 29130652 | G>A | CHEK2 | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 32889265 | C>T | FBXO7 | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 37159019 | G>A | IFT27 | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 37469593 | C>T | TMPRSS6 | Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 37480815 | G>T | TMPRSS6 | Likely_pathogenic | 2 | 0.000399361 | 0 | 0/0/2 |
+| 38134727 | G>A | TRIOBP | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 38508566 | G>A | PLA2G6 | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0.001 | 0/1/1 |
+| 38516895 | C>T | PLA2G6 | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 38528924 | C>A | PLA2G6 | Pathogenic | 2 | 0.000199681 | 0.001 | 0/1/1 |
+| 38541632 | C>T | PLA2G6 | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0.001 | 0/1/1 |
+| 40754954 | G>A | ADSL | Pathogenic/Likely_pathogenic | 2 | 0.000998403 | 0.005 | 0/5/5 |
+| 40755311 | G>A | ADSL | Pathogenic | 1 | 0.000199681 | 0 | 0/0/1 |
+| 42141935 | T>A | MEI1 | Pathogenic | 0 | 0.000199681 | 0.001 | 0/1/1 |
+| 42191844 | G>T | MEI1 | Likely_pathogenic | 2 | 0.00319489 | 0 | 0/0/16 |
+| 43011334 | G>A | RNU12 | Likely_pathogenic | 1 | 0.000199681 | 0 | 0/0/1 |
+| 43011335 | G>A | RNU12 | Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 43023369 | G>A | CYB5R3 | Pathogenic/Likely_pathogenic | 2 | 0.000399361 | 0 | 0/0/2 |
+| 43023623 | C>T | CYB5R3 | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 44073970 | G>T | EFCAB6 | Likely_pathogenic | 1 | 0.000199681 | 0 | 0/0/1 |
+| 46749726 | G>A | TRMU | Pathogenic | 2 | 0.000399361 | 0 | 0/0/2 |
+| 50302891 | C>T | ALG12 | Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 50678643 | G>A | TUBGCP6 | Pathogenic/Likely_pathogenic | 2 | 0.000399361 | 0 | 0/0/2 |
+| 50967024 | C>T | TYMP | Pathogenic/Likely_pathogenic | 2 | 0.000399361 | 0 | 0/0/2 |
+| 51064067 | C>T | ARSA | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 51064081 | G>T | ARSA | Likely_pathogenic | 1 | 0.000199681 | 0 | 0/0/1 |
+| 51064668 | C>A | ARSA | Pathogenic | 1 | 0.000199681 | 0.001 | 0/1/1 |
+| 51065272 | T>C | ARSA | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |
+| 51065610 | G>A | ARSA | Pathogenic/Likely_pathogenic | 2 | 0.000199681 | 0 | 0/0/1 |

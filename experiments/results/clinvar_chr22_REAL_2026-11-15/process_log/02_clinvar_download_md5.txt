@@ -1,0 +1,17 @@
+# 2026-11-15 19:36:15 JST  ·  cwd: <repo root>  ·  exit code 0
+$ ls -la data/raw/clinvar_GRCh37_2026-11-15/ && echo '--- NCBI MD5 file:' && cat data/raw/clinvar_GRCh37_2026-11-15/clinvar.vcf.gz.md5 && echo '--- local md5sum:' && md5sum data/raw/clinvar_GRCh37_2026-11-15/clinvar.vcf.gz && echo '--- header:' && zcat data/raw/clinvar_GRCh37_2026-11-15/clinvar.vcf.gz | head -5
+total 196828
+drwxrwxr-x 2 vipkas vipkas      4096 Nov 15 19:32 .
+drwxrwxr-x 4 vipkas vipkas      4096 Nov 15 19:32 ..
+-rw-rw-r-- 1 vipkas vipkas 201534534 Nov 15 19:32 clinvar.vcf.gz
+-rw-rw-r-- 1 vipkas vipkas       132 Nov 15 19:32 clinvar.vcf.gz.md5
+--- NCBI MD5 file:
+a4971520f2c31e7b15cdffa06ec6c2ac  /netmnt/vast01/clinvar_gtr/ftp_test_MGG_REPORT/vcv_xml_product/vcf_GRCh37/clinvar_20261108.vcf.gz
+--- local md5sum:
+a4971520f2c31e7b15cdffa06ec6c2ac  data/raw/clinvar_GRCh37_2026-11-15/clinvar.vcf.gz
+--- header:
+##fileformat=VCFv4.1
+##fileDate=2026-11-08
+##source=ClinVar
+##reference=GRCh37
+##ID=<Description="ClinVar Variation ID">

@@ -1,0 +1,23 @@
+# 2026-11-24 11:26:21 JST  ·  cwd: <repo root>  ·  exit code 0
+$ grep -A40 'repeat0 (external pool)' experiments/results/maf_external_reference_REAL_2026-11-24/process_log/02_maf_external_reference_check.txt | grep -vE 'Average|page faults|context switches|File system|Socket|Signals|Swaps|Page size'
+    |x_i| repeat0 (external pool)  vs  WP1 repeat0 (A1 for E1, A2 for E2):
+    JPT E1_gnomadG_AF_eas<0.01 L=4096: pool=29962 median=107.0 max=145 empty=0 (0-0) >wmax=0 | WP1 A1_EAS_AF<0.01: median=60.5 max=92 empty=0
+    JPT E1_gnomadG_AF_eas<0.01 L=8192: pool=29962 median=231.0 max=329 empty=0 (0-0) >wmax=0 | WP1 A1_EAS_AF<0.01: median=125.0 max=172 empty=0
+    JPT E2_gnomadG_AF<0.01 L=4096: pool=39293 median=162.0 max=217 empty=0 (0-0) >wmax=0 | WP1 A2_globalAF<0.01: median=85.0 max=121 empty=0
+    JPT E2_gnomadG_AF<0.01 L=8192: pool=39293 median=314.0 max=422 empty=0 (0-0) >wmax=0 | WP1 A2_globalAF<0.01: median=166.0 max=238 empty=0
+    EAS E1_gnomadG_AF_eas<0.01 L=4096: pool=108138 median=32.0 max=65 empty=0 (0-0) >wmax=0 | WP1 A1_EAS_AF<0.01: median=16.0 max=41 empty=0
+    EAS E1_gnomadG_AF_eas<0.01 L=8192: pool=108138 median=59.0 max=149 empty=0 (0-0) >wmax=0 | WP1 A1_EAS_AF<0.01: median=32.0 max=77 empty=0
+    EAS E2_gnomadG_AF<0.01 L=4096: pool=107268 median=61.0 max=90 empty=0 (0-0) >wmax=0 | WP1 A2_globalAF<0.01: median=24.0 max=44 empty=0
+    EAS E2_gnomadG_AF<0.01 L=8192: pool=107268 median=117.0 max=184 empty=0 (0-0) >wmax=0 | WP1 A2_globalAF<0.01: median=47.0 max=68 empty=0
+    ALL E1_gnomadG_AF_eas<0.01 L=4096: pool=576852 median=34.0 max=161 empty=4 (0-4) >wmax=0 | WP1 A1_EAS_AF<0.01: median=16.0 max=89 empty=20
+    ALL E1_gnomadG_AF_eas<0.01 L=8192: pool=576852 median=63.0 max=304 empty=0 (0-0) >wmax=0 | WP1 A1_EAS_AF<0.01: median=35.0 max=164 empty=2
+    ALL E2_gnomadG_AF<0.01 L=4096: pool=517443 median=11.0 max=49 empty=1 (0-4) >wmax=0 | WP1 A2_globalAF<0.01: median=6.0 max=33 empty=17
+    ALL E2_gnomadG_AF<0.01 L=8192: pool=517443 median=21.0 max=95 empty=0 (0-0) >wmax=0 | WP1 A2_globalAF<0.01: median=12.0 max=55 empty=1
+[*] total 389.0 s
+    Command being timed: "python3 experiments/scripts/maf_external_reference_check.py --vcf data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz --panel data/reference/integrated_call_samples_v3.20130502.ALL.panel --gnomad-genomes data/raw/gnomad_v2.1.1_2026-11-24/gnomad.genomes.r2.1.1.sites.22.vcf.bgz --gnomad-exomes data/raw/gnomad_v2.1.1_2026-11-24/gnomad.exomes.r2.1.1.sites.22.vcf.bgz --outdir experiments/results/maf_external_reference_REAL_2026-11-24"
+    User time (seconds): 573.60
+    System time (seconds): 23.47
+    Percent of CPU this job got: 153%
+    Elapsed (wall clock) time (h:mm:ss or m:ss): 6:29.41
+    Maximum resident set size (kbytes): 1018852
+    Exit status: 0

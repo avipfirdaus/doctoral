@@ -1,0 +1,16 @@
+# 2026-11-15 19:36:54 JST  ·  cwd: <repo root>  ·  exit code 0
+$ git diff --stat CLAUDE.md && tail -12 CLAUDE.md
+ CLAUDE.md | 63 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+  - Jalankan WP1 (MAF pada VCF v5b) dan susun protokol data + desain ROC C1 sesuai review Codex §5.
+  - Berkas belum di-commit: brief LR1/LR2/VCF1/REV1, laporan LR1, gap_analysis + _sources, novelty_validation, review Codex, CLAUDE.md §7.
+  - Benchmark BFV masih SINTETIK.
+- **Rencana pemrosesan data C1 (usulan, belum final):** latar 1000G chr22 v5b (REAL) + spike-in ClinVar P/LP k=20 (SYNTHETIC).
+  Urutan: SNP biallelic → definisi MAF (WP1) → carrier 0/1 → pilih L lokus dengan aturan tetap tanpa label, sebelum split → Guard 1/2
+  → spike-in + ablation → split kalibrasi/uji per individu & signature → ROC Jaccard/cosine/Hamming per |x_i| & ancestry
+  → kalibrasi τ=a/b (penyebut dibatasi) → BFV single-key vs plaintext. Terbuka: aturan L (harus menampung lokus ClinVar),
+  ketersediaan 20 SNP P/LP di chr22, ukuran kasus/split. Tiga tier JPT/EAS/ALL = uji sensitivitas definisi "langka", bukan replikasi.
+- **Brief koordinator (WP1–WP8) perlu revisi** setelah review Codex: tambah WP4a (ROC + ClinVar + kalibrasi τ) di antara WP1 dan WP4;
+  WP7 memakai Enc2Share + baseline fungsi identik (bukan "PCKS"). Belum direvisi.
+- **WP1 dijalankan mandiri (tanpa koordinator) atas persetujuan @avip**, ditambah pengecekan deskriptif ClinVar GRCh37 chr22 P/LP
+  (jumlah SNP biallelic, kecocokan posisi dengan VCF 1000G, frekuensi per tier). WP1 inti tidak butuh ClinVar.

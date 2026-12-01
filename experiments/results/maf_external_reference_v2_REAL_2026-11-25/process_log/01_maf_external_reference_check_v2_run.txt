@@ -1,0 +1,69 @@
+# 2026-11-25 08:21:17 JST  ·  cwd: <repo root>  ·  exit code 0
+$ /usr/bin/time -v python3 -I experiments/scripts/maf_external_reference_check_v2.py --vcf data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz --panel data/reference/integrated_call_samples_v3.20130502.ALL.panel --gnomad-genomes data/raw/gnomad_v2.1.1_2026-11-24/gnomad.genomes.r2.1.1.sites.22.vcf.bgz --gnomad-exomes data/raw/gnomad_v2.1.1_2026-11-24/gnomad.exomes.r2.1.1.sites.22.vcf.bgz --wp1-dir experiments/results/wp1_maf_REAL_2026-11-15 --v1-json experiments/results/maf_external_reference_REAL_2026-11-24/maf_external_reference_REAL.json --outdir experiments/results/maf_external_reference_v2_REAL_2026-11-25
+[*] panel: JPT=104 EAS=504 ALL=2504
+[*] 1000G pass 1 (CHROM/header checks, per-locus allele counts)
+    1000G pass1: 250,000 biallelic SNPs, 25 s
+    1000G pass1: 500,000 biallelic SNPs, 50 s
+    1000G pass1: 750,000 biallelic SNPs, 74 s
+    1000G pass1: 1,000,000 biallelic SNPs, 98 s
+    records=1,103,547 biallelic SNPs=1,055,454 CHROM!=22: 0 non-ACGT: 0 (103.9 s)
+    header: ##contig=<ID=22,assembly=b37,length=51304566> | ##reference=ftp://ftp.1000genomes.ebi.ac.uk//vol1/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz
+    1000G duplicate (CHROM,POS,REF,ALT) keys: {'loci_on_duplicate_key': 0, 'duplicate_keys': 0}
+    gnomAD-genomes: 2,000,000 records, 379,427 matched, 119 s
+[*] genomes: {"records": 3567085, "chrom_not_22": 0, "multi_alt_records_skipped": 0, "non_snp_records": 489865, "snp_non_ACGT": 0, "biallelic_snp_records": 3077220, "duplicate_keys_in_file_biallelic_snp": 0, "unsorted_pos_steps": 0, "matched_records": 705217, "AF_outside_0_1": 0, "AC_AN_vs_AF_inconsistent": 0, "matched_1000G_loci": 705217, "1000G_loci_with_gt1_record": 0, "seconds": 211.6}
+[*] exomes: {"records": 416866, "chrom_not_22": 0, "multi_alt_records_skipped": 0, "non_snp_records": 26707, "snp_non_ACGT": 0, "biallelic_snp_records": 390159, "duplicate_keys_in_file_biallelic_snp": 0, "unsorted_pos_steps": 0, "matched_records": 43559, "AF_outside_0_1": 0, "AC_AN_vs_AF_inconsistent": 0, "matched_1000G_loci": 43559, "1000G_loci_with_gt1_record": 0, "seconds": 41.1}
+[*] replication vs v1 status counts: 12/12 rows identical
+[*] 1000G pass 2: |x_i| for 180 panels (baseline/drop/pass_only)
+[+] wrote experiments/results/maf_external_reference_v2_REAL_2026-11-25/maf_external_reference_v2_REAL.json
+[*] baseline panels vs WP1: 60/60 rows identical
+    JPT A1_EAS_AF<0.01 pool=51673: usable=28613 nonPASS=1638 AN0/missing=1 not_found=21421 dupG=0 dup1000G=0 | combined usable=29522 (exomes-only 909)
+    EAS A1_EAS_AF<0.01 pool=198241: usable=108369 nonPASS=5624 AN0/missing=4 not_found=84244 dupG=0 dup1000G=0 | combined usable=112175 (exomes-only 3806)
+    ALL A2_globalAF<0.01 pool=880724: usable=513779 nonPASS=19783 AN0/missing=0 not_found=347162 dupG=0 dup1000G=0 | combined usable=529904 (exomes-only 16125)
+    JPT eas: rare {'n': 51673, 'gnomAD_rare': 25866, 'gnomAD_not_rare': 2747, 'external_unknown': 23060} | not rare {'n': 103802, 'gnomAD_rare': 4096, 'gnomAD_not_rare': 96182, 'external_unknown': 3524} | rare->not 0.096 not->rare 0.0408 | window n=17834 median d=-0.0010518888888888887 mean d=0.0005141850988133966 |z|>1.96=0.2118
+    JPT glob: rare {'n': 56571, 'gnomAD_rare': 33097, 'gnomAD_not_rare': 327, 'external_unknown': 23147} | not rare {'n': 98904, 'gnomAD_rare': 6196, 'gnomAD_not_rare': 89286, 'external_unknown': 3422} | rare->not 0.0098 not->rare 0.0649 | window n=10309 median d=-0.005640100958466454 mean d=-0.004544211148726058 |z|>1.96=0.8618
+    EAS eas: rare {'n': 198241, 'gnomAD_rare': 103344, 'gnomAD_not_rare': 5025, 'external_unknown': 89872} | not rare {'n': 106428, 'gnomAD_rare': 4794, 'gnomAD_not_rare': 98038, 'external_unknown': 3596} | rare->not 0.0464 not->rare 0.0466 | window n=25487 median d=-0.0011752144444444439 mean d=0.00031374029484001 |z|>1.96=0.2145
+    EAS glob: rare {'n': 190983, 'gnomAD_rare': 99988, 'gnomAD_not_rare': 1300, 'external_unknown': 89695} | not rare {'n': 113686, 'gnomAD_rare': 7280, 'gnomAD_not_rare': 102651, 'external_unknown': 3755} | rare->not 0.0128 not->rare 0.0662 | window n=16556 median d=-0.004340248801916933 mean d=-0.0023293072057977496 |z|>1.96=0.7897
+    ALL eas: rare {'n': 945245, 'gnomAD_rare': 572058, 'gnomAD_not_rare': 5113, 'external_unknown': 368074} | not rare {'n': 106428, 'gnomAD_rare': 4794, 'gnomAD_not_rare': 98038, 'external_unknown': 3596} | rare->not 0.0089 not->rare 0.0466 | window n=25487 median d=-0.0011752144444444439 mean d=0.00031374029484001 |z|>1.96=0.2145
+    ALL glob: rare {'n': 880724, 'gnomAD_rare': 503870, 'gnomAD_not_rare': 9909, 'external_unknown': 366945} | not rare {'n': 170949, 'gnomAD_rare': 13573, 'gnomAD_not_rare': 152697, 'external_unknown': 4679} | rare->not 0.0193 not->rare 0.0816 | window n=80733 median d=-0.0011680204472843446 mean d=-0.00019475807781479338 |z|>1.96=0.4363
+    JPT A1 L=4096 baseline  panel=4096 median=60.5 max=92 empty=0 unk_loci=1811
+    JPT A1 L=4096 drop      panel=2285 median=37.0 max=66 empty=0 paired_unknown_carriers_median=23.0
+    JPT A1 L=4096 pass_only panel=4096 median=68.5 max=114 empty=0
+    JPT A1 L=8192 baseline  panel=8192 median=125.0 max=172 empty=0 unk_loci=3638
+    JPT A1 L=8192 drop      panel=4554 median=74.0 max=128 empty=0 paired_unknown_carriers_median=49.5
+    JPT A1 L=8192 pass_only panel=8192 median=137.0 max=210 empty=0
+    EAS A1 L=4096 baseline  panel=4096 median=16.0 max=41 empty=0 unk_loci=1822
+    EAS A1 L=4096 drop      panel=2274 median=11.0 max=30 empty=0 paired_unknown_carriers_median=5.0
+    EAS A1 L=4096 pass_only panel=4096 median=20.0 max=56 empty=0
+    EAS A1 L=8192 baseline  panel=8192 median=32.0 max=77 empty=0 unk_loci=3689
+    EAS A1 L=8192 drop      panel=4503 median=22.0 max=66 empty=0 paired_unknown_carriers_median=9.0
+    EAS A1 L=8192 pass_only panel=8192 median=39.0 max=112 empty=0
+    ALL A2 L=4096 baseline  panel=4096 median=6.0 max=33 empty=17 unk_loci=1713
+    ALL A2 L=4096 drop      panel=2383 median=5.0 max=31 empty=33 paired_unknown_carriers_median=1.0
+    ALL A2 L=4096 pass_only panel=4096 median=8.0 max=44 empty=2
+    ALL A2 L=8192 baseline  panel=8192 median=12.0 max=55 empty=1 unk_loci=3341
+    ALL A2 L=8192 drop      panel=4851 median=10.0 max=54 empty=2 paired_unknown_carriers_median=2.0
+    ALL A2 L=8192 pass_only panel=8192 median=16.0 max=82 empty=0
+[*] total 393.4 s
+    Command being timed: "python3 -I experiments/scripts/maf_external_reference_check_v2.py --vcf data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz --panel data/reference/integrated_call_samples_v3.20130502.ALL.panel --gnomad-genomes data/raw/gnomad_v2.1.1_2026-11-24/gnomad.genomes.r2.1.1.sites.22.vcf.bgz --gnomad-exomes data/raw/gnomad_v2.1.1_2026-11-24/gnomad.exomes.r2.1.1.sites.22.vcf.bgz --wp1-dir experiments/results/wp1_maf_REAL_2026-11-15 --v1-json experiments/results/maf_external_reference_REAL_2026-11-24/maf_external_reference_REAL.json --outdir experiments/results/maf_external_reference_v2_REAL_2026-11-25"
+    User time (seconds): 592.24
+    System time (seconds): 24.99
+    Percent of CPU this job got: 156%
+    Elapsed (wall clock) time (h:mm:ss or m:ss): 6:33.64
+    Average shared text size (kbytes): 0
+    Average unshared data size (kbytes): 0
+    Average stack size (kbytes): 0
+    Average total size (kbytes): 0
+    Maximum resident set size (kbytes): 947388
+    Average resident set size (kbytes): 0
+    Major (requiring I/O) page faults: 0
+    Minor (reclaiming a frame) page faults: 235312
+    Voluntary context switches: 1388757
+    Involuntary context switches: 8687
+    Swaps: 0
+    File system inputs: 11107840
+    File system outputs: 336
+    Socket messages sent: 0
+    Socket messages received: 0
+    Signals delivered: 0
+    Page size (bytes): 4096
+    Exit status: 0
