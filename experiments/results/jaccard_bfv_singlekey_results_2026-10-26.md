@@ -1,6 +1,6 @@
 # Single-key BFV division-free Jaccard — hasil uji (26 Okt 2026)
 
-Dibuat oleh Claude. Skrip: `claude_workspace/scripts/jaccard_bfv_singlekey.py` (TenSEAL 0.3.18, Python 3.13, dijalankan di sandbox cloud Claude, **bukan** di PC Ubuntu lokal Sensei/@avip).
+Dibuat oleh Claude. Skrip: `experiments/scripts/jaccard_bfv_singlekey.py` (TenSEAL 0.3.18, Python 3.13, dijalankan di sandbox cloud Claude, **bukan** di PC Ubuntu lokal Sensei/@avip).
 
 ## Status data — baca dulu
 - Data **SINTETIK**: 104 pasien, 15 kasus dengan 20 varian "signature" (penetrasi 85%), latar 5–40 varian acak per pasien. Bukan VCF JPT asli. Hasil ini hanya menguji **kebenaran eksak kriptografi dan latensi**, bukan biologi atau kekuatan retrieval.

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1040" viewBox="0 0 1400 1040" font-family="Carlito, Calibri, 'DejaVu Sans', Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="1040" fill="#FFFFFF"/>
+  <text x="700" y="38" text-anchor="middle" font-size="26" font-weight="bold" fill="#0C447C">Rencana implementasi prototipe — Encrypted Similar-Patient Search</text>
+  <text x="700" y="62" text-anchor="middle" font-size="15" fill="#6B7280">RENCANA, belum hasil · versi 1, 18 Nov 2026</text>
+
+  <!-- ===== A. Arsitektur ===== -->
+  <text x="40" y="98" font-size="19" font-weight="bold" fill="#111827">A. Arsitektur prototipe akhir (J1): siapa memegang apa</text>
+
+  <!-- column headers -->
+  <rect x="40" y="112" width="380" height="40" rx="8" fill="#1D4ED8"/>
+  <text x="230" y="138" text-anchor="middle" font-size="18" font-weight="bold" fill="#FFFFFF">Dokter (klien)</text>
+  <rect x="510" y="112" width="380" height="40" rx="8" fill="#6B7280"/>
+  <text x="700" y="138" text-anchor="middle" font-size="18" font-weight="bold" fill="#FFFFFF">Cloud (tidak dipercaya)</text>
+  <rect x="980" y="112" width="380" height="40" rx="8" fill="#047857"/>
+  <text x="1170" y="138" text-anchor="middle" font-size="18" font-weight="bold" fill="#FFFFFF">Komite RS (H1, H2, H3)</text>
+
+  <!-- Komite row 1: CKG -->
+  <rect x="980" y="166" width="380" height="64" rx="8" fill="#ECFDF5" stroke="#047857"/>
+  <text x="1170" y="192" text-anchor="middle" font-size="15" font-weight="bold" fill="#065F46">① CKG: tiap RS pegang share kunci s_m</text>
+  <text x="1170" y="214" text-anchor="middle" font-size="14" fill="#065F46">→ satu kunci publik bersama pk</text>
+
+  <!-- Komite row 2: encrypt x_i -->
+  <rect x="980" y="246" width="380" height="64" rx="8" fill="#ECFDF5" stroke="#047857"/>
+  <text x="1170" y="272" text-anchor="middle" font-size="15" font-weight="bold" fill="#065F46">② Tiap RS enkripsi vektor pasiennya</text>
+  <text x="1170" y="294" text-anchor="middle" font-size="14" fill="#065F46">⟦x_i⟧, ⟦|x_i|⟧ dengan pk → dikirim ke cloud</text>
+
+  <!-- Cloud row 2: store -->
+  <rect x="510" y="246" width="380" height="64" rx="8" fill="#F3F4F6" stroke="#6B7280"/>
+  <text x="700" y="272" text-anchor="middle" font-size="15" font-weight="bold" fill="#374151">Simpan ⟦x_i⟧ dari semua RS</text>
+  <text x="700" y="294" text-anchor="middle" font-size="14" fill="#374151">cloud tidak punya kunci → tidak bisa membuka</text>
+  <line x1="980" y1="278" x2="896" y2="278" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Dokter row 1-2 -->
+  <rect x="40" y="166" width="380" height="64" rx="8" fill="#EFF6FF" stroke="#1D4ED8"/>
+  <text x="230" y="192" text-anchor="middle" font-size="15" font-weight="bold" fill="#1E3A8A">③ VCF pasien → vektor 0/1 q</text>
+  <text x="230" y="214" text-anchor="middle" font-size="14" fill="#1E3A8A">panel L yang sama dengan semua RS</text>
+  <rect x="40" y="326" width="380" height="64" rx="8" fill="#EFF6FF" stroke="#1D4ED8"/>
+  <text x="230" y="352" text-anchor="middle" font-size="15" font-weight="bold" fill="#1E3A8A">④ Enkripsi ⟦q⟧, ⟦|q|⟧ dengan pk</text>
+  <text x="230" y="374" text-anchor="middle" font-size="14" fill="#1E3A8A">+ pilih τ = a/b (parameter kueri)</text>
+  <line x1="230" y1="230" x2="230" y2="320" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Cloud row 3: compute Z -->
+  <rect x="510" y="326" width="380" height="84" rx="8" fill="#F3F4F6" stroke="#6B7280"/>
+  <text x="700" y="352" text-anchor="middle" font-size="15" font-weight="bold" fill="#374151">⑤ Hitung ⟦Z_i⟧ untuk tiap pasien</text>
+  <text x="700" y="374" text-anchor="middle" font-size="14" fill="#374151">(a+b)·⟦⟨q,x_i⟩⟧ − a·(⟦|q|⟧ + ⟦|x_i|⟧)</text>
+  <text x="700" y="396" text-anchor="middle" font-size="14" fill="#374151">depth 1 · 12 rotasi (+1 row-swap untuk L=8192)</text>
+  <line x1="420" y1="358" x2="504" y2="358" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="700" y1="310" x2="700" y2="320" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Komite row 3-4 -->
+  <rect x="980" y="326" width="380" height="64" rx="8" fill="#ECFDF5" stroke="#047857"/>
+  <text x="1170" y="352" text-anchor="middle" font-size="15" font-weight="bold" fill="#065F46">⑥ Enc2Share + noise flooding</text>
+  <text x="1170" y="374" text-anchor="middle" font-size="14" fill="#065F46">⟦Z_i⟧ → share Z_i; tidak ada RS yang tahu Z_i</text>
+  <line x1="890" y1="358" x2="974" y2="358" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="980" y="406" width="380" height="64" rx="8" fill="#ECFDF5" stroke="#047857"/>
+  <text x="1170" y="432" text-anchor="middle" font-size="15" font-weight="bold" fill="#065F46">⑦ MP-SPDZ: b_i = [Z_i ≥ 0]</text>
+  <text x="1170" y="454" text-anchor="middle" font-size="14" fill="#065F46">Mode A (OR kohort) / Mode B · Query Budget B</text>
+  <line x1="1170" y1="390" x2="1170" y2="400" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Dokter receive -->
+  <rect x="40" y="406" width="380" height="64" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="230" y="432" text-anchor="middle" font-size="15" font-weight="bold" fill="#1E3A8A">⑧ Terima 1 bit saja</text>
+  <text x="230" y="454" text-anchor="middle" font-size="14" fill="#1E3A8A">1 = ada pasien mirip → kontak lewat jalur klinis</text>
+  <path d="M980,452 L940,452 L940,486 L460,486 L460,452 L426,452" fill="none" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="700" y="480" text-anchor="middle" font-size="13" fill="#4B5563">hanya bit yang dibuka</text>
+
+  <!-- C1 note -->
+  <rect x="40" y="502" width="1320" height="44" rx="8" fill="#FEF3C7" stroke="#D97706"/>
+  <text x="700" y="530" text-anchor="middle" font-size="15" fill="#92400E"><tspan font-weight="bold">C1 (single-key):</tspan> langkah ③–⑤ saja + satu pemegang kunci yang mendekripsi tanda Z_i. Tanpa komite/MPC → C1 tidak mengklaim privasi output.</text>
+
+  <!-- ===== B. Tahapan ===== -->
+  <text x="40" y="590" font-size="19" font-weight="bold" fill="#111827">B. Tahapan implementasi dan syarat lolos</text>
+
+  <!-- Stage 0 -->
+  <rect x="40" y="606" width="315" height="330" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+  <rect x="40" y="606" width="315" height="58" rx="10" fill="#7C3AED"/>
+  <text x="197" y="631" text-anchor="middle" font-size="17" font-weight="bold" fill="#FFFFFF">Tahap 0 · Data siap pakai</text>
+  <text x="197" y="652" text-anchor="middle" font-size="13" fill="#EDE9FE">akhir Nov – awal Des 2026</text>
+  <text font-size="14" fill="#1F2937">
+    <tspan x="56" y="692">• Matriks carrier numpy</tspan>
+    <tspan x="68" y="711">→ data/processed/*.npy</tspan>
+    <tspan x="56" y="737">• Aturan panel L tetap,</tspan>
+    <tspan x="68" y="756">sisakan slot lokus ClinVar</tspan>
+    <tspan x="56" y="782">• Guard 1: buang rekam</tspan>
+    <tspan x="68" y="801">kosong dari indeks ALL</tspan>
+    <tspan x="56" y="827">• Spike-in S1</tspan>
+    <tspan x="68" y="846">(k = 20, penetrance 70–100%)</tspan>
+  </text>
+  <line x1="56" y1="866" x2="339" y2="866" stroke="#DDD6FE"/>
+  <text font-size="14" fill="#5B21B6">
+    <tspan x="56" y="890" font-weight="bold">Lolos bila:</tspan>
+    <tspan x="56" y="910">|x_i| = hasil WP1; 0 vektor kosong</tspan>
+  </text>
+
+  <!-- Stage 1 -->
+  <rect x="375" y="606" width="315" height="330" rx="10" fill="#FFFFFF" stroke="#0891B2" stroke-width="2"/>
+  <rect x="375" y="606" width="315" height="58" rx="10" fill="#0891B2"/>
+  <text x="532" y="631" text-anchor="middle" font-size="17" font-weight="bold" fill="#FFFFFF">Tahap 1 · Plaintext (WP4a)</text>
+  <text x="532" y="652" text-anchor="middle" font-size="13" fill="#CFFAFE">Des 2026 · belum ada enkripsi</text>
+  <text font-size="14" fill="#1F2937">
+    <tspan x="391" y="692">• Jaccard varian &amp; gen vs</tspan>
+    <tspan x="403" y="711">Hamming &amp; cosine</tspan>
+    <tspan x="391" y="737">• ROC/AUC + PR,</tspan>
+    <tspan x="403" y="756">per |x_i| dan per tier</tspan>
+    <tspan x="391" y="782">• Kalibrasi τ = a/b</tspan>
+    <tspan x="403" y="801">di split terpisah</tspan>
+    <tspan x="391" y="827">• Simpan "kunci jawaban"</tspan>
+    <tspan x="403" y="846">b_i plaintext</tspan>
+  </text>
+  <line x1="391" y1="866" x2="674" y2="866" stroke="#A5F3FC"/>
+  <text font-size="14" fill="#155E75">
+    <tspan x="391" y="890" font-weight="bold">Lolos bila:</tspan>
+    <tspan x="391" y="910">τ terpilih + tabel akurasi REAL</tspan>
+  </text>
+
+  <!-- Stage 2 -->
+  <rect x="710" y="606" width="315" height="330" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <rect x="710" y="606" width="315" height="58" rx="10" fill="#D97706"/>
+  <text x="867" y="631" text-anchor="middle" font-size="17" font-weight="bold" fill="#FFFFFF">Tahap 2 · C1 BFV single-key</text>
+  <text x="867" y="652" text-anchor="middle" font-size="13" fill="#FEF3C7">Des 2026 – pertengahan Jan 2027</text>
+  <text font-size="14" fill="#1F2937">
+    <tspan x="726" y="692">• TenSEAL: skrip yang ada,</tspan>
+    <tspan x="738" y="711">dari SINTETIK ke REAL</tspan>
+    <tspan x="726" y="737">• JPT/EAS × L ∈ {4096, 8192}</tspan>
+    <tspan x="726" y="763">• t = 65537 vs 1032193</tspan>
+    <tspan x="726" y="789">• Ukur latensi per pasien</tspan>
+    <tspan x="738" y="808">dan ukuran ciphertext</tspan>
+    <tspan x="726" y="834">• Draf paper ±20 Jan</tspan>
+    <tspan x="738" y="853">(deadline ICCE-TW 29 Jan)</tspan>
+  </text>
+  <line x1="726" y1="866" x2="1009" y2="866" stroke="#FDE68A"/>
+  <text font-size="14" fill="#92400E">
+    <tspan x="726" y="890" font-weight="bold">Lolos bila:</tspan>
+    <tspan x="726" y="910">0 mismatch vs kunci jawaban</tspan>
+  </text>
+
+  <!-- Stage 3 -->
+  <rect x="1045" y="606" width="315" height="330" rx="10" fill="#FFFFFF" stroke="#047857" stroke-width="2"/>
+  <rect x="1045" y="606" width="315" height="58" rx="10" fill="#047857"/>
+  <text x="1202" y="631" text-anchor="middle" font-size="17" font-weight="bold" fill="#FFFFFF">Tahap 3 · J1 multi-RS</text>
+  <text x="1202" y="652" text-anchor="middle" font-size="13" fill="#D1FAE5">Feb – Mar 2027</text>
+  <text font-size="14" fill="#1F2937">
+    <tspan x="1061" y="692">• 3 proses RS: CKG + Enc2Share</tspan>
+    <tspan x="1061" y="718">• MP-SPDZ 1 bit, Mode A/B,</tspan>
+    <tspan x="1073" y="737">penghitung Query Budget B</tspan>
+    <tspan x="1061" y="763">• Baseline: fungsi identik</tspan>
+    <tspan x="1073" y="782">murni di MP-SPDZ</tspan>
+    <tspan x="1061" y="808">• LAN vs WAN (tc netem)</tspan>
+    <tspan x="1061" y="834">• + Jaccard gen &amp; spike-in S2</tspan>
+  </text>
+  <line x1="1061" y1="866" x2="1344" y2="866" stroke="#A7F3D0"/>
+  <text font-size="14" fill="#065F46">
+    <tspan x="1061" y="890" font-weight="bold">Lolos bila:</tspan>
+    <tspan x="1061" y="910">bit hybrid = bit plaintext; tabel biaya</tspan>
+  </text>
+
+  <!-- arrows between stages -->
+  <line x1="355" y1="771" x2="371" y2="771" stroke="#4B5563" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="690" y1="771" x2="706" y2="771" stroke="#4B5563" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1025" y1="771" x2="1041" y2="771" stroke="#4B5563" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- risk -->
+  <rect x="40" y="954" width="1320" height="62" rx="8" fill="#FEE2E2" stroke="#DC2626"/>
+  <text x="60" y="980" font-size="15" fill="#991B1B"><tspan font-weight="bold">Risiko terbesar (uji kecil sebelum Feb 2027):</tspan> kecocokan modulus t dengan field MP-SPDZ, dan dukungan Enc2Share di library</text>
+  <text x="60" y="1002" font-size="15" fill="#991B1B">(Lattigo punya modul multiparty; OpenFHE [PERLU VERIFIKASI]). Keputusan terbuka: MAF, aturan panel L, signature 1 vs multi-gen, Jaccard gen di C1.</text>
+</svg>

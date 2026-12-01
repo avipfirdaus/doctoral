@@ -14,3 +14,8 @@ _archive/**/*.vcf.gz
 node_modules/
 package-lock.json
 .ghostex/
+
+# Tool scratch / lock files (2026-12-01)
+literature/outputs/.drafts/
+literature/outputs/.plans/
+.~lock.*#

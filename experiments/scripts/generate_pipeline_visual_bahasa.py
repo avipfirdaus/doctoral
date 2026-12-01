@@ -348,7 +348,7 @@ def main():
         if idx < 3:
             draw_right_arrow(draw, bx2 + 4, boxes_4[idx + 1][0] - 4, (y4_top + 78 + y4_bot - 25) // 2)
 
-    out_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figures")  # claude_workspace/figures
+    out_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figures")  # experiments/figures
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "complete_pipeline_vcf_to_bfv_jaccard.png")
     img.save(out_path, "PNG")

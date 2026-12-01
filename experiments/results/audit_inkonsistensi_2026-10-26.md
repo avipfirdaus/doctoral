@@ -3,9 +3,9 @@
 Dibuat oleh Claude. Tidak ada file di root yang diubah.
 
 ## Cakupan & batas audit
-- Dibaca penuh: `CLAUDE.md`, `MASTER_RESEARCH_PLAN_FOR_CLAUDE.md`, `SLR_dan_Roadmap_PhD_3Tahun.md`, `slr_phd_3year_roadmap.md`, `README.md`, `AGENTS.md`, `.agents/rules/project-context.md`, kedua `SKILL.md` di `.claude/skills`, `claude_workspace/README.md`, `fhe_genomic_sandbox.py`.
+- Dibaca penuh: `CLAUDE.md`, `MASTER_RESEARCH_PLAN.md`, `SLR_dan_Roadmap_PhD_3Tahun.md`, `slr_phd_3year_roadmap.md`, `README.md`, `AGENTS.md`, `.agents/rules/project-context.md`, kedua `SKILL.md` di `.claude/skills`, `experiments/README.md`, `fhe_genomic_sandbox.py`.
 - Dibaca sebagian: `SLR_Research_Gap_Analysis.md` (bagian akhir saja, ~140 baris terakhir), `presentation_tuesday_oct20.md` (hampir seluruhnya), `MODUL_BELAJAR_FROM_SCRATCH.md` (120 baris terakhir saja).
-- Belum diperiksa: folder `feynman/`, `.pptx`, `.svg/.png`, `.zip`, skrip `generate_*.py`, isi `.agents/skills/*` (diasumsikan sama dengan `.claude/skills/*`, belum di-diff).
+- Belum diperiksa: folder `literature/`, `.pptx`, `.svg/.png`, `.zip`, skrip `generate_*.py`, isi `.agents/skills/*` (diasumsikan sama dengan `.claude/skills/*`, belum di-diff).
 - `slr_phd_3year_roadmap.md` tampak identik dengan `SLR_dan_Roadmap_PhD_3Tahun.md` (duplikat), tetapi belum di-diff byte per byte.
 
 ## A. Prioritas tinggi (mempengaruhi rencana 11 bulan)
@@ -14,7 +14,7 @@ Dibuat oleh Claude. Tidak ada file di root yang diubah.
 | File | Target |
 |---|---|
 | `CLAUDE.md`, skill `phd-publication-roadmap` | 2 konferensi + 3 jurnal Q1 (J3 termasuk) |
-| `MASTER_RESEARCH_PLAN_FOR_CLAUDE.md` | 3 Q1 + 2 konferensi |
+| `MASTER_RESEARCH_PLAN.md` | 3 Q1 + 2 konferensi |
 | `SLR_dan_Roadmap_PhD_3Tahun.md` | wajib 2 + 2, J3 opsional |
 | `presentation_tuesday_oct20.md` (pertanyaan #6 ke Sensei) | 3 jurnal Q1 + 2 konferensi |
 
@@ -61,7 +61,7 @@ Keputusan baru dari Sensei: **syarat lulus = published** (bukan submitted/accept
 - Step 5/6 juga tumpang tindih: di desain hybrid, bit keluar dari MPC, bukan dari dekripsi threshold ciphertext 1-bit (Step 6) — dua desain berbeda tertulis berdampingan.
 
 ### A9. Aturan lokasi simpan file bertentangan
-- `CLAUDE.md` dan prompt project: Claude wajib menulis ke `claude_workspace/`.
+- `CLAUDE.md` dan prompt project: Claude wajib menulis ke `experiments/`.
 - `.claude/skills/phd-publication-roadmap/SKILL.md` §3, `AGENTS.md`, `.agents/rules/project-context.md`: simpan langsung di root `doctoral` (dan `figures/`).
 - Karena skill dimuat Claude Code, aturan skill dapat mengalahkan `CLAUDE.md` dan menyebabkan tabrakan dengan file Antigravity.
 
@@ -134,7 +134,7 @@ Keputusan baru dari Sensei: **syarat lulus = published** (bukan submitted/accept
 
 ## E. Status Resolusi & Sinkronisasi Penuh (Diperbarui 26 Okt 2026)
 
-Seluruh poin inkonsistensi di atas telah diperbaiki dan disinkronkan secara menyeluruh di seluruh dokumen utama (`CLAUDE.md`, `MASTER_RESEARCH_PLAN_FOR_CLAUDE.md`, `SLR_dan_Roadmap_PhD_3Tahun.md`, `SLR_Research_Gap_Analysis.md`, `MODUL_BELAJAR_FROM_SCRATCH.md`, `README.md`, `AGENTS.md`, `.agents/rules/project-context.md`, kedua `SKILL.md` di `.claude/skills/` & `.agents/skills/`, serta `fhe_genomic_sandbox.py`):
+Seluruh poin inkonsistensi di atas telah diperbaiki dan disinkronkan secara menyeluruh di seluruh dokumen utama (`CLAUDE.md`, `MASTER_RESEARCH_PLAN.md`, `SLR_dan_Roadmap_PhD_3Tahun.md`, `SLR_Research_Gap_Analysis.md`, `MODUL_BELAJAR_FROM_SCRATCH.md`, `README.md`, `AGENTS.md`, `.agents/rules/project-context.md`, kedua `SKILL.md` di `.claude/skills/` & `.agents/skills/`, serta `fhe_genomic_sandbox.py`):
 
 1. **Resolusi Ambiguitas "1 Bit" (Mode A vs. Mode B):**
    - **Mode A (Cohort Existence / Beacon Mode — 1 Bit per Kueri):** Komite rumah sakit menghitung disjungsi *oblivious* $B_{\text{OR}} = \bigvee_{i=1}^N b_i \in \{0,1\}$, merilis $\le 1\text{ bit}$ per kueri atas seluruh kohort.
@@ -160,5 +160,5 @@ Seluruh poin inkonsistensi di atas telah diperbaiki dan disinkronkan secara meny
    - **edaBits vs. MP-SPDZ:** `edaBits` diatribusikan ke **Escudero et al. (*CRYPTO 2020*)**, dan `MP-SPDZ` ke **Keller (*ACM CCS 2020*)**.
    - Seluruh entri placeholder (*"Match Quest Authors"*, dll.) pada matriks SOTA telah diganti dengan 15 sitasi ber-DOI nyata.
 7. **Penyelarasan Aturan Lokasi File & Pembersihan File Duplikat:**
-   - `CLAUDE.md`, `AGENTS.md`, `.agents/rules/project-context.md`, dan kedua `SKILL.md` kini selaras: Claude menulis eksperimen/skrip/output baru ke `claude_workspace/`, sedangkan dokumen kanonik berada di root `doctoral/`.
+   - `CLAUDE.md`, `AGENTS.md`, `.agents/rules/project-context.md`, dan kedua `SKILL.md` kini selaras: Claude menulis eksperimen/skrip/output baru ke `experiments/`, sedangkan dokumen kanonik berada di root `doctoral/`.
    - File duplikat `slr_phd_3year_roadmap.md` telah dihapus (menyisakan `SLR_dan_Roadmap_PhD_3Tahun.md` sebagai versi Bahasa Indonesia dan `SLR_Research_Gap_Analysis.md` sebagai versi Bahasa Inggris).
