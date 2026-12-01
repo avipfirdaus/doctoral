@@ -1,4 +1,5 @@
-// Builds presentations/vcf_understanding/VCF_Understanding_1000G_v1_2026-11-10.pptx
+// Builds presentations/vcf_understanding/VCF_Understanding_1000G_v2_2026-11-15.pptx
+// v2 (2026-11-15): Jaccard slide corrected - Hamming's flaw is size bias in |x|, not zero-inflation (0-0 pairs never enter the distance).
 // Setup once:  cd presentations/generators && npm install      (installs pptxgenjs into ./node_modules)
 // Run:         node presentations/generators/build_vcf_understanding_deck.js
 // Env:  DECK_OUT=<file.pptx> writes elsewhere (e.g. a test copy); PPTX_THEME_JS=<path> overrides the theme helper.
@@ -11,8 +12,8 @@ process.env.NODE_PATH = [path.join(__dirname, "node_modules"), process.env.NODE_
 require("module").Module._initPaths();
 const pptxgen = require("pptxgenjs");
 
-const OUT = process.env.DECK_OUT || path.join(__dirname, "..", "vcf_understanding", "VCF_Understanding_1000G_v1_2026-11-10.pptx");
-const FIG = path.join(__dirname, "..", "..", "claude_workspace", "figures");   // fig_*.png live here
+const OUT = process.env.DECK_OUT || path.join(__dirname, "..", "vcf_understanding", "VCF_Understanding_1000G_v2_2026-11-15.pptx");
+const FIG = path.join(__dirname, "..", "..", "experiments", "figures");   // fig_*.png live here
 const fig = (name) => path.join(FIG, name);
 
 // Theme helper from the synced "pptx" Claude skill, resolved from the current user's home
@@ -331,7 +332,7 @@ function arrow(s, x1, y, x2, col=GRAY) {
 // 13 Jaccard
 {
   const s = slide("Similarity counts shared rare variants only, with no division needed", "Rare-disease matching",
-   "Hamming distance counts matching zeros and would call any two sparse patients similar. Jaccard looks only at shared ones. Cross-multiplication removes the division, which encrypted integer arithmetic cannot do.");
+   "Hamming distance grows with how many variants a patient carries, so a patient who shares nothing can look closer than one who shares a lot. Jaccard divides the overlap by the union. Cross-multiplication removes the division, which encrypted integer arithmetic cannot do.");
   card(s,0.6,1.45,6.0,2.1,"Jaccard similarity","J(q, x) = <q, x> / ( |q| + |x| - <q, x> )\n\n<q, x> = rare variants both have\n|q|, |x| = rare variants of each patient",BLUE,T.blue,{bs:14});
   card(s,6.73,1.45,6.0,2.1,"Division-free test  J >= a/b","Z = (a + b) * <q, x>  -  a * ( |q| + |x| )\n\nMatch if Z >= 0.\nOnly one multiplication layer is needed.",PURPLE,T.purple,{bs:14});
   const H=(t)=>({text:t,options:{bold:true,color:"FFFFFF",fill:{color:BLUE},fontSize:13,align:"center"}});
@@ -340,7 +341,7 @@ function arrow(s, x1, y, x2, col=GRAY) {
     [c("Patient A",{align:"left",bold:true}),c("2"),c("3"),c("3"),c("0.50"),c("3*2 - 1*6 = 0"),c("Match",{bold:true,color:OK})],
     [c("Patient B",{align:"left",bold:true}),c("1"),c("3"),c("4"),c("0.17"),c("3*1 - 1*7 = -4"),c("No match",{bold:true,color:BAD})]],
     {x:0.6,y:3.8,w:12.13,colW:[3.4,1.2,1.0,1.0,1.2,2.6,1.73],rowH:[0.42,0.45,0.45],border:{type:"solid",pt:0.75,color:"D5DAE3"},fontFace:"Calibri",color:INK,valign:"middle"});
-  card(s,0.6,5.5,12.13,1.35,"Consequence for what we send","Z needs |x| as well as the overlap, so each hospital also encrypts the single number |x| for each patient. Zeros never contribute, which avoids the zero-inflation problem of Hamming distance.",GREEN,T.green,{bs:13.5});
+  card(s,0.6,5.5,12.13,1.35,"Consequence for what we send","Z needs |x| as well as the overlap, so each hospital also encrypts the single number |x| per patient. Why not Hamming: distance = |q| + |x| - 2<q, x>. Query with 20 variants: a patient with 5 unshared variants gets distance 25, one sharing 15 of 60 gets 50 (J = 0.23), so Hamming ranks the unrelated patient closer.",GREEN,T.green,{bs:13.5});
 }
 
 // 14 flow
