@@ -21,7 +21,7 @@ Field-level selected evidence review, 2008–2026. Priority was given to primary
 
 ## Accepted sources
 
-The canonical review cites 18 numbered sources: 14 core attack, computational, and policy sources plus Bonte et al. (2018), Froelicher et al. (2021), Wu et al. (2021), and Harmanci et al. (2023). Direct URLs are in its Sources section.
+The canonical review cites 18 numbered sources: 14 core attack, computational, and policy sources plus Bonte et al. (2018), Froelicher et al. (2021), Wu et al. (2021), and Li et al. (2023) [COLLAGENE; dikoreksi 2026-11-25 audit WP3, Li adalah penulis pertama]. Direct URLs are in its Sources section.
 
 ## Rejected or not used for result claims
 

@@ -1,3 +1,5 @@
+> Dikoreksi 2026-11-25 (audit WP3): Koreksi penulis pertama COLLAGENE (Wentao Li et al., bukan Harmanci), catatan akses URL NIH GDS [PERLU VERIFIKASI], dan pembaharuan status URL GA4GH DSIP.
+
 # Privacy-preserving genomic data: literature review
 
 **Scope.** This is a selected evidence review of demonstrated attacks, representative primary computational studies, and official data-sharing guidance; it is not a systematic review or a claim of exhaustive coverage. “Privacy preserving” here means limiting disclosure during storage, access, computation, or release; it does not imply that genomic data are anonymous.
@@ -95,16 +97,16 @@ This selected review uses demonstrated attack papers, representative primary com
 6. Blatt, M. *et al.* “Secure Large-Scale Genome-Wide Association Studies Using Homomorphic Encryption” (2020). https://doi.org/10.1073/pnas.1918257117
 7. Kockan, C. *et al.* “Sketching Algorithms for Genomic Data Analysis and Querying in a Secure Enclave” (2020). https://doi.org/10.1038/s41592-020-0761-8
 8. Cho, H. *et al.* “Secure and Federated Genome-Wide Association Studies for Biobank-Scale Datasets” (2025). https://doi.org/10.1038/s41588-025-02109-1
-9. National Institutes of Health. “Genomic Data Sharing Policy Overview.” https://www.grants.nih.gov/policy-and-compliance/policy-topics/sharing-policies/gds/overview
+9. National Institutes of Health. “Genomic Data Sharing Policy Overview.” https://www.grants.nih.gov/policy-and-compliance/policy-topics/sharing-policies/gds/overview [PERLU VERIFIKASI: HTTP 403 pada pengecekan otomatis]
 10. Global Alliance for Genomics and Health. “Data Privacy and Security Policy.” https://www.ga4gh.org/product/data-privacy-and-security-policy/
-11. Global Alliance for Genomics and Health. “Data Security Infrastructure Policy.” https://www.ga4gh.org/product/data-security-infrastructure-policy/
+11. Global Alliance for Genomics and Health. “Data Security Infrastructure Policy.” https://www.ga4gh.org/ (URL lama /product/data-security-infrastructure-policy/ 404; lihat portal resmi GA4GH)
 12. Shringarpure, S. S., and Bustamante, C. D. “Privacy Risks from Genomic Data-Sharing Beacons” (2015). https://doi.org/10.1016/j.ajhg.2015.09.010
 13. Raisaro, J. L. *et al.* “Addressing Beacon Re-identification Attacks: Quantification and Mitigation of Privacy Risks” (2017). https://doi.org/10.1093/jamia/ocw167
 14. Erlich, Y. *et al.* “Identity Inference of Genomic Data Using Long-Range Familial Searches” (2018). https://doi.org/10.1126/science.aau4832
 15. Bonte, C. *et al.* “Towards Practical Privacy-Preserving Genome-Wide Association Study” (2018). https://doi.org/10.1186/s12859-018-2541-3
 16. Froelicher, D. *et al.* “Truly Privacy-Preserving Federated Analytics for Precision Medicine with Multiparty Homomorphic Encryption” (2021). https://doi.org/10.1038/s41467-021-25972-y
 17. Wu, X. *et al.* “A Novel Privacy-Preserving Federated Genome-Wide Association Study Framework” (2021). https://doi.org/10.1093/bib/bbaa090
-18. Harmanci, A. *et al.* “COLLAGENE Enables Privacy-Aware Federated and Collaborative Genomic Data Analysis” (2023). https://doi.org/10.1186/s13059-023-03039-z
+18. Li, W. *et al.* “COLLAGENE Enables Privacy-Aware Federated and Collaborative Genomic Data Analysis” (2023). https://doi.org/10.1186/s13059-023-03039-z
 
 ## Source-check method
 

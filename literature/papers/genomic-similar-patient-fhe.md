@@ -1,3 +1,5 @@
+> Dikoreksi 2026-11-25 (audit WP3): Penulis BEDCrypt (Provatas and Georgakopoulos-Soares), kelengkapan judul resmi CIPHERMATCH.
+
 # Privacy-Preserving Similar-Patient Search over Genomic Data with Fully Homomorphic Encryption: A Design Synthesis and Research Agenda
 
 ## Abstract
@@ -119,11 +121,11 @@ Accordingly, the contribution of this draft is a bounded blueprint and an evalua
 ## Sources
 
 1. Bataa et al. (2024). *Finding Highly Similar Regions of Genomic Sequences Through Homomorphic Encryption.* https://doi.org/10.1089/cmb.2023.0050
-2. Provatas et al. (2026). *BEDCrypt: Privacy-preserving interval analytics with homomorphic encryption.* https://arxiv.org/abs/2602.21994
+2. Provatas, K. A., and Georgakopoulos-Soares, I. (2026). *BEDCrypt: Privacy-preserving interval analytics with homomorphic encryption.* https://arxiv.org/abs/2602.21994 (PMC12970353)
 3. Cheon et al. (2017). *Homomorphic Encryption for Arithmetic of Approximate Numbers.* https://eprint.iacr.org/2016/421
 4. de Souza et al. (2024). *Private detection of relatives in forensic genomics using homomorphic encryption.* https://doi.org/10.1186/s12920-024-02037-9
 5. Izabachène and Bossuat (2024). *TETRIS: Composing FHE Techniques for Private Functional Exploration Over Large Datasets.* https://arxiv.org/abs/2412.13269
-6. Kabra et al. (2025). *CIPHERMATCH: Accelerating Homomorphic Encryption-Based String Matching.* https://arxiv.org/abs/2503.08968
+6. Kabra et al. (2025). *CIPHERMATCH: Accelerating Homomorphic Encryption-Based String Matching via Memory-Efficient Data Packing and In-Flash Processing.* https://arxiv.org/abs/2503.08968
 7. Kim and Lauter (2015). *Private genome analysis through homomorphic encryption.* https://doi.org/10.1186/1472-6947-15-S5-S3
 8. Kim et al. (2021). *Ultrafast homomorphic encryption models enable secure outsourcing of genotype imputation.* https://doi.org/10.1016/j.cels.2021.07.010
 9. Kuo et al. (2020). *iDASH secure genome analysis competition 2018: blockchain genomic data access logging, homomorphic encryption on GWAS, and DNA segment searching.* https://doi.org/10.1186/s12920-020-0715-0
