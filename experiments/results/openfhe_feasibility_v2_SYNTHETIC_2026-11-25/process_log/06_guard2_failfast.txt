@@ -1,0 +1,4 @@
+# 2026-11-25 09:50:47 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 ~/.venvs/doctoral-openfhe/bin/python -I experiments/scripts/openfhe_bfv_feasibility_v2.py --taus 1/2 1/100 --plain-modulus 65537 --L 4096 --n-random 1 --out-dir /tmp/claude-1000/-home-vipkas-Documents-doctoral/feae03ff-aaa7-4466-b1ff-2e7dec867685/scratchpad/failfast 2>&1 | tail -1; echo exit=${PIPESTATUS[0]}
+ValueError: --taus rejected by Guard 2 before encryption: a/b=1/100, w=500: max(2aw,(b-a)w)=49500 > (t-1)/2=32768 (t=65537) -> modular wrap-around possible
+exit=1

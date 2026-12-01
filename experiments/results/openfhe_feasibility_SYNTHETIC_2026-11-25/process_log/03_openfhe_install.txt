@@ -1,0 +1,12 @@
+# 2026-11-25 09:33:53 JST  ·  cwd: <repo root>  ·  exit code 0
+$ uv --version; ~/.venvs/doctoral-openfhe/bin/python -I -c 'import sys, openfhe, numpy; print(sys.version); print("openfhe", openfhe.__version__, openfhe.__file__); print("numpy", numpy.__version__)'; VIRTUAL_ENV=~/.venvs/doctoral-openfhe uv pip list --python ~/.venvs/doctoral-openfhe/bin/python
+uv 0.13.8 (x86_64-unknown-linux-gnu)
+3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+openfhe 1.6.1.0 /home/vipkas/.venvs/doctoral-openfhe/lib/python3.12/site-packages/openfhe/__init__.py
+numpy 2.5.5
+Package Version
+------- ------------
+numpy   2.5.5
+openfhe 1.6.1.0.24.4
+pillow  13.0.0
+Using Python 3.12.3 environment at: /home/vipkas/.venvs/doctoral-openfhe

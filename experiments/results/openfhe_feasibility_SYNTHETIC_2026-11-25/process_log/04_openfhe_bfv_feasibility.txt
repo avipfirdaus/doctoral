@@ -1,0 +1,35 @@
+# 2026-11-25 09:33:53 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 ~/.venvs/doctoral-openfhe/bin/python -I experiments/scripts/openfhe_bfv_feasibility.py
+L=4096 t=65537 n=8192 log2q=120.0 rot=12 swap=False evals=461 mism ip/Z/bit=0/0/0 Z_range=[-32000, 32500] Z0=8 evalsum_ok=True mult=6.803ms sum=14.889ms wall=5.69s
+   guard2 must-reject 1/100: REJECTED — a/b=1/100, w=500: max(2aw,(b-a)w)=49500 > (t-1)/2=32768 (t=65537) -> modular wrap-around possible
+   guard2 must-reject 1/67: REJECTED — a/b=1/67, w=500: max(2aw,(b-a)w)=33000 > (t-1)/2=32768 (t=65537) -> modular wrap-around possible
+   guard2 must-reject 33/34: REJECTED — a/b=33/34, w=500: max(2aw,(b-a)w)=33000 > (t-1)/2=32768 (t=65537) -> modular wrap-around possible
+   guard2 must-reject 2/4: REJECTED — a/b=2/4: not reduced (gcd=2); use 1/2
+   guard2 must-reject 3/2: REJECTED — a/b=3/2: tau must lie in (0,1]
+   guard2 must-reject 0/1: REJECTED — a/b=0/1: a and b must be positive integers
+L=4096 t=1032193 n=8192 log2q=120.0 rot=12 swap=False evals=475 mism ip/Z/bit=0/0/0 Z_range=[-516000, 516000] Z0=8 evalsum_ok=True mult=6.765ms sum=14.907ms wall=5.69s
+   guard2 must-reject 1/1034: REJECTED — a/b=1/1034, w=500: max(2aw,(b-a)w)=516500 > (t-1)/2=516096 (t=1032193) -> modular wrap-around possible
+   guard2 must-reject 517/518: REJECTED — a/b=517/518, w=500: max(2aw,(b-a)w)=517000 > (t-1)/2=516096 (t=1032193) -> modular wrap-around possible
+   guard2 must-reject 2/4: REJECTED — a/b=2/4: not reduced (gcd=2); use 1/2
+   guard2 must-reject 3/2: REJECTED — a/b=3/2: tau must lie in (0,1]
+   guard2 must-reject 0/1: REJECTED — a/b=0/1: a and b must be positive integers
+L=8192 t=65537 n=8192 log2q=120.0 rot=12 swap=True evals=475 mism ip/Z/bit=0/0/0 Z_range=[-32000, 32500] Z0=11 evalsum_ok=True mult=6.775ms sum=16.027ms wall=5.96s
+   guard2 must-reject 1/100: REJECTED — a/b=1/100, w=500: max(2aw,(b-a)w)=49500 > (t-1)/2=32768 (t=65537) -> modular wrap-around possible
+   guard2 must-reject 1/67: REJECTED — a/b=1/67, w=500: max(2aw,(b-a)w)=33000 > (t-1)/2=32768 (t=65537) -> modular wrap-around possible
+   guard2 must-reject 33/34: REJECTED — a/b=33/34, w=500: max(2aw,(b-a)w)=33000 > (t-1)/2=32768 (t=65537) -> modular wrap-around possible
+   guard2 must-reject 2/4: REJECTED — a/b=2/4: not reduced (gcd=2); use 1/2
+   guard2 must-reject 3/2: REJECTED — a/b=3/2: tau must lie in (0,1]
+   guard2 must-reject 0/1: REJECTED — a/b=0/1: a and b must be positive integers
+L=8192 t=1032193 n=8192 log2q=120.0 rot=12 swap=True evals=493 mism ip/Z/bit=0/0/0 Z_range=[-516000, 516000] Z0=11 evalsum_ok=True mult=6.812ms sum=16.12ms wall=6.01s
+   guard2 must-reject 1/1034: REJECTED — a/b=1/1034, w=500: max(2aw,(b-a)w)=516500 > (t-1)/2=516096 (t=1032193) -> modular wrap-around possible
+   guard2 must-reject 517/518: REJECTED — a/b=517/518, w=500: max(2aw,(b-a)w)=517000 > (t-1)/2=516096 (t=1032193) -> modular wrap-around possible
+   guard2 must-reject 2/4: REJECTED — a/b=2/4: not reduced (gcd=2); use 1/2
+   guard2 must-reject 3/2: REJECTED — a/b=3/2: tau must lie in (0,1]
+   guard2 must-reject 0/1: REJECTED — a/b=0/1: a and b must be positive integers
+selftest empty_q: REJECTED
+selftest overweight_q: REJECTED
+selftest non_binary_q: REJECTED
+selftest bad_t_65536: REJECTED
+selftest bad_t_65539: REJECTED
+selftest bad_t_12289: REJECTED
+wrote experiments/results/openfhe_feasibility_SYNTHETIC_2026-11-25/openfhe_bfv_feasibility_SYNTHETIC_v1_2026-11-25.json; total mismatches = 0

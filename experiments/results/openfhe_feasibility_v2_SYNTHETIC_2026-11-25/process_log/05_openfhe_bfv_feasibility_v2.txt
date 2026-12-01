@@ -1,0 +1,30 @@
+# 2026-11-25 09:50:00 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 ~/.venvs/doctoral-openfhe/bin/python -I experiments/scripts/openfhe_bfv_feasibility_v2.py
+L=4096 t=65537 n=8192 log2q=120.0 rot=12 swap=False evals=461 mism ip/Z/bit=0/0/0 Z_range=[-32000, 32500] Z0=8 online_med=31.152ms p95=31.996ms wall=5.75s
+   slot leak (ip=50): row1 4095/4095, row2 0/4096, total 4095/8191
+   checks: {'zero_mismatch': True, 'guard2_must_reject_all_rejected': True, 'row_swap_control_ok': True, 'evalsum_crosscheck_ok': True, 'slot_leak_slot0_ok': True}
+L=4096 t=1032193 n=8192 log2q=120.0 rot=12 swap=False evals=475 mism ip/Z/bit=0/0/0 Z_range=[-516000, 516000] Z0=8 online_med=31.023ms p95=31.793ms wall=5.74s
+   slot leak (ip=50): row1 4095/4095, row2 0/4096, total 4095/8191
+   checks: {'zero_mismatch': True, 'guard2_must_reject_all_rejected': True, 'row_swap_control_ok': True, 'evalsum_crosscheck_ok': True, 'slot_leak_slot0_ok': True}
+L=8192 t=65537 n=8192 log2q=120.0 rot=12 swap=True evals=475 mism ip/Z/bit=0/0/0 Z_range=[-32000, 32500] Z0=11 online_med=32.358ms p95=33.111ms wall=6.02s
+   slot leak (ip=50): row1 4095/4095, row2 4096/4096, total 8191/8191
+   checks: {'zero_mismatch': True, 'guard2_must_reject_all_rejected': True, 'row_swap_control_ok': True, 'evalsum_crosscheck_ok': True, 'slot_leak_slot0_ok': True}
+L=8192 t=1032193 n=8192 log2q=120.0 rot=12 swap=True evals=493 mism ip/Z/bit=0/0/0 Z_range=[-516000, 516000] Z0=11 online_med=32.33ms p95=33.109ms wall=6.06s
+   slot leak (ip=50): row1 4095/4095, row2 4096/4096, total 8191/8191
+   checks: {'zero_mismatch': True, 'guard2_must_reject_all_rejected': True, 'row_swap_control_ok': True, 'evalsum_crosscheck_ok': True, 'slot_leak_slot0_ok': True}
+mask L=4096 t=65537 depth=1 log2q=120.0 ct=256.8KiB: 1/2 unmasked=20/20, ip_x_e0_then_affine=20/20, ip_x_fused=20/20, Z_x_e0=20/20, Z_plus_rmask=20/20; 1/66 unmasked=20/20, ip_x_e0_then_affine=20/20, ip_x_fused=20/20, Z_x_e0=20/20, Z_plus_rmask=20/20
+mask L=4096 t=65537 depth=2 log2q=180.0 ct=385.0KiB: 1/2 unmasked=20/20, ip_x_e0_then_affine=20/20, ip_x_fused=20/20, Z_x_e0=20/20, Z_plus_rmask=20/20; 1/66 unmasked=20/20, ip_x_e0_then_affine=20/20, ip_x_fused=20/20, Z_x_e0=20/20, Z_plus_rmask=20/20
+mask L=4096 t=1032193 depth=1 log2q=120.0 ct=256.8KiB: 1/2 unmasked=20/20, ip_x_e0_then_affine=0/20, ip_x_fused=14/20, Z_x_e0=0/20, Z_plus_rmask=20/20; 1/1033 unmasked=20/20, ip_x_e0_then_affine=0/20, ip_x_fused=16/20, Z_x_e0=0/20, Z_plus_rmask=20/20
+mask L=4096 t=1032193 depth=2 log2q=180.0 ct=385.0KiB: 1/2 unmasked=20/20, ip_x_e0_then_affine=20/20, ip_x_fused=20/20, Z_x_e0=20/20, Z_plus_rmask=20/20; 1/1033 unmasked=20/20, ip_x_e0_then_affine=20/20, ip_x_fused=20/20, Z_x_e0=20/20, Z_plus_rmask=20/20
+mask L=8192 t=65537 depth=1 log2q=120.0 ct=256.8KiB: 1/2 unmasked=20/20, ip_x_e0_then_affine=20/20, ip_x_fused=20/20, Z_x_e0=20/20, Z_plus_rmask=20/20; 1/66 unmasked=20/20, ip_x_e0_then_affine=20/20, ip_x_fused=20/20, Z_x_e0=20/20, Z_plus_rmask=20/20
+mask L=8192 t=65537 depth=2 log2q=180.0 ct=385.0KiB: 1/2 unmasked=20/20, ip_x_e0_then_affine=20/20, ip_x_fused=20/20, Z_x_e0=20/20, Z_plus_rmask=20/20; 1/66 unmasked=20/20, ip_x_e0_then_affine=20/20, ip_x_fused=20/20, Z_x_e0=20/20, Z_plus_rmask=20/20
+mask L=8192 t=1032193 depth=1 log2q=120.0 ct=256.8KiB: 1/2 unmasked=20/20, ip_x_e0_then_affine=0/20, ip_x_fused=12/20, Z_x_e0=0/20, Z_plus_rmask=20/20; 1/1033 unmasked=20/20, ip_x_e0_then_affine=0/20, ip_x_fused=13/20, Z_x_e0=0/20, Z_plus_rmask=20/20
+mask L=8192 t=1032193 depth=2 log2q=180.0 ct=385.0KiB: 1/2 unmasked=20/20, ip_x_e0_then_affine=20/20, ip_x_fused=20/20, Z_x_e0=20/20, Z_plus_rmask=20/20; 1/1033 unmasked=20/20, ip_x_e0_then_affine=20/20, ip_x_fused=20/20, Z_x_e0=20/20, Z_plus_rmask=20/20
+selftest empty_q: REJECTED
+selftest overweight_q: REJECTED
+selftest non_binary_q: REJECTED
+selftest bad_t_65536: REJECTED
+selftest bad_t_65539: REJECTED
+selftest bad_t_12289: REJECTED
+overall checks: {'zero_mismatch_all_configs': True, 'guard1_selftest_all_rejected': True, 'guard2_must_reject_all_rejected': True, 'row_swap_control_ok': True, 'evalsum_crosscheck_ok': True, 'slot_leak_slot0_ok': True, 'masking_unmasked_control_all_ok': True}
+wrote experiments/results/openfhe_feasibility_v2_SYNTHETIC_2026-11-25/openfhe_bfv_feasibility_SYNTHETIC_v2_2026-11-25.json; exit code 0
