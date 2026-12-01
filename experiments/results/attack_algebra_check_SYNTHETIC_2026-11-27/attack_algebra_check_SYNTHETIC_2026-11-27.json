@@ -1,0 +1,2219 @@
+{
+ "label": "SYNTHETIC",
+ "seed": 20261127,
+ "exhaustive_L": 8,
+ "elapsed_s": 301.4,
+ "python": "3.12.3",
+ "results": [
+  {
+   "id": "0.identity",
+   "claim": "J >= tau <=> Z >= 0 for all binary q,x with Guard 1 (L=8, all tau=a/b, b<=10)",
+   "verdict": "PASS",
+   "checked": "2080800 (q,x,tau) triples, exhaustive",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "1.probe",
+   "claim": "q=e_j: J=1/v (x_ij=1) or 0; Z=b-av or -a(1+v); bit = x_ij iff tau <= 1/v, else bit=0 always",
+   "verdict": "PASS",
+   "checked": "470580 (x,j,tau), L=10 exhaustive, b<=12",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "2a.zero_pad",
+   "claim": "q={j}\u222aD, D\u2229supp=\u2205, |q|=k: J=1/(k+v-1) if x_ij=1 else 0; bit=x_ij iff tau<=1/(k+v-1)",
+   "verdict": "PASS",
+   "checked": "1562528 (x,j,D,tau), L=8 exhaustive",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "2b.zero_pad_collision",
+   "claim": "Dummy collision (|D\u2229supp|>=1) with tau<=1/(k+v-1): bit=1 in BOTH worlds -> pure false positive when x_ij=0 (REV12 T5)",
+   "verdict": "PASS",
+   "checked": "1194704 cases (662368 of them x_ij=0 -> false positive)",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "2c.tau_min_blocks_c<=1",
+   "claim": "tau > 1/w_min => bit=0 for every query with |q|>=w_min and c<=1 (all v>=1)",
+   "verdict": "PASS",
+   "checked": "82791960 (w_min<=40, tau b<=40, u<=60, v<=60, c<=1)",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "2d.tau_min_strict",
+   "claim": "tau = 1/w_min exactly still returns 1 for v=1, c=1, |q|=w_min (inequality must be strict)",
+   "verdict": "PASS",
+   "checked": "w_min = 1..500",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "2e.tau_min_not_block_c>=2",
+   "claim": "CLAIM 'tau_min > 1/w_min closes the leak' \u2014 counterexample with c=2 (group testing)",
+   "verdict": "FAIL",
+   "checked": "search w_min 20..59, tau=1/(w_min-1)",
+   "counterexample": {
+    "w_min": 20,
+    "tau": "1/19",
+    "u": 20,
+    "v": 2,
+    "c": 2,
+    "J": "1/10"
+   },
+   "note": "FAIL here is the expected outcome: tau_min only blocks c<=1; attack needs prior knowledge (section 3)"
+  },
+  {
+   "id": "3a.threshold_lemma",
+   "claim": "bit=1 <=> c >= c* = ceil(tau(u+v)/(1+tau)); so a query containing j returns x_ij iff the other target positives in q number exactly r = c*-1, i.e. r < tau(u+v)/(1+tau) <= r+1",
+   "verdict": "PASS",
+   "checked": "50117840 (tau b<=30, u<=80, v<=80, all c)",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "3b.r_min_closed_form",
+   "claim": "Minimum prior knowledge r_min(tau,w_min,v) = ceil(max(tau(w_min+v)/(1+tau), tau*v)) - 1 if v >= tau*w_min, infeasible otherwise",
+   "verdict": "PASS",
+   "checked": "82800 (tau b<=12, w_min<=30, v<=60) vs brute force over (u,r)",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "3c.feasible_iff_v>=tau*wmin",
+   "claim": "Positive padding with |q|>=w_min is feasible iff v >= tau*w_min (REV12 T1)",
+   "verdict": "PASS",
+   "checked": "307200 (tau b<=20, w_min<=40, v<=60)",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "3d.unique_r_at_u=wmin",
+   "claim": "At u=w_min (d=w_min-r-1 dummies) exactly one r works: r*=ceil(tau(w_min+v)/(1+tau))-1 (width 1, not 1+tau)",
+   "verdict": "PASS",
+   "checked": "175120 cases with tau*w_min <= v <= w_min/tau",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "3e.v1_no_wmin",
+   "claim": "v1 B.3 without w_min (d=0, u=r+1): r*=max(0,ceil(tau*v-1)) always works, 0<=r*<=v-1",
+   "verdict": "PASS",
+   "checked": "5880 (tau b<=19, v<=49)",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "3f.v1_any_tau_with_wmin",
+   "claim": "v1 claim 'any tau: r\u2248tau|x_i| known positives suffice' under |q|>=w_min",
+   "verdict": "FAIL",
+   "checked": "w_min=20, tau=1/2, v=8",
+   "counterexample": {
+    "w_min": 20,
+    "tau": "1/2",
+    "v": 8,
+    "feasible": null
+   },
+   "note": "FAIL = v1 claim wrong (REV12 T1 confirmed)"
+  },
+  {
+   "id": "3g.v1_example",
+   "claim": "v1 example tau=1/5, v=60 (d=0): r in {11,12}; r=11 gives Z=6c-72 (c, not s)",
+   "verdict": "PASS",
+   "checked": "exact",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "3h.utility_blind_spot",
+   "claim": "If v < tau*w_min, NO query with |q|>=w_min ever returns 1 for that record (J <= v/|q|)",
+   "verdict": "PASS",
+   "checked": "15982634 (tau b<=20, w_min<=40, v<40, u<=max(w_min,60), all c)",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "3i.v_tolerance",
+   "claim": "For fixed (u,r), the attack works for all v in ((1+tau)r/tau - u, (1+tau)(r+1)/tau - u] (width 1+1/tau): attacker needs v only to within ~1/tau",
+   "verdict": "PASS",
+   "checked": "40546 (tau b<=12, u<60)",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "3j.positive_pad_vectors",
+   "claim": "Vector-level positive padding with r=r_min: bit = x_ij in both worlds (v<=500, Fraction)",
+   "verdict": "PASS",
+   "checked": "5854 world evaluations, 73 draws infeasible (v<tau*w_min) skipped",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "4.guard2",
+   "claim": "w=500: t=65537 -> a<=32, b-a<=65, min tau 1/66 (tau=1/500 rejected); t=1032193 -> a<=516, b-a<=1032, min tau 1/1033 (tau=1/500 allowed); Z range exactly [-2aw,(b-a)w]",
+   "verdict": "PASS",
+   "checked": "exact arithmetic + grid",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "5a.i.idempotent_prime",
+   "claim": "t prime => q^2 \u2261 q (mod t) only for q \u2208 {0,1} (no non-binary slot always passes)",
+   "verdict": "PASS",
+   "checked": "432 primes incl. 65537, 1032193, exhaustive over Z_t",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "5a.ii.composite",
+   "claim": "Composite t has non-binary idempotents (why primality matters)",
+   "verdict": "PASS",
+   "checked": "t in {6,10,12,15}",
+   "counterexample": null,
+   "note": "idempotents: {6: [0, 1, 3, 4], 10: [0, 1, 5, 6], 12: [0, 1, 4, 9], 15: [0, 1, 6, 10]}"
+  },
+  {
+   "id": "5a.iii.false_pass_exact",
+   "claim": "Non-binary q, r uniform in Z_t^L, t prime: Pr[\u03a3 r_j(q_j\u00b2-q_j) \u2261 0] = 1/t exactly",
+   "verdict": "PASS",
+   "checked": "t in {5,7,11,13}, L=2, all q, all r (exhaustive)",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "5a.iv.false_pass_mc",
+   "claim": "Monte Carlo t=257: observed false-pass 0.00402 vs 1/t=0.00389",
+   "verdict": "PASS",
+   "checked": "200000 trials, seed 20261127",
+   "counterexample": null,
+   "note": "for t=65537: 1/t=1.526e-05; t=1032193: 1/t=9.688e-07 (analytic)"
+  },
+  {
+   "id": "5a.v.r_must_be_secret",
+   "claim": "If the client learns r before fixing \u27e6q\u27e7, a non-binary q passes with prob. 1 (so r must be fresh per query and hidden from the client)",
+   "verdict": "PASS",
+   "checked": "t=65537 constructive",
+   "counterexample": null,
+   "note": "constructed slots (q0,q1)=(2, 16122)"
+  },
+  {
+   "id": "5b.recompute_norm",
+   "claim": "Server-recomputed |q| (and |x_i|) via the same rotations: Z stays depth 1; every used slot then holds Z itself (row 2 = 0 for L=4096), whereas slot-0-only norms leave (a+b)c in slots 1..n-1",
+   "verdict": "PASS",
+   "checked": "plaintext simulation of 2x4096 BFV slot layout, L in {4096, 8192}",
+   "counterexample": null,
+   "note": "Analytic/simulated, NOT run in OpenFHE; |q| equals the true count only if q is binary (needs 5a)"
+  },
+  {
+   "id": "5a.vi.check_slots_uniform",
+   "claim": "Binary-check ciphertext after full rotation-sum: all n slots hold the same S (key holder decrypting it sees only S: 0 = pass, else a value uniform given hidden r)",
+   "verdict": "PASS",
+   "checked": "simulation n=8192",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "6a.modeA_beacon",
+   "claim": "Mode A, q=e_j, tau<=1/max_i|x_i|: B_OR = OR_i x_ij (Beacon allele query)",
+   "verdict": "PASS",
+   "checked": "300 random cohorts N=60, L=300",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "6b.modeB_column",
+   "claim": "Mode B, q=e_j, tau<=1/max_i|x_i|: (b_1..b_N) = column j exactly (N bits in one query)",
+   "verdict": "PASS",
+   "checked": "300 random cohorts N=60, L=300",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "6c.modeB_partial",
+   "claim": "Mode B with tau > 1/max|x_i|: bit = x_ij only on records with |x_i| <= 1/tau; 0 elsewhere (REV12 T5 qualification of 'N bits')",
+   "verdict": "PASS",
+   "checked": "300 cohorts",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "6d.modeA_positive_pad",
+   "claim": "Mode A + positive padding (target x_ij=0): other records can turn B_OR to 1 (attack is not clean in Mode A)",
+   "verdict": "PASS",
+   "checked": "2000 cohorts",
+   "counterexample": null,
+   "note": "false-positive B_OR in 12/2000 cohorts (N=60, |x|\u2208[5,25], random independent records \u2014 SYNTHETIC; real LD/relatives would change the rate)"
+  },
+  {
+   "id": "R1a.unused_slot_gap",
+   "claim": "L=4096: 1s in unused slots 4096..8191 pass the {0,1} check, count toward |q|>=w_min (all-slot sum) and are guaranteed non-carrier dummies: positive padding with r=r_min=2 returns x_ij exactly under tau=1/10 > 1/w_min=1/20, v=12, with zero dummy-collision risk",
+   "verdict": "PASS",
+   "checked": "plaintext slot simulation, t=1032193, both worlds",
+   "counterexample": null,
+   "note": "tau_min still blocks c<=1 (2c); the gap removes the collision/FP error of B.2/B.3 dummies and the need for an AF prior"
+  },
+  {
+   "id": "R1a.fixes",
+   "claim": "Fix A (|q| over row 1 only) rejects the query via w_min; Fix B ((r\u2299q)\u2299(q\u22121_L)) fails the check",
+   "verdict": "PASS",
+   "checked": "same query",
+   "counterexample": null,
+   "note": ""
+  },
+  {
+   "id": "R1c.fiat_shamir_grinding",
+   "claim": "Fiat-Shamir r=H(\u27e6q\u27e7): offline grinding finds a passing non-binary q after ~t^k re-encryptions -> need k*log2 t >= 128 (t=65537: k=8; t=1032193: k=7)",
+   "verdict": "PASS",
+   "checked": "toy t=257, 20 runs per k, SHA-256",
+   "counterexample": null,
+   "note": "{\"1\": {\"mean_trials\": 253.9, \"t^k\": 257}, \"2\": {\"mean_trials\": 72825.5, \"t^k\": 66049}}"
+  },
+  {
+   "id": "R1b.soundness_k",
+   "claim": "k independent checks for false-pass <= 2^-40: t=65537 -> k=3 (2^-48); t=1032193 -> k=3 (k=2 gives 2^-39.95, just short); also k=3 over B=20 attempts",
+   "verdict": "PASS",
+   "checked": "exact log2",
+   "counterexample": null,
+   "note": "{\"65537\": {\"log2_t\": 16.0, \"k\": {\"1\": {\"per_query_log2\": -16.0, \"over_B20_log2\": -11.68}, \"2\": {\"per_query_log2\": -32.0, \"over_B20_log2\": -27.68}, \"3\": {\"per_query_log2\": -48.0, \"over_B20_log2\": -43.68}}, \"k_for_2^-40_per_query\": 3, \"k_for_2^-40_over_B=20\": 3, \"k_for_fiat_shamir_128\": 8, \"fs_bits_at_k\": 128.0}, \"1032193\": {\"log2_t\": 19.9773, \"k\": {\"1\": {\"per_query_log2\": -19.98, \"over_B20_log2\": -15.66}, \"2\": {\"per_query_log2\": -39.95, \"over_B20_log2\": -35.63}, \"3\": {\"per_query_log2\": -59.93, \"over_B20_log2\": -55.61}}, \"k_for_2^-40_per_query\": 3, \"k_for_2^-40_over_B=20\": 3, \"k_for_fiat_shamir_128\": 7, \"fs_bits_at_k\": 139.84}, \"fiat_shamir_toy\": {\"1\": {\"mean_trials\": 253.9, \"t^k\": 257}, \"2\": {\"mean_trials\": 72825.5, \"t^k\": 66049}}}"
+  }
+ ],
+ "r_min_table": [
+  {
+   "tau": "1/2",
+   "w_min": 1,
+   "v": 5,
+   "r_min": 2,
+   "feasible": true,
+   "u_used": 3
+  },
+  {
+   "tau": "1/2",
+   "w_min": 1,
+   "v": 12,
+   "r_min": 5,
+   "feasible": true,
+   "u_used": 6
+  },
+  {
+   "tau": "1/2",
+   "w_min": 1,
+   "v": 32,
+   "r_min": 15,
+   "feasible": true,
+   "u_used": 16
+  },
+  {
+   "tau": "1/2",
+   "w_min": 1,
+   "v": 60,
+   "r_min": 29,
+   "feasible": true,
+   "u_used": 30
+  },
+  {
+   "tau": "1/2",
+   "w_min": 1,
+   "v": 100,
+   "r_min": 49,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/2",
+   "w_min": 1,
+   "v": 238,
+   "r_min": 118,
+   "feasible": true,
+   "u_used": 119
+  },
+  {
+   "tau": "1/2",
+   "w_min": 1,
+   "v": 500,
+   "r_min": 249,
+   "feasible": true,
+   "u_used": 250
+  },
+  {
+   "tau": "1/2",
+   "w_min": 5,
+   "v": 5,
+   "r_min": 3,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/2",
+   "w_min": 5,
+   "v": 12,
+   "r_min": 5,
+   "feasible": true,
+   "u_used": 6
+  },
+  {
+   "tau": "1/2",
+   "w_min": 5,
+   "v": 32,
+   "r_min": 15,
+   "feasible": true,
+   "u_used": 16
+  },
+  {
+   "tau": "1/2",
+   "w_min": 5,
+   "v": 60,
+   "r_min": 29,
+   "feasible": true,
+   "u_used": 30
+  },
+  {
+   "tau": "1/2",
+   "w_min": 5,
+   "v": 100,
+   "r_min": 49,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/2",
+   "w_min": 5,
+   "v": 238,
+   "r_min": 118,
+   "feasible": true,
+   "u_used": 119
+  },
+  {
+   "tau": "1/2",
+   "w_min": 5,
+   "v": 500,
+   "r_min": 249,
+   "feasible": true,
+   "u_used": 250
+  },
+  {
+   "tau": "1/2",
+   "w_min": 10,
+   "v": 5,
+   "r_min": 4,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/2",
+   "w_min": 10,
+   "v": 12,
+   "r_min": 7,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/2",
+   "w_min": 10,
+   "v": 32,
+   "r_min": 15,
+   "feasible": true,
+   "u_used": 16
+  },
+  {
+   "tau": "1/2",
+   "w_min": 10,
+   "v": 60,
+   "r_min": 29,
+   "feasible": true,
+   "u_used": 30
+  },
+  {
+   "tau": "1/2",
+   "w_min": 10,
+   "v": 100,
+   "r_min": 49,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/2",
+   "w_min": 10,
+   "v": 238,
+   "r_min": 118,
+   "feasible": true,
+   "u_used": 119
+  },
+  {
+   "tau": "1/2",
+   "w_min": 10,
+   "v": 500,
+   "r_min": 249,
+   "feasible": true,
+   "u_used": 250
+  },
+  {
+   "tau": "1/2",
+   "w_min": 20,
+   "v": 5,
+   "r_min": null,
+   "feasible": false,
+   "u_used": null
+  },
+  {
+   "tau": "1/2",
+   "w_min": 20,
+   "v": 12,
+   "r_min": 10,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/2",
+   "w_min": 20,
+   "v": 32,
+   "r_min": 17,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/2",
+   "w_min": 20,
+   "v": 60,
+   "r_min": 29,
+   "feasible": true,
+   "u_used": 30
+  },
+  {
+   "tau": "1/2",
+   "w_min": 20,
+   "v": 100,
+   "r_min": 49,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/2",
+   "w_min": 20,
+   "v": 238,
+   "r_min": 118,
+   "feasible": true,
+   "u_used": 119
+  },
+  {
+   "tau": "1/2",
+   "w_min": 20,
+   "v": 500,
+   "r_min": 249,
+   "feasible": true,
+   "u_used": 250
+  },
+  {
+   "tau": "1/2",
+   "w_min": 50,
+   "v": 5,
+   "r_min": null,
+   "feasible": false,
+   "u_used": null
+  },
+  {
+   "tau": "1/2",
+   "w_min": 50,
+   "v": 12,
+   "r_min": null,
+   "feasible": false,
+   "u_used": null
+  },
+  {
+   "tau": "1/2",
+   "w_min": 50,
+   "v": 32,
+   "r_min": 27,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/2",
+   "w_min": 50,
+   "v": 60,
+   "r_min": 36,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/2",
+   "w_min": 50,
+   "v": 100,
+   "r_min": 49,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/2",
+   "w_min": 50,
+   "v": 238,
+   "r_min": 118,
+   "feasible": true,
+   "u_used": 119
+  },
+  {
+   "tau": "1/2",
+   "w_min": 50,
+   "v": 500,
+   "r_min": 249,
+   "feasible": true,
+   "u_used": 250
+  },
+  {
+   "tau": "1/2",
+   "w_min": 100,
+   "v": 5,
+   "r_min": null,
+   "feasible": false,
+   "u_used": null
+  },
+  {
+   "tau": "1/2",
+   "w_min": 100,
+   "v": 12,
+   "r_min": null,
+   "feasible": false,
+   "u_used": null
+  },
+  {
+   "tau": "1/2",
+   "w_min": 100,
+   "v": 32,
+   "r_min": null,
+   "feasible": false,
+   "u_used": null
+  },
+  {
+   "tau": "1/2",
+   "w_min": 100,
+   "v": 60,
+   "r_min": 53,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/2",
+   "w_min": 100,
+   "v": 100,
+   "r_min": 66,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/2",
+   "w_min": 100,
+   "v": 238,
+   "r_min": 118,
+   "feasible": true,
+   "u_used": 119
+  },
+  {
+   "tau": "1/2",
+   "w_min": 100,
+   "v": 500,
+   "r_min": 249,
+   "feasible": true,
+   "u_used": 250
+  },
+  {
+   "tau": "1/5",
+   "w_min": 1,
+   "v": 5,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 1
+  },
+  {
+   "tau": "1/5",
+   "w_min": 1,
+   "v": 12,
+   "r_min": 2,
+   "feasible": true,
+   "u_used": 3
+  },
+  {
+   "tau": "1/5",
+   "w_min": 1,
+   "v": 32,
+   "r_min": 6,
+   "feasible": true,
+   "u_used": 7
+  },
+  {
+   "tau": "1/5",
+   "w_min": 1,
+   "v": 60,
+   "r_min": 11,
+   "feasible": true,
+   "u_used": 12
+  },
+  {
+   "tau": "1/5",
+   "w_min": 1,
+   "v": 100,
+   "r_min": 19,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/5",
+   "w_min": 1,
+   "v": 238,
+   "r_min": 47,
+   "feasible": true,
+   "u_used": 48
+  },
+  {
+   "tau": "1/5",
+   "w_min": 1,
+   "v": 500,
+   "r_min": 99,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/5",
+   "w_min": 5,
+   "v": 5,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/5",
+   "w_min": 5,
+   "v": 12,
+   "r_min": 2,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/5",
+   "w_min": 5,
+   "v": 32,
+   "r_min": 6,
+   "feasible": true,
+   "u_used": 7
+  },
+  {
+   "tau": "1/5",
+   "w_min": 5,
+   "v": 60,
+   "r_min": 11,
+   "feasible": true,
+   "u_used": 12
+  },
+  {
+   "tau": "1/5",
+   "w_min": 5,
+   "v": 100,
+   "r_min": 19,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/5",
+   "w_min": 5,
+   "v": 238,
+   "r_min": 47,
+   "feasible": true,
+   "u_used": 48
+  },
+  {
+   "tau": "1/5",
+   "w_min": 5,
+   "v": 500,
+   "r_min": 99,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/5",
+   "w_min": 10,
+   "v": 5,
+   "r_min": 2,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/5",
+   "w_min": 10,
+   "v": 12,
+   "r_min": 3,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/5",
+   "w_min": 10,
+   "v": 32,
+   "r_min": 6,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/5",
+   "w_min": 10,
+   "v": 60,
+   "r_min": 11,
+   "feasible": true,
+   "u_used": 12
+  },
+  {
+   "tau": "1/5",
+   "w_min": 10,
+   "v": 100,
+   "r_min": 19,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/5",
+   "w_min": 10,
+   "v": 238,
+   "r_min": 47,
+   "feasible": true,
+   "u_used": 48
+  },
+  {
+   "tau": "1/5",
+   "w_min": 10,
+   "v": 500,
+   "r_min": 99,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/5",
+   "w_min": 20,
+   "v": 5,
+   "r_min": 4,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/5",
+   "w_min": 20,
+   "v": 12,
+   "r_min": 5,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/5",
+   "w_min": 20,
+   "v": 32,
+   "r_min": 8,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/5",
+   "w_min": 20,
+   "v": 60,
+   "r_min": 13,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/5",
+   "w_min": 20,
+   "v": 100,
+   "r_min": 19,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/5",
+   "w_min": 20,
+   "v": 238,
+   "r_min": 47,
+   "feasible": true,
+   "u_used": 48
+  },
+  {
+   "tau": "1/5",
+   "w_min": 20,
+   "v": 500,
+   "r_min": 99,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/5",
+   "w_min": 50,
+   "v": 5,
+   "r_min": null,
+   "feasible": false,
+   "u_used": null
+  },
+  {
+   "tau": "1/5",
+   "w_min": 50,
+   "v": 12,
+   "r_min": 10,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/5",
+   "w_min": 50,
+   "v": 32,
+   "r_min": 13,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/5",
+   "w_min": 50,
+   "v": 60,
+   "r_min": 18,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/5",
+   "w_min": 50,
+   "v": 100,
+   "r_min": 24,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/5",
+   "w_min": 50,
+   "v": 238,
+   "r_min": 47,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/5",
+   "w_min": 50,
+   "v": 500,
+   "r_min": 99,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/5",
+   "w_min": 100,
+   "v": 5,
+   "r_min": null,
+   "feasible": false,
+   "u_used": null
+  },
+  {
+   "tau": "1/5",
+   "w_min": 100,
+   "v": 12,
+   "r_min": null,
+   "feasible": false,
+   "u_used": null
+  },
+  {
+   "tau": "1/5",
+   "w_min": 100,
+   "v": 32,
+   "r_min": 21,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/5",
+   "w_min": 100,
+   "v": 60,
+   "r_min": 26,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/5",
+   "w_min": 100,
+   "v": 100,
+   "r_min": 33,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/5",
+   "w_min": 100,
+   "v": 238,
+   "r_min": 56,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/5",
+   "w_min": 100,
+   "v": 500,
+   "r_min": 99,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/10",
+   "w_min": 1,
+   "v": 5,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 1
+  },
+  {
+   "tau": "1/10",
+   "w_min": 1,
+   "v": 12,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 2
+  },
+  {
+   "tau": "1/10",
+   "w_min": 1,
+   "v": 32,
+   "r_min": 3,
+   "feasible": true,
+   "u_used": 4
+  },
+  {
+   "tau": "1/10",
+   "w_min": 1,
+   "v": 60,
+   "r_min": 5,
+   "feasible": true,
+   "u_used": 6
+  },
+  {
+   "tau": "1/10",
+   "w_min": 1,
+   "v": 100,
+   "r_min": 9,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/10",
+   "w_min": 1,
+   "v": 238,
+   "r_min": 23,
+   "feasible": true,
+   "u_used": 24
+  },
+  {
+   "tau": "1/10",
+   "w_min": 1,
+   "v": 500,
+   "r_min": 49,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/10",
+   "w_min": 5,
+   "v": 5,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/10",
+   "w_min": 5,
+   "v": 12,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/10",
+   "w_min": 5,
+   "v": 32,
+   "r_min": 3,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/10",
+   "w_min": 5,
+   "v": 60,
+   "r_min": 5,
+   "feasible": true,
+   "u_used": 6
+  },
+  {
+   "tau": "1/10",
+   "w_min": 5,
+   "v": 100,
+   "r_min": 9,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/10",
+   "w_min": 5,
+   "v": 238,
+   "r_min": 23,
+   "feasible": true,
+   "u_used": 24
+  },
+  {
+   "tau": "1/10",
+   "w_min": 5,
+   "v": 500,
+   "r_min": 49,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/10",
+   "w_min": 10,
+   "v": 5,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/10",
+   "w_min": 10,
+   "v": 12,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/10",
+   "w_min": 10,
+   "v": 32,
+   "r_min": 3,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/10",
+   "w_min": 10,
+   "v": 60,
+   "r_min": 6,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/10",
+   "w_min": 10,
+   "v": 100,
+   "r_min": 9,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/10",
+   "w_min": 10,
+   "v": 238,
+   "r_min": 23,
+   "feasible": true,
+   "u_used": 24
+  },
+  {
+   "tau": "1/10",
+   "w_min": 10,
+   "v": 500,
+   "r_min": 49,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/10",
+   "w_min": 20,
+   "v": 5,
+   "r_min": 2,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/10",
+   "w_min": 20,
+   "v": 12,
+   "r_min": 2,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/10",
+   "w_min": 20,
+   "v": 32,
+   "r_min": 4,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/10",
+   "w_min": 20,
+   "v": 60,
+   "r_min": 7,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/10",
+   "w_min": 20,
+   "v": 100,
+   "r_min": 10,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/10",
+   "w_min": 20,
+   "v": 238,
+   "r_min": 23,
+   "feasible": true,
+   "u_used": 24
+  },
+  {
+   "tau": "1/10",
+   "w_min": 20,
+   "v": 500,
+   "r_min": 49,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/10",
+   "w_min": 50,
+   "v": 5,
+   "r_min": 4,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/10",
+   "w_min": 50,
+   "v": 12,
+   "r_min": 5,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/10",
+   "w_min": 50,
+   "v": 32,
+   "r_min": 7,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/10",
+   "w_min": 50,
+   "v": 60,
+   "r_min": 9,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/10",
+   "w_min": 50,
+   "v": 100,
+   "r_min": 13,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/10",
+   "w_min": 50,
+   "v": 238,
+   "r_min": 26,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/10",
+   "w_min": 50,
+   "v": 500,
+   "r_min": 49,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/10",
+   "w_min": 100,
+   "v": 5,
+   "r_min": null,
+   "feasible": false,
+   "u_used": null
+  },
+  {
+   "tau": "1/10",
+   "w_min": 100,
+   "v": 12,
+   "r_min": 10,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/10",
+   "w_min": 100,
+   "v": 32,
+   "r_min": 11,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/10",
+   "w_min": 100,
+   "v": 60,
+   "r_min": 14,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/10",
+   "w_min": 100,
+   "v": 100,
+   "r_min": 18,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/10",
+   "w_min": 100,
+   "v": 238,
+   "r_min": 30,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/10",
+   "w_min": 100,
+   "v": 500,
+   "r_min": 54,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/20",
+   "w_min": 1,
+   "v": 5,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 1
+  },
+  {
+   "tau": "1/20",
+   "w_min": 1,
+   "v": 12,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 1
+  },
+  {
+   "tau": "1/20",
+   "w_min": 1,
+   "v": 32,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 2
+  },
+  {
+   "tau": "1/20",
+   "w_min": 1,
+   "v": 60,
+   "r_min": 2,
+   "feasible": true,
+   "u_used": 3
+  },
+  {
+   "tau": "1/20",
+   "w_min": 1,
+   "v": 100,
+   "r_min": 4,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/20",
+   "w_min": 1,
+   "v": 238,
+   "r_min": 11,
+   "feasible": true,
+   "u_used": 12
+  },
+  {
+   "tau": "1/20",
+   "w_min": 1,
+   "v": 500,
+   "r_min": 24,
+   "feasible": true,
+   "u_used": 25
+  },
+  {
+   "tau": "1/20",
+   "w_min": 5,
+   "v": 5,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/20",
+   "w_min": 5,
+   "v": 12,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/20",
+   "w_min": 5,
+   "v": 32,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/20",
+   "w_min": 5,
+   "v": 60,
+   "r_min": 3,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/20",
+   "w_min": 5,
+   "v": 100,
+   "r_min": 4,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/20",
+   "w_min": 5,
+   "v": 238,
+   "r_min": 11,
+   "feasible": true,
+   "u_used": 12
+  },
+  {
+   "tau": "1/20",
+   "w_min": 5,
+   "v": 500,
+   "r_min": 24,
+   "feasible": true,
+   "u_used": 25
+  },
+  {
+   "tau": "1/20",
+   "w_min": 10,
+   "v": 5,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/20",
+   "w_min": 10,
+   "v": 12,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/20",
+   "w_min": 10,
+   "v": 32,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/20",
+   "w_min": 10,
+   "v": 60,
+   "r_min": 3,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/20",
+   "w_min": 10,
+   "v": 100,
+   "r_min": 5,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/20",
+   "w_min": 10,
+   "v": 238,
+   "r_min": 11,
+   "feasible": true,
+   "u_used": 12
+  },
+  {
+   "tau": "1/20",
+   "w_min": 10,
+   "v": 500,
+   "r_min": 24,
+   "feasible": true,
+   "u_used": 25
+  },
+  {
+   "tau": "1/20",
+   "w_min": 20,
+   "v": 5,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/20",
+   "w_min": 20,
+   "v": 12,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/20",
+   "w_min": 20,
+   "v": 32,
+   "r_min": 2,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/20",
+   "w_min": 20,
+   "v": 60,
+   "r_min": 3,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/20",
+   "w_min": 20,
+   "v": 100,
+   "r_min": 5,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/20",
+   "w_min": 20,
+   "v": 238,
+   "r_min": 12,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/20",
+   "w_min": 20,
+   "v": 500,
+   "r_min": 24,
+   "feasible": true,
+   "u_used": 25
+  },
+  {
+   "tau": "1/20",
+   "w_min": 50,
+   "v": 5,
+   "r_min": 2,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/20",
+   "w_min": 50,
+   "v": 12,
+   "r_min": 2,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/20",
+   "w_min": 50,
+   "v": 32,
+   "r_min": 3,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/20",
+   "w_min": 50,
+   "v": 60,
+   "r_min": 5,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/20",
+   "w_min": 50,
+   "v": 100,
+   "r_min": 7,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/20",
+   "w_min": 50,
+   "v": 238,
+   "r_min": 13,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/20",
+   "w_min": 50,
+   "v": 500,
+   "r_min": 26,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/20",
+   "w_min": 100,
+   "v": 5,
+   "r_min": 4,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/20",
+   "w_min": 100,
+   "v": 12,
+   "r_min": 5,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/20",
+   "w_min": 100,
+   "v": 32,
+   "r_min": 6,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/20",
+   "w_min": 100,
+   "v": 60,
+   "r_min": 7,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/20",
+   "w_min": 100,
+   "v": 100,
+   "r_min": 9,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/20",
+   "w_min": 100,
+   "v": 238,
+   "r_min": 16,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/20",
+   "w_min": 100,
+   "v": 500,
+   "r_min": 28,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/66",
+   "w_min": 1,
+   "v": 5,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 1
+  },
+  {
+   "tau": "1/66",
+   "w_min": 1,
+   "v": 12,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 1
+  },
+  {
+   "tau": "1/66",
+   "w_min": 1,
+   "v": 32,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 1
+  },
+  {
+   "tau": "1/66",
+   "w_min": 1,
+   "v": 60,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 1
+  },
+  {
+   "tau": "1/66",
+   "w_min": 1,
+   "v": 100,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 2
+  },
+  {
+   "tau": "1/66",
+   "w_min": 1,
+   "v": 238,
+   "r_min": 3,
+   "feasible": true,
+   "u_used": 4
+  },
+  {
+   "tau": "1/66",
+   "w_min": 1,
+   "v": 500,
+   "r_min": 7,
+   "feasible": true,
+   "u_used": 8
+  },
+  {
+   "tau": "1/66",
+   "w_min": 5,
+   "v": 5,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/66",
+   "w_min": 5,
+   "v": 12,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/66",
+   "w_min": 5,
+   "v": 32,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/66",
+   "w_min": 5,
+   "v": 60,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/66",
+   "w_min": 5,
+   "v": 100,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/66",
+   "w_min": 5,
+   "v": 238,
+   "r_min": 3,
+   "feasible": true,
+   "u_used": 5
+  },
+  {
+   "tau": "1/66",
+   "w_min": 5,
+   "v": 500,
+   "r_min": 7,
+   "feasible": true,
+   "u_used": 8
+  },
+  {
+   "tau": "1/66",
+   "w_min": 10,
+   "v": 5,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/66",
+   "w_min": 10,
+   "v": 12,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/66",
+   "w_min": 10,
+   "v": 32,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/66",
+   "w_min": 10,
+   "v": 60,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/66",
+   "w_min": 10,
+   "v": 100,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/66",
+   "w_min": 10,
+   "v": 238,
+   "r_min": 3,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/66",
+   "w_min": 10,
+   "v": 500,
+   "r_min": 7,
+   "feasible": true,
+   "u_used": 10
+  },
+  {
+   "tau": "1/66",
+   "w_min": 20,
+   "v": 5,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/66",
+   "w_min": 20,
+   "v": 12,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/66",
+   "w_min": 20,
+   "v": 32,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/66",
+   "w_min": 20,
+   "v": 60,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/66",
+   "w_min": 20,
+   "v": 100,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/66",
+   "w_min": 20,
+   "v": 238,
+   "r_min": 3,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/66",
+   "w_min": 20,
+   "v": 500,
+   "r_min": 7,
+   "feasible": true,
+   "u_used": 20
+  },
+  {
+   "tau": "1/66",
+   "w_min": 50,
+   "v": 5,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/66",
+   "w_min": 50,
+   "v": 12,
+   "r_min": 0,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/66",
+   "w_min": 50,
+   "v": 32,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/66",
+   "w_min": 50,
+   "v": 60,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/66",
+   "w_min": 50,
+   "v": 100,
+   "r_min": 2,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/66",
+   "w_min": 50,
+   "v": 238,
+   "r_min": 4,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/66",
+   "w_min": 50,
+   "v": 500,
+   "r_min": 8,
+   "feasible": true,
+   "u_used": 50
+  },
+  {
+   "tau": "1/66",
+   "w_min": 100,
+   "v": 5,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/66",
+   "w_min": 100,
+   "v": 12,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/66",
+   "w_min": 100,
+   "v": 32,
+   "r_min": 1,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/66",
+   "w_min": 100,
+   "v": 60,
+   "r_min": 2,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/66",
+   "w_min": 100,
+   "v": 100,
+   "r_min": 2,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/66",
+   "w_min": 100,
+   "v": 238,
+   "r_min": 5,
+   "feasible": true,
+   "u_used": 100
+  },
+  {
+   "tau": "1/66",
+   "w_min": 100,
+   "v": 500,
+   "r_min": 8,
+   "feasible": true,
+   "u_used": 100
+  }
+ ],
+ "guard2": {
+  "65537": {
+   "half": 32768,
+   "a_max": 32,
+   "b_minus_a_max": 65,
+   "tau_min_admissible": "1/66",
+   "probe_e_j_all_records(tau<=1/500)": false,
+   "excursion_bound_exact": true,
+   "by_w_min": [
+    {
+     "w_min": 1,
+     "some_admissible_tau_gt_1/w_min": false,
+     "tau=1/(w_min-1)_admissible": null,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 2,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 5,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 10,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 20,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 50,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 66,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 67,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": true
+    },
+    {
+     "w_min": 68,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": false,
+     "guard2_alone_implies_tau>1/w_min": true
+    },
+    {
+     "w_min": 100,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": false,
+     "guard2_alone_implies_tau>1/w_min": true
+    },
+    {
+     "w_min": 500,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": false,
+     "guard2_alone_implies_tau>1/w_min": true
+    }
+   ]
+  },
+  "1032193": {
+   "half": 516096,
+   "a_max": 516,
+   "b_minus_a_max": 1032,
+   "tau_min_admissible": "1/1033",
+   "probe_e_j_all_records(tau<=1/500)": true,
+   "excursion_bound_exact": true,
+   "by_w_min": [
+    {
+     "w_min": 1,
+     "some_admissible_tau_gt_1/w_min": false,
+     "tau=1/(w_min-1)_admissible": null,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 2,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 5,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 10,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 20,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 50,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 66,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 67,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 68,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 100,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    },
+    {
+     "w_min": 500,
+     "some_admissible_tau_gt_1/w_min": true,
+     "tau=1/(w_min-1)_admissible": true,
+     "guard2_alone_implies_tau>1/w_min": false
+    }
+   ]
+  }
+ },
+ "slot_simulation": {
+  "4096": {
+   "Z_true": -91,
+   "recomputed_norms_all_used_slots_equal_Z": true,
+   "unused_row_slots_zero": true,
+   "slot0_norm_layout_other_slots_equal_(a+b)c": true,
+   "mult_depth": 1
+  },
+  "8192": {
+   "Z_true": -95,
+   "recomputed_norms_all_used_slots_equal_Z": true,
+   "unused_row_slots_zero": true,
+   "slot0_norm_layout_other_slots_equal_(a+b)c": true,
+   "mult_depth": 1
+  }
+ },
+ "R1a_unused_slot": {
+  "tau": "1/10",
+  "w_min": 20,
+  "v": 12,
+  "r_known": 2,
+  "1": {
+   "v": 12,
+   "c": 3,
+   "naive_check_passes": true,
+   "u_all_slots": 20,
+   "u_row1": 3,
+   "passes_wmin_naive": true,
+   "bit_naive": 1,
+   "fixA_passes_wmin": false,
+   "fixB_check_passes": false
+  },
+  "0": {
+   "v": 12,
+   "c": 2,
+   "naive_check_passes": true,
+   "u_all_slots": 20,
+   "u_row1": 3,
+   "passes_wmin_naive": true,
+   "bit_naive": 0,
+   "fixA_passes_wmin": false,
+   "fixB_check_passes": false
+  }
+ },
+ "R1b_soundness": {
+  "65537": {
+   "log2_t": 16.0,
+   "k": {
+    "1": {
+     "per_query_log2": -16.0,
+     "over_B20_log2": -11.68
+    },
+    "2": {
+     "per_query_log2": -32.0,
+     "over_B20_log2": -27.68
+    },
+    "3": {
+     "per_query_log2": -48.0,
+     "over_B20_log2": -43.68
+    }
+   },
+   "k_for_2^-40_per_query": 3,
+   "k_for_2^-40_over_B=20": 3,
+   "k_for_fiat_shamir_128": 8,
+   "fs_bits_at_k": 128.0
+  },
+  "1032193": {
+   "log2_t": 19.9773,
+   "k": {
+    "1": {
+     "per_query_log2": -19.98,
+     "over_B20_log2": -15.66
+    },
+    "2": {
+     "per_query_log2": -39.95,
+     "over_B20_log2": -35.63
+    },
+    "3": {
+     "per_query_log2": -59.93,
+     "over_B20_log2": -55.61
+    }
+   },
+   "k_for_2^-40_per_query": 3,
+   "k_for_2^-40_over_B=20": 3,
+   "k_for_fiat_shamir_128": 7,
+   "fs_bits_at_k": 139.84
+  },
+  "fiat_shamir_toy": {
+   "1": {
+    "mean_trials": 253.9,
+    "t^k": 257
+   },
+   "2": {
+    "mean_trials": 72825.5,
+    "t^k": 66049
+   }
+  }
+ }
+}
