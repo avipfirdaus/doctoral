@@ -126,6 +126,7 @@ Always use these exact verified citations across all manuscripts:
    - Ilia Iliashenko and Vincent Zucca, *"Faster homomorphic comparison operations for BGV and BFV"*, *PoPETs*, 2021(3), 246–264 (`doi:10.2478/popets-2021-0046`).
    - Rajagopal Venkatesaramani, Zhiyu Wan, Bradley Malin, and Yevgeniy Vorobeychik, *"Defending Against Membership Inference Attacks on Beacon Services"*, *ACM TOPS*, 26(3), 1–32, 2023 (`doi:10.1145/3603627`).
    - Jean Louis Raisaro et al. (18 penulis; Raisaro, Tramèr, Ji, Bu, Zhao, Carey, …), *"Addressing Beacon re-identification attacks: quantification and mitigation of privacy risks"*, *JAMIA*, 24(4), 799–805, 2017 (`doi:10.1093/jamia/ocw167`).
+   - Kana Shimizu, Koji Nuida, Hiromi Arai, Shigeo Mitsunari, et al., *"Privacy-preserving search for chemical compound databases"*, *BMC Bioinformatics*, 16(Suppl 18):S6, 2015 (`doi:10.1186/1471-2105-16-S18-S6`, dicek Crossref 2026-12-01). *(Offset Z_i identik dengan indeks Tversky berambang Def. 1 dengan α = β = 1, θ = a/b; rilis tanda saja; server menghitung ulang |q|; serangan oracle 1 bit setelah kueri "hit" [Thm S1]. Review teks penuh: `literature/notes/paper_review_Shimizu2015_v2_2026-12-01.md`.)*
    - *Catatan audit untuk entri lama:* #4 Namazi — memakai Key Authority + Certified Institution; angka "~3,5 menit / ~180 MB" di SLR tidak ada di paper. #5 Saleem 2025 — F1 70% vs 45% benar; "<30 s" tidak ditemukan; dua langkah bergantian (yang single-stage = Saleem & Sav 2026). #6 Al Aziz — angka m=128 belum terverifikasi (MDPI 403). Label kuartil Scopus (Q1/Q2) di semua dokumen **belum terverifikasi** (perlu scopus.com/sources).
 
 > **Threshold note (2026-11-10):** a/b (1/2, 1/3, 3/4) in test scripts are illustrative only — NOT a clinical standard nor a hospital-agreed definition; no valid reference found. Calibrate tau empirically on real data (ROC of planted same-disease vs background pairs); treat a/b as a query-time parameter and account for Query Budget B per distinct tau. Never write "threshold agreed by hospitals" in manuscripts.
@@ -423,3 +424,33 @@ Always use these exact verified citations across all manuscripts:
   diperbaiki di revisi SLR berikutnya.
 - **Belum selesai:** keputusan G-z / jalur C1 / G-a, G-b, G-d; izin pustaka Paillier; revisi kanonik §3C (klinisi tidak lagi
   mengirim ⟦|q|⟧) menunggu G-x; tanggal batas hitung lulus dari Sensei; commit semua berkas 2026-11-25 dan 2026-11-27.
+
+### 2026-12-01
+- **Keputusan form Q31–Q37:** G-z = opsi 1 (studi sistem/empiris sempit); G-t ditunda sampai tanggal batas dari Sensei; G-a/G-b/G-d disetujui
+  (MAF terlipat min(AF, 1−AF) < 0,01, carrier = alel minor, laporkan rekam kosong ALL yang dibuang); WP1b dimulai, spike-in multi-gen hanya pilot
+  sampai G-c/G-l/G-m; Paillier hanya uji kelayakan kecil di venv terisolasi (WP4b penuh menunggu G-z + review skema randomisasi).
+- **Koreksi butir [USULAN v6] (setelah REV16/REV16b, `internal_review/reviews/review_REFOCUS1_v6_targeted_v1_2026-12-01.md`, `…_v7_recheck_v1_…`):**
+  - Randomisasi keluaran ρZ_i + s dicabut (klinisi jahat memecahnya dalam 1 kueri dengan bobot superincreasing).
+  - WP4b = WP4b-A: batas bawah biaya ⟦Z_i⟧ dengan kunci di klinisi; wajib re-randomisasi r^N per rekam (tanpa itu supp(x_i) bocor 100% bila r_j terstruktur).
+  - Kebocoran C1 single-key ke RS pemegang kunci: c_i dari slot 0, |q| = max_i(−Z_i/a − |x_i|), sebagian besar q via zero-row peeling
+    (EAS ≈53–62%, ALL 1 RS ≈97,5–100%; SYNTHETIC, hitungan reviewer). Klaim security C1 wajib menyebut ini; ditutup di J1.
+  - DP-SVT ke J2 tetap. Usulan aktif: `research_management/reports/security_refocus_proposal_v7_2026-12-01.md` (v6 di `_archive/`).
+- **WP1b (REAL, REV17 TERIMA, `experiments/results/wp1b_carrier_REAL_2026-12-01/`):** median |x_i| JPT 61/125, EAS 15/31, ALL 6/12 (L = 4096/8192);
+  rekam kosong ALL 26 (L = 4096) dan 1 (L = 8192). Panel salt `WP1b-panel-v1`, R = 64 slot cadangan, `drop_any_shared`. G-m: 43 lokus ClinVar
+  P/LP ada di 1000G, di 21 gen, maks 5 per gen (satu gen + lokus 1000G saja tidak mungkin). **Aturan WP4/C1:** mask cek biner m_j = 0 untuk slot
+  cadangan UNUSED di dalam [0, L) dan j ≥ L (REV17 M1). Pilot spike-in terlalu mudah (AUC norma |x_i| saja ≈ 0,97) → WP4a pakai desain realistis
+  (usulan REV17: hibrida satu gen PLA2G6 k = 4 / ARSA k = 5, heterogenitas alel).
+- **PAIL1 (SYNTHETIC, REV18 TERIMA, `experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/`):** Paillier 3072-bit (phe 1.5.0) 240/240 benar;
+  enkripsi kueri 104,65 s (L = 4096) / 208,07 s (L = 8192); per rekam 26–30 ms (re-randomisasi ±25,5 ms); 768 B/rekam. Batas bawah langkah protokol,
+  bukan implementasi teroptimasi; klinisi melihat Z_i; belum sebanding dengan BFV. WP4b final: mesin kosong, pisahkan r^N online vs offline.
+- **Shimizu 2015 ditambahkan ke §4 #10.** Jangan klaim baru: offset Z_i, rilis tanda saja, hitung ulang |q|, "pertama untuk SNP" (Shimizu menyebut
+  SNP sebagai arah lanjut). Shimizu tidak punya Guard 1 (0/0 → cocok palsu). Shimizu vs C1 = trade-off dua arah.
+- **Aturan Stage 2/J1 (v7 §3a/§3c, REV19 M1):** koin r cek biner dari koin publik komite RS (bukan cloud); masking R_t per RS di dalam Enc2Share;
+  MPC dishonest-majority; Mode B membuka indeks i; n = 16384 [PERLU VERIFIKASI].
+- **Berkas:** deck PR3 `presentations/progress_report/Progress_Report_3_v1_2026-12-01.pptx` (+ generator, naskah, panduan Penjelasan; REV19 TERIMA
+  DENGAN REVISI, tambalan diterapkan, belum dicek ulang); paper review `literature/notes/paper_review_{PRISM_Akkaya2025,Shimizu2015}_v2_2026-12-01.md`
+  (REV20, tambalan diterapkan). Rapat Sensei dipindah ke 2026-12-02 12.00 JST.
+- **Info venue (belum dipakai):** COMPSAC 2027 Tokyo 13–16 Jul, short paper 6 hlm, tenggat 31 Jan 2027, IEEE Xplore.
+- **Belum selesai:** G-c/G-l/G-m (desain spike-in); tiga pertanyaan WP1b (R = 64, `drop_any_shared`, Guard 1 di kolom latar); |q| di WP4b dikirim
+  klinisi atau dijumlah RS; tanggapan Sensei; B35 (profil AppArmor bwrap); PMC5558784 di slr_expansion_v2; lit2 v2 masih merujuk v5; revisi §3C menunggu G-x.
+
