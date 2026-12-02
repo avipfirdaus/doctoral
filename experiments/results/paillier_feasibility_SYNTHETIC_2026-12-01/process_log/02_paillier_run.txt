@@ -1,0 +1,32 @@
+# 2026-12-01 10:30:37 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 ~/.venvs/doctoral-paillier/bin/python -I experiments/scripts/paillier_feasibility.py
+PAIL1 Paillier feasibility (SYNTHETIC) | phe 1.5.0 | gmpy2 2.3.2 (GMP 6.3.0) | HAVE_GMP=True | OMP_NUM_THREADS=1
+CPU: Intel(R) Core(TM) i5-9400 CPU @ 2.90GHz | governor=powersave | load=[1.62890625, 1.2509765625, 1.00732421875]
+[1] KeyGen 3072-bit x20: median 129.7 ms (range 46.3-397.0); ciphertext 768 B
+[2] single bit encryption x100: median 25.541 ms
+[3] rep 1/5 L=4096 |q|=20: encrypt 4096 ciphertexts 105.40 s (load 1.66); mismatching pairs: 0
+[3] rep 1/5 L=8192 |q|=20: encrypt 8192 ciphertexts 210.66 s (load 1.91); mismatching pairs: 0
+[3] rep 2/5 L=4096 |q|=59: encrypt 4096 ciphertexts 105.29 s (load 3.19); mismatching pairs: 0
+[3] rep 2/5 L=8192 |q|=59: encrypt 8192 ciphertexts 208.07 s (load 2.94); mismatching pairs: 0
+[3] rep 3/5 L=4096 |q|=120: encrypt 4096 ciphertexts 103.83 s (load 1.51); mismatching pairs: 0
+[3] rep 3/5 L=8192 |q|=120: encrypt 8192 ciphertexts 207.87 s (load 1.58); mismatching pairs: 0
+[3] rep 4/5 L=4096 |q|=180: encrypt 4096 ciphertexts 104.65 s (load 1.40); mismatching pairs: 0
+[3] rep 4/5 L=8192 |q|=180: encrypt 8192 ciphertexts 209.20 s (load 1.65); mismatching pairs: 0
+[3] rep 5/5 L=4096 |q|=250: encrypt 4096 ciphertexts 104.63 s (load 2.04); mismatching pairs: 0
+[3] rep 5/5 L=8192 |q|=250: encrypt 8192 ciphertexts 207.94 s (load 1.85); mismatching pairs: 0
+[4] per-record evaluation timed (16 settings x 30 records)
+[5] decryption x100: median 7.149 ms
+    L=4096 tau=1/5: 60 pairs, mismatch Z=0 bit=0 (bit1=27, bit0=33, Z=0: 5)
+    L=4096 tau=1/10: 60 pairs, mismatch Z=0 bit=0 (bit1=31, bit0=29, Z=0: 5)
+    L=8192 tau=1/5: 60 pairs, mismatch Z=0 bit=0 (bit1=31, bit0=29, Z=0: 7)
+    L=8192 tau=1/10: 60 pairs, mismatch Z=0 bit=0 (bit1=32, bit0=28, Z=0: 7)
+    PASS  zero_mismatch_all_configs
+    PASS  at_least_20_pairs_per_config
+    PASS  both_bits_and_Z0_present
+    PASS  decrypt_timing_values_correct
+    PASS  control_dropped_position_detected
+    PASS  control_rerandomise_keeps_plaintext
+    PASS  guard1_rejects_empty_overweight_duplicate
+written: experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/paillier_feasibility_SYNTHETIC_v1_2026-12-01.json
+written: experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/paillier_feasibility_SYNTHETIC_v1_2026-12-01.md
+wall clock 1602.0 s | load end [1.88818359375, 1.79736328125, 1.7119140625] | threads 1 | exit code 0

@@ -1,0 +1,11 @@
+# 2026-12-01 10:30:33 JST  ·  cwd: <repo root>  ·  exit code 0
+$ uv --version; uv pip freeze --python ~/.venvs/doctoral-paillier/bin/python; grep include-system ~/.venvs/doctoral-paillier/pyvenv.cfg; ~/.venvs/doctoral-paillier/bin/python -I -c "import platform, phe, phe.util, gmpy2, phe.paillier as p; print(\"python\", platform.python_version()); print(\"phe\", phe.__version__, \"| gmpy2\", gmpy2.version(), \"|\", gmpy2.mp_version()); print(\"phe.util.HAVE_GMP =\", phe.util.HAVE_GMP, \"| DEFAULT_KEYSIZE =\", p.DEFAULT_KEYSIZE)"; sha256sum experiments/scripts/paillier_feasibility.py
+uv 0.13.8 (x86_64-unknown-linux-gnu)
+gmpy2==2.3.2
+phe==1.5.0
+include-system-site-packages = false
+python 3.12.3
+phe 1.5.0 | gmpy2 2.3.2 | GMP 6.3.0
+phe.util.HAVE_GMP = True | DEFAULT_KEYSIZE = 3072
+11f48b7895252d333bd8a763b54fcd68c56acddb4433c2ae67416bcbeed1c02b  experiments/scripts/paillier_feasibility.py
+Using Python 3.12.3 environment at: /home/vipkas/.venvs/doctoral-paillier

@@ -1,0 +1,10 @@
+# 2026-12-01 10:57:42 JST  ·  cwd: <repo root>  ·  exit code 0
+$ ~/.venvs/doctoral-paillier/bin/python -I experiments/scripts/paillier_feasibility.py --rerender experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/paillier_feasibility_SYNTHETIC_v1_2026-12-01.json && mkdir -p _archive/experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01 && mv experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/paillier_feasibility_SYNTHETIC_v1_2026-12-01.json experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/paillier_feasibility_SYNTHETIC_v1_2026-12-01.md _archive/experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/ && echo 'v1 moved to _archive/experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01' && sha256sum _archive/experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/* experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/*v2* experiments/scripts/paillier_feasibility.py
+relabelled paillier_feasibility_SYNTHETIC_v1_2026-12-01.json -> paillier_feasibility_SYNTHETIC_v2_2026-12-01.json; 16 measured fields identical: True
+written: experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/paillier_feasibility_SYNTHETIC_v2_2026-12-01.md
+v1 moved to _archive/experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01
+9fe7cf0b3b353cf9ae17b534b4bc4d4ddeaac3b483dd08c9e3c0bcb20efaf777  _archive/experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/paillier_feasibility_SYNTHETIC_v1_2026-12-01.json
+cc68bc4cc8e3630f070e2863027176158f80d2f14c43ebebf0b679114b35bf63  _archive/experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/paillier_feasibility_SYNTHETIC_v1_2026-12-01.md
+ec554d43bda6036f76f9a94ad839801b4bfa24cbefb68a4f28ba81a65cb85130  experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/paillier_feasibility_SYNTHETIC_v2_2026-12-01.json
+1472edd0bb5b874b65ff4b978be37362aa275d139c264e46bc105b788d0aaa8b  experiments/results/paillier_feasibility_SYNTHETIC_2026-12-01/paillier_feasibility_SYNTHETIC_v2_2026-12-01.md
+6f2fa9b45b258cae75b2f947eb9b285b6b049eca3532fed1ecfedcd2b5fa2c36  experiments/scripts/paillier_feasibility.py

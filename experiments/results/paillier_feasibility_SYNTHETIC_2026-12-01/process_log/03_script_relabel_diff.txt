@@ -1,0 +1,154 @@
+--- as_run/experiments/scripts/paillier_feasibility.py (sha256 11f48b78)
++++ final/experiments/scripts/paillier_feasibility.py
+@@ -10,10 +10,10 @@
+               and re-randomises the result ciphertext (r^n) before sending it back
+   clinician : decrypts Z_i (signed mapping mod n)
+ 
+-NOT implemented (TODO, waits for an independent review of the scheme):
+-  - output randomisation of the PLAINTEXT (rho*Z_i + s) so that only the sign is revealed;
+-  - interactive comparison sub-protocol.
+-  Therefore the clinician sees the exact Z_i: this test gives NO output privacy.
++Baseline scope (review REV16, option WP4b-A): clinician-key Paillier evaluation of [[Z_i]] is a LOWER BOUND on
++the cost of the additive-HE baseline. A 1-bit release needs an interactive comparison (Salem et al., PoPETs 2019),
++which is not implemented or measured here. Therefore the clinician sees the exact Z_i: NO output privacy.
++The randomisation rho*Z_i + s was rejected by REV16 and must not be used.
+ NOT enforced: q_j in {0,1} (no zero-knowledge proof), [[|q|]] consistent with the q_j, query budget.
+ NOT here: Okamoto-Uchiyama, REAL data, comparison against BFV (that is WP4b).
+ 
+@@ -25,6 +25,7 @@
+ """
+ import argparse
+ import datetime
++import hashlib
+ import json
+ import os
+ import platform
+@@ -44,13 +45,15 @@
+ REPO = Path(__file__).resolve().parents[2]
+ DATA_LABEL = "SYNTHETIC"
+ DATE = "2026-12-01"
+-STEM = f"paillier_feasibility_{DATA_LABEL}_v1_{DATE}"
++STEM = f"paillier_feasibility_{DATA_LABEL}_v2_{DATE}"
+ DEFAULT_OUT = f"experiments/results/paillier_feasibility_{DATA_LABEL}_{DATE}"
+ 
+-TODO = [
+-    "output randomisation rho*Z_i + s (sign-preserving) - waits for independent review",
+-    "interactive comparison sub-protocol - waits for independent review",
+-    "analysis of residual leakage of the chosen randomisation",
++BASELINE_SCOPE = ("Clinician-key Paillier evaluation of [[Z_i]] = lower bound on cost. A 1-bit release needs an "
++                  "interactive comparison (Salem et al., PoPETs 2019, doi:10.2478/popets-2019-0004).")
++NOT_COVERED = [
++    "interactive comparison for the 1-bit release: not implemented, its cost is not measured",
++    "protection against a malicious clinician (per-locus zero-knowledge proofs, O(L)): not implemented",
++    "output privacy: the clinician decrypts the exact Z_i (rho*Z_i + s was rejected by review REV16; not used)",
+ ]
+ 
+ 
+@@ -204,8 +207,13 @@
+     ap.add_argument("--decrypt-reps", type=int, default=100)
+     ap.add_argument("--seed", type=int, default=20261201)
+     ap.add_argument("--out-dir", default=DEFAULT_OUT, help="relative to the repo root, or absolute")
++    ap.add_argument("--rerender", metavar="OLD_JSON",
++                    help="do not measure: rewrite the scope text of an earlier result into the current version")
+     args = ap.parse_args()
+ 
++    if args.rerender:
++        return rerender(args)
++
+     if not phe.util.HAVE_GMP:
+         raise SystemExit("phe is not using gmpy2; install gmpy2 in the venv")
+     if os.environ.get("OMP_NUM_THREADS") != "1":
+@@ -218,11 +226,8 @@
+         check_tau(a, b)
+         taus.append((a, b))
+ 
+-    out = Path(args.out_dir)
+-    out = out if out.is_absolute() else REPO / out
+-    json_path, md_path = out / f"{STEM}.json", out / f"{STEM}.md"
+-    if json_path.exists() or md_path.exists():
+-        raise SystemExit(f"{STEM}.json/.md already exist; results are never overwritten (use a new version)")
++    json_path, md_path = output_paths(args.out_dir)
++    out = json_path.parent
+ 
+     t_start = time.perf_counter()
+     env = environment()
+@@ -396,7 +401,7 @@
+     result = {
+         "task": "PAIL1", "data_label": DATA_LABEL, "script": "experiments/scripts/paillier_feasibility.py",
+         "environment": env,
+-        "parameters": {**{k: v for k, v in vars(args).items() if k != "out_dir"},
++        "parameters": {**{k: v for k, v in vars(args).items() if k not in ("out_dir", "rerender")},
+                        "modulus_bits": pk.n.bit_length(), "tau_note": "illustrative, not a clinical standard"},
+         "keygen_ms": {**stats(keygen), "samples": keygen},
+         "encrypt_single_bit_ms": {**stats(enc_single), "samples": enc_single},
+@@ -408,7 +413,7 @@
+                   "per_L": {str(L): sizes[L] for L in args.L},
+                   "note": "fixed-width big-endian integers; no protocol framing; response = one ciphertext"},
+         "correctness": correctness, "pairs": pair_rows,
+-        "checks": checks, "todo_not_implemented": TODO, "exit_code": exit_code,
++        "checks": checks, "baseline_scope": BASELINE_SCOPE, "not_covered": NOT_COVERED, "exit_code": exit_code,
+     }
+     out.mkdir(parents=True, exist_ok=True)
+     json_path.write_text(json.dumps(result, indent=1) + "\n")
+@@ -426,12 +431,44 @@
+     return exit_code
+ 
+ 
++def output_paths(out_dir):
++    out = Path(out_dir)
++    out = out if out.is_absolute() else REPO / out
++    json_path, md_path = out / f"{STEM}.json", out / f"{STEM}.md"
++    if json_path.exists() or md_path.exists():
++        raise SystemExit(f"{STEM}.json/.md already exist; results are never overwritten (use a new version)")
++    return json_path, md_path
++
++
++def rerender(args):
++    """Text-only new version: every measured field is copied unchanged from the old JSON."""
++    old_path = Path(args.rerender)
++    old_path = old_path if old_path.is_absolute() else REPO / old_path
++    old = json.loads(old_path.read_text())
++    text_keys = {"todo_not_implemented", "baseline_scope", "not_covered", "relabelled_from"}
++    new = {k: v for k, v in old.items() if k not in text_keys}
++    new.update(baseline_scope=BASELINE_SCOPE, not_covered=NOT_COVERED,
++               relabelled_from={"file": old_path.name, "sha256": hashlib.sha256(old_path.read_bytes()).hexdigest(),
++                                "note": "scope text only; no new measurement"})
++    json_path, md_path = output_paths(args.out_dir)
++    json_path.parent.mkdir(parents=True, exist_ok=True)
++    json_path.write_text(json.dumps(new, indent=1) + "\n")
++    md_path.write_text(render_md(new))
++    reread = json.loads(json_path.read_text())
++    measured = [k for k in old if k not in text_keys]
++    same = all(reread[k] == old[k] for k in measured)
++    log(f"relabelled {old_path.name} -> {json_path.name}; {len(measured)} measured fields identical: {same}")
++    log(f"written: {os.path.relpath(md_path, REPO)}")
++    return 0 if same else 1
++
++
+ def render_md(r):
+     e, p = r["environment"], r["parameters"]
+     f = lambda s: f"{s['median']:.3f} | {s['min']:.3f} – {s['max']:.3f} | {s['n']}"
+     o = [f"# Paillier feasibility — {r['data_label']} (PAIL1, {DATE})", "",
+          "Generated by `experiments/scripts/paillier_feasibility.py`. **SYNTHETIC** binary vectors; not WP4/WP4b.",
+-         "The clinician decrypts the exact Z_i: output randomisation is **not** implemented, so there is no output privacy.",
++         f"**Baseline scope:** {r['baseline_scope']}",
++         "The clinician decrypts the exact Z_i, so this evaluation-only baseline has no output privacy.",
+          "",
+          f"Environment: {e['cpu']}, {e['logical_cpus']} logical CPUs, governor `{e['scaling_governor']}`, "
+          f"{e['platform']}, Python {e['python']}, phe {e['phe']}, gmpy2 {e['gmpy2']} ({e['gmp']}), "
+@@ -473,9 +510,12 @@
+                  f"{c['bit0']} | {c['z_zero']} | [{c['z_min']}, {c['z_max']}] |")
+     o += ["", "## Automatic checks (all feed the exit code)", ""]
+     o += [f"- {k}: {'PASS' if v else 'FAIL'}" for k, v in r["checks"].items()]
+-    o += ["", "## TODO (not implemented on purpose)", ""]
+-    o += [f"- {t}" for t in r["todo_not_implemented"]]
+-    o += ["", f"Exit code: {r['exit_code']}", ""]
++    o += ["", "## Not covered by this baseline", ""]
++    o += [f"- {t}" for t in r["not_covered"]]
++    if "relabelled_from" in r:
++        src = r["relabelled_from"]
++        o += ["", f"Text-only version of `{src['file']}` (sha256 `{src['sha256'][:16]}…`): {src['note']}."]
++    o += ["", f"Exit code of the measurement run: {r['exit_code']}", ""]
+     return "\n".join(o)
+ 
+ 
