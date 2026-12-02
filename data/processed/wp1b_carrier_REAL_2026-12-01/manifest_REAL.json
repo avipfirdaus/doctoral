@@ -1,0 +1,418 @@
+{
+ "label": "REAL",
+ "date": "2026-12-01",
+ "params": {
+  "L": [
+   4096,
+   8192
+  ],
+  "reserved_R": 64,
+  "w_max": 500,
+  "salt": "WP1b-panel-v1",
+  "site_policy": "drop_any_shared",
+  "tier_rule": {
+   "JPT": [
+    "A1",
+    "EAS_AF"
+   ],
+   "EAS": [
+    "A1",
+    "EAS_AF"
+   ],
+   "ALL": [
+    "A2",
+    "AF"
+   ]
+  }
+ },
+ "inputs": {
+  "vcf": "data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+  "vcf_md5": "afdf383a32fcef939ca8a468bef23759",
+  "panel": "data/reference/integrated_call_samples_v3.20130502.ALL.panel",
+  "panel_md5": "7ee5675553088230530a7fe88c22f201",
+  "clinvar": "data/raw/clinvar_GRCh37_2026-11-15/clinvar.vcf.gz",
+  "clinvar_md5": "a4971520f2c31e7b15cdffa06ec6c2ac"
+ },
+ "software": {
+  "python": "3.12.3",
+  "numpy": "1.26.4",
+  "script": "experiments/scripts/wp1b_carrier_matrix.py",
+  "script_sha256": "5cd867898a552298760b34a1dfa73b455b2e4965a2aef594fb6f082a1e8f1ae4",
+  "runtime_s": 102.6
+ },
+ "matrices": {
+  "JPT_L4096": {
+   "npy": "data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_JPT_L4096_REAL.npy",
+   "npy_sha256": "af7bd819858b245da788d8c5e6b5ed8fcf3d489668fa1f2dc7ac5cca3a448608",
+   "shape_kept": [
+    104,
+    4032
+   ],
+   "panel_tsv": "data/processed/wp1b_carrier_REAL_2026-12-01/panel_JPT_L4096_REAL.tsv",
+   "samples_tsv": "data/processed/wp1b_carrier_REAL_2026-12-01/samples_JPT_L4096_REAL.tsv",
+   "L_total": 4096,
+   "L_background": 4032,
+   "reserved": 64,
+   "ref_minor_columns": 15,
+   "N_before": 104,
+   "N_after": 104,
+   "weight_before": {
+    "n": 104,
+    "min": 36,
+    "median": 61.0,
+    "mean": 61.12,
+    "max": 93
+   },
+   "weight_after": {
+    "n": 104,
+    "min": 36,
+    "median": 61.0,
+    "mean": 61.12,
+    "max": 93
+   },
+   "empty_dropped": [],
+   "n_empty_dropped": 0,
+   "n_over_wmax": 0,
+   "guard2_max_le_wmax": true,
+   "split_H123_before": null
+  },
+  "JPT_L8192": {
+   "npy": "data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_JPT_L8192_REAL.npy",
+   "npy_sha256": "58a880979aa78fcccde288d0649d2c26dd82b6ad97c192325941c42bf58d2c30",
+   "shape_kept": [
+    104,
+    8128
+   ],
+   "panel_tsv": "data/processed/wp1b_carrier_REAL_2026-12-01/panel_JPT_L8192_REAL.tsv",
+   "samples_tsv": "data/processed/wp1b_carrier_REAL_2026-12-01/samples_JPT_L8192_REAL.tsv",
+   "L_total": 8192,
+   "L_background": 8128,
+   "reserved": 64,
+   "ref_minor_columns": 33,
+   "N_before": 104,
+   "N_after": 104,
+   "weight_before": {
+    "n": 104,
+    "min": 76,
+    "median": 125.0,
+    "mean": 123.79,
+    "max": 168
+   },
+   "weight_after": {
+    "n": 104,
+    "min": 76,
+    "median": 125.0,
+    "mean": 123.79,
+    "max": 168
+   },
+   "empty_dropped": [],
+   "n_empty_dropped": 0,
+   "n_over_wmax": 0,
+   "guard2_max_le_wmax": true,
+   "split_H123_before": null
+  },
+  "EAS_L4096": {
+   "npy": "data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_EAS_L4096_REAL.npy",
+   "npy_sha256": "efc7ed641185ee4f6adee240e838e778d497336bbcdfe417e00e73389c704be3",
+   "shape_kept": [
+    504,
+    4032
+   ],
+   "panel_tsv": "data/processed/wp1b_carrier_REAL_2026-12-01/panel_EAS_L4096_REAL.tsv",
+   "samples_tsv": "data/processed/wp1b_carrier_REAL_2026-12-01/samples_EAS_L4096_REAL.tsv",
+   "L_total": 4096,
+   "L_background": 4032,
+   "reserved": 64,
+   "ref_minor_columns": 29,
+   "N_before": 504,
+   "N_after": 504,
+   "weight_before": {
+    "n": 504,
+    "min": 5,
+    "median": 15.0,
+    "mean": 15.91,
+    "max": 36
+   },
+   "weight_after": {
+    "n": 504,
+    "min": 5,
+    "median": 15.0,
+    "mean": 15.91,
+    "max": 36
+   },
+   "empty_dropped": [],
+   "n_empty_dropped": 0,
+   "n_over_wmax": 0,
+   "guard2_max_le_wmax": true,
+   "split_H123_before": null
+  },
+  "EAS_L8192": {
+   "npy": "data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_EAS_L8192_REAL.npy",
+   "npy_sha256": "1b170ec5371c58ea6e749763fe7005757fa00cc84792cd16989246f686885fb8",
+   "shape_kept": [
+    504,
+    8128
+   ],
+   "panel_tsv": "data/processed/wp1b_carrier_REAL_2026-12-01/panel_EAS_L8192_REAL.tsv",
+   "samples_tsv": "data/processed/wp1b_carrier_REAL_2026-12-01/samples_EAS_L8192_REAL.tsv",
+   "L_total": 8192,
+   "L_background": 8128,
+   "reserved": 64,
+   "ref_minor_columns": 59,
+   "N_before": 504,
+   "N_after": 504,
+   "weight_before": {
+    "n": 504,
+    "min": 10,
+    "median": 31.0,
+    "mean": 31.99,
+    "max": 73
+   },
+   "weight_after": {
+    "n": 504,
+    "min": 10,
+    "median": 31.0,
+    "mean": 31.99,
+    "max": 73
+   },
+   "empty_dropped": [],
+   "n_empty_dropped": 0,
+   "n_over_wmax": 0,
+   "guard2_max_le_wmax": true,
+   "split_H123_before": null
+  },
+  "ALL_L4096": {
+   "npy": "data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_ALL_L4096_REAL.npy",
+   "npy_sha256": "d791e4c4cd185bef457c368456be780e16163f16d9216130f2873d683859e7bb",
+   "shape_kept": [
+    2478,
+    4032
+   ],
+   "panel_tsv": "data/processed/wp1b_carrier_REAL_2026-12-01/panel_ALL_L4096_REAL.tsv",
+   "samples_tsv": "data/processed/wp1b_carrier_REAL_2026-12-01/samples_ALL_L4096_REAL.tsv",
+   "L_total": 4096,
+   "L_background": 4032,
+   "reserved": 64,
+   "ref_minor_columns": 2,
+   "N_before": 2504,
+   "N_after": 2478,
+   "weight_before": {
+    "n": 2504,
+    "min": 0,
+    "median": 6.0,
+    "mean": 7.87,
+    "max": 32
+   },
+   "weight_after": {
+    "n": 2478,
+    "min": 1,
+    "median": 6.0,
+    "mean": 7.95,
+    "max": 32
+   },
+   "empty_dropped": [
+    {
+     "sample": "HG00183",
+     "pop": "FIN",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "HG00187",
+     "pop": "FIN",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "HG00242",
+     "pop": "GBR",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "HG00243",
+     "pop": "GBR",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "HG00338",
+     "pop": "FIN",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "HG00353",
+     "pop": "FIN",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "HG01183",
+     "pop": "PUR",
+     "super_pop": "AMR"
+    },
+    {
+     "sample": "HG01630",
+     "pop": "IBS",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "HG01672",
+     "pop": "IBS",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "HG02221",
+     "pop": "IBS",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "HG02266",
+     "pop": "PEL",
+     "super_pop": "AMR"
+    },
+    {
+     "sample": "HG02278",
+     "pop": "PEL",
+     "super_pop": "AMR"
+    },
+    {
+     "sample": "HG02312",
+     "pop": "PEL",
+     "super_pop": "AMR"
+    },
+    {
+     "sample": "HG02345",
+     "pop": "PEL",
+     "super_pop": "AMR"
+    },
+    {
+     "sample": "HG02396",
+     "pop": "CDX",
+     "super_pop": "EAS"
+    },
+    {
+     "sample": "HG02699",
+     "pop": "PJL",
+     "super_pop": "SAS"
+    },
+    {
+     "sample": "HG03706",
+     "pop": "PJL",
+     "super_pop": "SAS"
+    },
+    {
+     "sample": "HG03784",
+     "pop": "ITU",
+     "super_pop": "SAS"
+    },
+    {
+     "sample": "NA12058",
+     "pop": "CEU",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "NA12748",
+     "pop": "CEU",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "NA12751",
+     "pop": "CEU",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "NA12762",
+     "pop": "CEU",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "NA12776",
+     "pop": "CEU",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "NA12828",
+     "pop": "CEU",
+     "super_pop": "EUR"
+    },
+    {
+     "sample": "NA19732",
+     "pop": "MXL",
+     "super_pop": "AMR"
+    },
+    {
+     "sample": "NA21135",
+     "pop": "GIH",
+     "super_pop": "SAS"
+    }
+   ],
+   "n_empty_dropped": 26,
+   "n_over_wmax": 0,
+   "guard2_max_le_wmax": true,
+   "split_H123_before": [
+    835,
+    835,
+    834
+   ],
+   "split_H123_after_balanced_sizes": [
+    826,
+    826,
+    826
+   ]
+  },
+  "ALL_L8192": {
+   "npy": "data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_ALL_L8192_REAL.npy",
+   "npy_sha256": "548ffe1251f6d1ae2c0c62765d9d4ed6ac5b312717ec54951a704e6914c5e54c",
+   "shape_kept": [
+    2503,
+    8128
+   ],
+   "panel_tsv": "data/processed/wp1b_carrier_REAL_2026-12-01/panel_ALL_L8192_REAL.tsv",
+   "samples_tsv": "data/processed/wp1b_carrier_REAL_2026-12-01/samples_ALL_L8192_REAL.tsv",
+   "L_total": 8192,
+   "L_background": 8128,
+   "reserved": 64,
+   "ref_minor_columns": 3,
+   "N_before": 2504,
+   "N_after": 2503,
+   "weight_before": {
+    "n": 2504,
+    "min": 0,
+    "median": 12.0,
+    "mean": 16.17,
+    "max": 53
+   },
+   "weight_after": {
+    "n": 2503,
+    "min": 1,
+    "median": 12.0,
+    "mean": 16.17,
+    "max": 53
+   },
+   "empty_dropped": [
+    {
+     "sample": "HG02396",
+     "pop": "CDX",
+     "super_pop": "EAS"
+    }
+   ],
+   "n_empty_dropped": 1,
+   "n_over_wmax": 0,
+   "guard2_max_le_wmax": true,
+   "split_H123_before": [
+    835,
+    835,
+    834
+   ],
+   "split_H123_after_balanced_sizes": [
+    835,
+    834,
+    834
+   ]
+  }
+ },
+ "header_1000g": {
+  "reference": "##reference=ftp://ftp.1000genomes.ebi.ac.uk//vol1/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz",
+  "contig22": "##contig=<ID=22,assembly=b37,length=51304566>"
+ },
+ "header_clinvar": {
+  "reference": "##reference=GRCh37",
+  "fileDate": "##fileDate=2026-11-08"
+ }
+}

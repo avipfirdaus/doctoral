@@ -1,0 +1,33 @@
+# 2026-12-01 10:34:49 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 experiments/scripts/wp1b_carrier_matrix.py --selftest
+  PASS fast path 0|1 1|1 0|0
+  PASS unphased 0/1
+  PASS ./. -> missing
+  PASS partial 0/. -> missing
+  PASS haploid 1 -> non_diploid
+  PASS triploid 0/0/1 -> non_diploid
+  PASS 0X1 -> bad_allele
+  PASS multi-digit allele 10|0 -> bad_allele
+  PASS allele 2 in biallelic -> bad_allele
+  PASS FORMAT=DP:GT strict path
+  PASS FORMAT without GT -> bad_format
+  PASS sample count mismatch
+  PASS classify alphabet / REF==ALT / *
+  PASS fold: AF=0.5 not rare, AF=0.995 rare
+  PASS parse_freq rejects '1.2'
+  PASS parse_freq rejects '-0.1'
+  PASS parse_freq rejects '0.1,0.2'
+  PASS parse_freq rejects ''
+  PASS 1000G header GRCh38 rejected
+  PASS 1000G header with GRCh38 chr22 length rejected
+  PASS ClinVar header GRCh38 rejected
+  PASS records counted, non-PASS counted
+  PASS split multiallelic POS 400 detected (2 SNP records)
+  PASS missing-GT locus dropped
+  PASS JPT pool = 100, 200 (REF-minor), 900 (DP:GT); got [100, 200, 900]
+  PASS EAS pool excludes 700 (monomorphic in EAS), 800 (ClinVar); got [100, 200, 900]
+  PASS ALL pool; got [100, 200, 700, 900]
+  PASS ClinVar key excluded; shared POS dropped
+  PASS REF-minor orientation: 1|1 -> 0, 0|1 -> 1
+  PASS ClinVar locus carriers recorded
+[selftest SYNTHETIC] 30 checks passed

@@ -1,0 +1,17 @@
+# 2026-12-01 10:34:50 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 experiments/scripts/wp1b_carrier_matrix.py --vcf data/raw/ALL.chr22.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz --panel data/reference/integrated_call_samples_v3.20130502.ALL.panel --clinvar data/raw/clinvar_GRCh37_2026-11-15/clinvar.vcf.gz --outdir-data data/processed/wp1b_carrier_REAL_2026-12-01 --outdir-results experiments/results/wp1b_carrier_REAL_2026-12-01
+[*] ClinVar ##fileDate=2026-11-08: chr22 P/LP records 7214, P/LP SNVs 3620
+[*] VCF samples=2504; tier sizes JPT=104, EAS=504, ALL=2504
+    ... 200000 records
+    ... 400000 records
+    ... 600000 records
+    ... 800000 records
+    ... 1000000 records
+[*] scan done in 101 s
+[+] JPT_L4096: kept 104/104, empty 0, |x| {'n': 104, 'min': 36, 'median': 61.0, 'mean': 61.12, 'max': 93}, REF-minor cols 15
+[+] JPT_L8192: kept 104/104, empty 0, |x| {'n': 104, 'min': 76, 'median': 125.0, 'mean': 123.79, 'max': 168}, REF-minor cols 33
+[+] EAS_L4096: kept 504/504, empty 0, |x| {'n': 504, 'min': 5, 'median': 15.0, 'mean': 15.91, 'max': 36}, REF-minor cols 29
+[+] EAS_L8192: kept 504/504, empty 0, |x| {'n': 504, 'min': 10, 'median': 31.0, 'mean': 31.99, 'max': 73}, REF-minor cols 59
+[+] ALL_L4096: kept 2478/2504, empty 26, |x| {'n': 2478, 'min': 1, 'median': 6.0, 'mean': 7.95, 'max': 32}, REF-minor cols 2
+[+] ALL_L8192: kept 2503/2504, empty 1, |x| {'n': 2503, 'min': 1, 'median': 12.0, 'mean': 16.17, 'max': 53}, REF-minor cols 3
+[*] wrote experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.md and data/processed/wp1b_carrier_REAL_2026-12-01/manifest_REAL.json (102.6 s)

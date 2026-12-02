@@ -1,0 +1,6 @@
+# 2026-12-01 10:37:37 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 experiments/scripts/wp1b_spotcheck.py
+columns re-derived from the raw VCF: 120 | mismatching columns: 0
+nested L4096 subset of L8192 (JPT/EAS/ALL): True
+split site 22:43236421 in any panel: False | row sums == samples.tsv weights, min |x_i| >= 1: True
+ClinVar P/LP keys inside any background panel: 0

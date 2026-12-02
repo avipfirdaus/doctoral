@@ -1,0 +1,572 @@
+{
+ "label": "SYNTHETIC_PILOT",
+ "status": "PILOT \u2014 not for results; waits for G-c, G-l, G-m",
+ "params": {
+  "k": 20,
+  "n_cases": 10,
+  "penetrance": 0.85,
+  "seed": 20261201,
+  "sig_salt": "WP1b-pilot-sig-v1",
+  "reserved_R": 64
+ },
+ "runs": {
+  "JPT_L4096": {
+   "npy": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/X_JPT_L4096_SYNTHETIC_PILOT.npy",
+   "labels": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/labels_JPT_L4096_SYNTHETIC_PILOT.tsv",
+   "reserved_cols": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/reserved_cols_JPT_L4096_SYNTHETIC_PILOT.tsv",
+   "shape": [
+    104,
+    4096
+   ],
+   "reserved_filled": 43,
+   "reserved_unused": 21,
+   "signature_loci": [
+    "17669339:T>C (ADA2, 2*)",
+    "17684454:G>A (ADA2, 2*)",
+    "17687997:C>T (ADA2, 2*)",
+    "20030915:C>T (TANGO2, 2*)",
+    "24919586:G>A (UPB1, 2*)",
+    "29107895:A>G (CHEK2, 2*)",
+    "29121229:A>C (CHEK2, 2*)",
+    "37159019:G>A (IFT27, 2*)",
+    "37480815:G>T (TMPRSS6, 2*)",
+    "38134727:G>A (TRIOBP, 2*)",
+    "38516895:C>T (PLA2G6, 2*)",
+    "38528924:C>A (PLA2G6, 2*)",
+    "38541632:C>T (PLA2G6, 2*)",
+    "40754954:G>A (ADSL, 2*)",
+    "43011335:G>A (RNU12, 2*)",
+    "43023623:C>T (CYB5R3, 2*)",
+    "50678643:G>A (TUBGCP6, 2*)",
+    "50967024:C>T (TYMP, 2*)",
+    "51064067:C>T (ARSA, 2*)",
+    "51065272:T>C (ARSA, 2*)"
+   ],
+   "signature_genes": [
+    "ADA2",
+    "ADSL",
+    "ARSA",
+    "CHEK2",
+    "CYB5R3",
+    "IFT27",
+    "PLA2G6",
+    "RNU12",
+    "TANGO2",
+    "TMPRSS6",
+    "TRIOBP",
+    "TUBGCP6",
+    "TYMP",
+    "UPB1"
+   ],
+   "signature_real_alt_carriers_noncase": 0,
+   "cases_tier_index": [
+    12,
+    18,
+    36,
+    58,
+    59,
+    75,
+    81,
+    87,
+    90,
+    94
+   ],
+   "new_bits_planted": 175,
+   "weight_cases": {
+    "min": 65.0,
+    "q25": 69.5,
+    "median": 76.5,
+    "q75": 78.5,
+    "max": 92.0
+   },
+   "weight_noncases": {
+    "min": 36.0,
+    "q25": 53.0,
+    "median": 61.5,
+    "q75": 71.0,
+    "max": 93.0
+   },
+   "J_case_case": {
+    "min": 0.0929,
+    "q25": 0.1111,
+    "median": 0.1203,
+    "q75": 0.1277,
+    "max": 0.1652
+   },
+   "J_case_noncase": {
+    "min": 0.0,
+    "q25": 0.0,
+    "median": 0.0065,
+    "q75": 0.0082,
+    "max": 0.0873
+   },
+   "AUC_casecase_vs_casenoncase": 1.0,
+   "real_sha256_before_after_equal": true
+  },
+  "JPT_L8192": {
+   "npy": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/X_JPT_L8192_SYNTHETIC_PILOT.npy",
+   "labels": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/labels_JPT_L8192_SYNTHETIC_PILOT.tsv",
+   "reserved_cols": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/reserved_cols_JPT_L8192_SYNTHETIC_PILOT.tsv",
+   "shape": [
+    104,
+    8192
+   ],
+   "reserved_filled": 43,
+   "reserved_unused": 21,
+   "signature_loci": [
+    "17669339:T>C (ADA2, 2*)",
+    "17684454:G>A (ADA2, 2*)",
+    "17687997:C>T (ADA2, 2*)",
+    "20030915:C>T (TANGO2, 2*)",
+    "24919586:G>A (UPB1, 2*)",
+    "29107895:A>G (CHEK2, 2*)",
+    "29121229:A>C (CHEK2, 2*)",
+    "37159019:G>A (IFT27, 2*)",
+    "37480815:G>T (TMPRSS6, 2*)",
+    "38134727:G>A (TRIOBP, 2*)",
+    "38516895:C>T (PLA2G6, 2*)",
+    "38528924:C>A (PLA2G6, 2*)",
+    "38541632:C>T (PLA2G6, 2*)",
+    "40754954:G>A (ADSL, 2*)",
+    "43011335:G>A (RNU12, 2*)",
+    "43023623:C>T (CYB5R3, 2*)",
+    "50678643:G>A (TUBGCP6, 2*)",
+    "50967024:C>T (TYMP, 2*)",
+    "51064067:C>T (ARSA, 2*)",
+    "51065272:T>C (ARSA, 2*)"
+   ],
+   "signature_genes": [
+    "ADA2",
+    "ADSL",
+    "ARSA",
+    "CHEK2",
+    "CYB5R3",
+    "IFT27",
+    "PLA2G6",
+    "RNU12",
+    "TANGO2",
+    "TMPRSS6",
+    "TRIOBP",
+    "TUBGCP6",
+    "TYMP",
+    "UPB1"
+   ],
+   "signature_real_alt_carriers_noncase": 0,
+   "cases_tier_index": [
+    4,
+    18,
+    42,
+    49,
+    57,
+    66,
+    73,
+    87,
+    91,
+    103
+   ],
+   "new_bits_planted": 160,
+   "weight_cases": {
+    "min": 110.0,
+    "q25": 118.5,
+    "median": 125.5,
+    "q75": 143.0,
+    "max": 164.0
+   },
+   "weight_noncases": {
+    "min": 76.0,
+    "q25": 110.25,
+    "median": 125.0,
+    "q75": 138.75,
+    "max": 168.0
+   },
+   "J_case_case": {
+    "min": 0.0391,
+    "q25": 0.0511,
+    "median": 0.0569,
+    "q75": 0.0708,
+    "max": 0.1028
+   },
+   "J_case_noncase": {
+    "min": 0.0,
+    "q25": 0.0,
+    "median": 0.0044,
+    "q75": 0.0099,
+    "max": 0.0789
+   },
+   "AUC_casecase_vs_casenoncase": 0.9972,
+   "real_sha256_before_after_equal": true
+  },
+  "EAS_L4096": {
+   "npy": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/X_EAS_L4096_SYNTHETIC_PILOT.npy",
+   "labels": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/labels_EAS_L4096_SYNTHETIC_PILOT.tsv",
+   "reserved_cols": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/reserved_cols_EAS_L4096_SYNTHETIC_PILOT.tsv",
+   "shape": [
+    504,
+    4096
+   ],
+   "reserved_filled": 43,
+   "reserved_unused": 21,
+   "signature_loci": [
+    "17669339:T>C (ADA2, 2*)",
+    "17684454:G>A (ADA2, 2*)",
+    "17687997:C>T (ADA2, 2*)",
+    "20030915:C>T (TANGO2, 2*)",
+    "24919586:G>A (UPB1, 2*)",
+    "29107895:A>G (CHEK2, 2*)",
+    "29121229:A>C (CHEK2, 2*)",
+    "37159019:G>A (IFT27, 2*)",
+    "37480815:G>T (TMPRSS6, 2*)",
+    "38134727:G>A (TRIOBP, 2*)",
+    "38516895:C>T (PLA2G6, 2*)",
+    "38528924:C>A (PLA2G6, 2*)",
+    "38541632:C>T (PLA2G6, 2*)",
+    "40754954:G>A (ADSL, 2*)",
+    "43011335:G>A (RNU12, 2*)",
+    "43023623:C>T (CYB5R3, 2*)",
+    "50678643:G>A (TUBGCP6, 2*)",
+    "50967024:C>T (TYMP, 2*)",
+    "51064067:C>T (ARSA, 2*)",
+    "51065272:T>C (ARSA, 2*)"
+   ],
+   "signature_genes": [
+    "ADA2",
+    "ADSL",
+    "ARSA",
+    "CHEK2",
+    "CYB5R3",
+    "IFT27",
+    "PLA2G6",
+    "RNU12",
+    "TANGO2",
+    "TMPRSS6",
+    "TRIOBP",
+    "TUBGCP6",
+    "TYMP",
+    "UPB1"
+   ],
+   "signature_real_alt_carriers_noncase": 7,
+   "cases_tier_index": [
+    0,
+    79,
+    193,
+    241,
+    244,
+    314,
+    341,
+    401,
+    434,
+    489
+   ],
+   "new_bits_planted": 167,
+   "weight_cases": {
+    "min": 21.0,
+    "q25": 27.75,
+    "median": 31.0,
+    "q75": 34.5,
+    "max": 40.0
+   },
+   "weight_noncases": {
+    "min": 5.0,
+    "q25": 12.0,
+    "median": 15.0,
+    "q75": 19.0,
+    "max": 36.0
+   },
+   "J_case_case": {
+    "min": 0.2167,
+    "q25": 0.2679,
+    "median": 0.2889,
+    "q75": 0.32,
+    "max": 0.4062
+   },
+   "J_case_noncase": {
+    "min": 0.0,
+    "q25": 0.0,
+    "median": 0.0,
+    "q75": 0.0,
+    "max": 0.0714
+   },
+   "AUC_casecase_vs_casenoncase": 1.0,
+   "real_sha256_before_after_equal": true
+  },
+  "EAS_L8192": {
+   "npy": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/X_EAS_L8192_SYNTHETIC_PILOT.npy",
+   "labels": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/labels_EAS_L8192_SYNTHETIC_PILOT.tsv",
+   "reserved_cols": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/reserved_cols_EAS_L8192_SYNTHETIC_PILOT.tsv",
+   "shape": [
+    504,
+    8192
+   ],
+   "reserved_filled": 43,
+   "reserved_unused": 21,
+   "signature_loci": [
+    "17669339:T>C (ADA2, 2*)",
+    "17684454:G>A (ADA2, 2*)",
+    "17687997:C>T (ADA2, 2*)",
+    "20030915:C>T (TANGO2, 2*)",
+    "24919586:G>A (UPB1, 2*)",
+    "29107895:A>G (CHEK2, 2*)",
+    "29121229:A>C (CHEK2, 2*)",
+    "37159019:G>A (IFT27, 2*)",
+    "37480815:G>T (TMPRSS6, 2*)",
+    "38134727:G>A (TRIOBP, 2*)",
+    "38516895:C>T (PLA2G6, 2*)",
+    "38528924:C>A (PLA2G6, 2*)",
+    "38541632:C>T (PLA2G6, 2*)",
+    "40754954:G>A (ADSL, 2*)",
+    "43011335:G>A (RNU12, 2*)",
+    "43023623:C>T (CYB5R3, 2*)",
+    "50678643:G>A (TUBGCP6, 2*)",
+    "50967024:C>T (TYMP, 2*)",
+    "51064067:C>T (ARSA, 2*)",
+    "51065272:T>C (ARSA, 2*)"
+   ],
+   "signature_genes": [
+    "ADA2",
+    "ADSL",
+    "ARSA",
+    "CHEK2",
+    "CYB5R3",
+    "IFT27",
+    "PLA2G6",
+    "RNU12",
+    "TANGO2",
+    "TMPRSS6",
+    "TRIOBP",
+    "TUBGCP6",
+    "TYMP",
+    "UPB1"
+   ],
+   "signature_real_alt_carriers_noncase": 7,
+   "cases_tier_index": [
+    46,
+    55,
+    58,
+    65,
+    142,
+    269,
+    371,
+    376,
+    399,
+    466
+   ],
+   "new_bits_planted": 178,
+   "weight_cases": {
+    "min": 36.0,
+    "q25": 46.25,
+    "median": 54.5,
+    "q75": 58.25,
+    "max": 74.0
+   },
+   "weight_noncases": {
+    "min": 10.0,
+    "q25": 26.0,
+    "median": 31.0,
+    "q75": 37.0,
+    "max": 73.0
+   },
+   "J_case_case": {
+    "min": 0.1176,
+    "q25": 0.1573,
+    "median": 0.1772,
+    "q75": 0.2,
+    "max": 0.2338
+   },
+   "J_case_noncase": {
+    "min": 0.0,
+    "q25": 0.0,
+    "median": 0.0,
+    "q75": 0.0,
+    "max": 0.1477
+   },
+   "AUC_casecase_vs_casenoncase": 1.0,
+   "real_sha256_before_after_equal": true
+  },
+  "ALL_L4096": {
+   "npy": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/X_ALL_L4096_SYNTHETIC_PILOT.npy",
+   "labels": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/labels_ALL_L4096_SYNTHETIC_PILOT.tsv",
+   "reserved_cols": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/reserved_cols_ALL_L4096_SYNTHETIC_PILOT.tsv",
+   "shape": [
+    2478,
+    4096
+   ],
+   "reserved_filled": 43,
+   "reserved_unused": 21,
+   "signature_loci": [
+    "17669339:T>C (ADA2, 2*)",
+    "17684454:G>A (ADA2, 2*)",
+    "17687997:C>T (ADA2, 2*)",
+    "20030915:C>T (TANGO2, 2*)",
+    "24919586:G>A (UPB1, 2*)",
+    "29107895:A>G (CHEK2, 2*)",
+    "29121229:A>C (CHEK2, 2*)",
+    "37159019:G>A (IFT27, 2*)",
+    "37480815:G>T (TMPRSS6, 2*)",
+    "38134727:G>A (TRIOBP, 2*)",
+    "38516895:C>T (PLA2G6, 2*)",
+    "38528924:C>A (PLA2G6, 2*)",
+    "38541632:C>T (PLA2G6, 2*)",
+    "40754954:G>A (ADSL, 2*)",
+    "43011335:G>A (RNU12, 2*)",
+    "43023623:C>T (CYB5R3, 2*)",
+    "50678643:G>A (TUBGCP6, 2*)",
+    "50967024:C>T (TYMP, 2*)",
+    "51064067:C>T (ARSA, 2*)",
+    "51065272:T>C (ARSA, 2*)"
+   ],
+   "signature_genes": [
+    "ADA2",
+    "ADSL",
+    "ARSA",
+    "CHEK2",
+    "CYB5R3",
+    "IFT27",
+    "PLA2G6",
+    "RNU12",
+    "TANGO2",
+    "TMPRSS6",
+    "TRIOBP",
+    "TUBGCP6",
+    "TYMP",
+    "UPB1"
+   ],
+   "signature_real_alt_carriers_noncase": 27,
+   "cases_tier_index": [
+    128,
+    155,
+    237,
+    332,
+    437,
+    797,
+    903,
+    936,
+    1024,
+    1115
+   ],
+   "new_bits_planted": 177,
+   "weight_cases": {
+    "min": 19.0,
+    "q25": 20.25,
+    "median": 24.0,
+    "q75": 27.5,
+    "max": 33.0
+   },
+   "weight_noncases": {
+    "min": 1.0,
+    "q25": 4.0,
+    "median": 6.0,
+    "q75": 11.0,
+    "max": 32.0
+   },
+   "J_case_case": {
+    "min": 0.325,
+    "q25": 0.4138,
+    "median": 0.4571,
+    "q75": 0.5556,
+    "max": 0.6429
+   },
+   "J_case_noncase": {
+    "min": 0.0,
+    "q25": 0.0,
+    "median": 0.0,
+    "q75": 0.0,
+    "max": 0.1042
+   },
+   "AUC_casecase_vs_casenoncase": 1.0,
+   "real_sha256_before_after_equal": true
+  },
+  "ALL_L8192": {
+   "npy": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/X_ALL_L8192_SYNTHETIC_PILOT.npy",
+   "labels": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/labels_ALL_L8192_SYNTHETIC_PILOT.tsv",
+   "reserved_cols": "data/processed/wp1b_spikein_SYNTHETIC_PILOT_2026-12-01/reserved_cols_ALL_L8192_SYNTHETIC_PILOT.tsv",
+   "shape": [
+    2503,
+    8192
+   ],
+   "reserved_filled": 43,
+   "reserved_unused": 21,
+   "signature_loci": [
+    "17669339:T>C (ADA2, 2*)",
+    "17684454:G>A (ADA2, 2*)",
+    "17687997:C>T (ADA2, 2*)",
+    "20030915:C>T (TANGO2, 2*)",
+    "24919586:G>A (UPB1, 2*)",
+    "29107895:A>G (CHEK2, 2*)",
+    "29121229:A>C (CHEK2, 2*)",
+    "37159019:G>A (IFT27, 2*)",
+    "37480815:G>T (TMPRSS6, 2*)",
+    "38134727:G>A (TRIOBP, 2*)",
+    "38516895:C>T (PLA2G6, 2*)",
+    "38528924:C>A (PLA2G6, 2*)",
+    "38541632:C>T (PLA2G6, 2*)",
+    "40754954:G>A (ADSL, 2*)",
+    "43011335:G>A (RNU12, 2*)",
+    "43023623:C>T (CYB5R3, 2*)",
+    "50678643:G>A (TUBGCP6, 2*)",
+    "50967024:C>T (TYMP, 2*)",
+    "51064067:C>T (ARSA, 2*)",
+    "51065272:T>C (ARSA, 2*)"
+   ],
+   "signature_genes": [
+    "ADA2",
+    "ADSL",
+    "ARSA",
+    "CHEK2",
+    "CYB5R3",
+    "IFT27",
+    "PLA2G6",
+    "RNU12",
+    "TANGO2",
+    "TMPRSS6",
+    "TRIOBP",
+    "TUBGCP6",
+    "TYMP",
+    "UPB1"
+   ],
+   "signature_real_alt_carriers_noncase": 28,
+   "cases_tier_index": [
+    22,
+    190,
+    210,
+    236,
+    1056,
+    1214,
+    1379,
+    1620,
+    1723,
+    2359
+   ],
+   "new_bits_planted": 173,
+   "weight_cases": {
+    "min": 23.0,
+    "q25": 25.75,
+    "median": 28.5,
+    "q75": 29.75,
+    "max": 48.0
+   },
+   "weight_noncases": {
+    "min": 1.0,
+    "q25": 8.0,
+    "median": 12.0,
+    "q75": 22.0,
+    "max": 53.0
+   },
+   "J_case_case": {
+    "min": 0.197,
+    "q25": 0.2727,
+    "median": 0.3409,
+    "q75": 0.4211,
+    "max": 0.6
+   },
+   "J_case_noncase": {
+    "min": 0.0,
+    "q25": 0.0,
+    "median": 0.0,
+    "q75": 0.0,
+    "max": 0.12
+   },
+   "AUC_casecase_vs_casenoncase": 1.0,
+   "real_sha256_before_after_equal": true
+  }
+ }
+}
