@@ -127,6 +127,10 @@ Always use these exact verified citations across all manuscripts:
    - Rajagopal Venkatesaramani, Zhiyu Wan, Bradley Malin, and Yevgeniy Vorobeychik, *"Defending Against Membership Inference Attacks on Beacon Services"*, *ACM TOPS*, 26(3), 1–32, 2023 (`doi:10.1145/3603627`).
    - Jean Louis Raisaro et al. (18 penulis; Raisaro, Tramèr, Ji, Bu, Zhao, Carey, …), *"Addressing Beacon re-identification attacks: quantification and mitigation of privacy risks"*, *JAMIA*, 24(4), 799–805, 2017 (`doi:10.1093/jamia/ocw167`).
    - Kana Shimizu, Koji Nuida, Hiromi Arai, Shigeo Mitsunari, et al., *"Privacy-preserving search for chemical compound databases"*, *BMC Bioinformatics*, 16(Suppl 18):S6, 2015 (`doi:10.1186/1471-2105-16-S18-S6`, dicek Crossref 2026-12-01). *(Offset Z_i identik dengan indeks Tversky berambang Def. 1 dengan α = β = 1, θ = a/b; rilis tanda saja; server menghitung ulang |q|; serangan oracle 1 bit setelah kueri "hit" [Thm S1]. Review teks penuh: `literature/notes/paper_review_Shimizu2015_v2_2026-12-01.md`.)*
+   - **Kasus sama (LIT3, 2026-12-02; DOI dicek Crossref; `literature/notes/same_case_search_v1_2026-12-02.md`):**
+     - Jan Pennekamp, Johannes Lohmöller, Niels Pressel, Sandra Geisler, Felix M. Mottaghy, and Klaus Wehrle, *"PatDiscover: Privacy-Preserving Discoverability of Patients"*, *2025 ACSAC Workshops*, pp. 169–184 (`doi:10.1109/ACSACW69556.2025.00022`). *(Paling dekat: penemuan pasien serupa lintas institusi dengan FHE BFV/CKKS di OpenFHE + uji ambang di dalam HE, motivasi penyakit langka; bedanya atribut klinis [bukan genotipe], satu key manager, klien mendekripsi hasil per pasien. §5.4 belum terbaca penuh.)*
+     - Karthik A. Jagadeesh, David J. Wu, Johannes A. Birgmeier, Dan Boneh, and Gill Bejerano, *"Keeping patient phenotypes and genotypes private while seeking disease diagnoses"*, bioRxiv preprint, 2019 (`doi:10.1101/746230`). *(Fenotipe HPO; secret sharing + garbled circuits; skenario klinis paling mirip.)*
+     - Mete Akgün, Ali Burak Ünal, Bekir Ergüner, Nico Pfeifer, and Oliver Kohlbacher, *"Identifying disease-causing mutations with privacy protection"*, *Bioinformatics*, 36(21), 5205–5213, 2020 (`doi:10.1093/bioinformatics/btaa641`). *(MPC per lokus dengan dua proxy; pendahulu PRISM.)*
    - *Catatan audit untuk entri lama:* #4 Namazi — memakai Key Authority + Certified Institution; angka "~3,5 menit / ~180 MB" di SLR tidak ada di paper. #5 Saleem 2025 — F1 70% vs 45% benar; "<30 s" tidak ditemukan; dua langkah bergantian (yang single-stage = Saleem & Sav 2026). #6 Al Aziz — angka m=128 belum terverifikasi (MDPI 403). Label kuartil Scopus (Q1/Q2) di semua dokumen **belum terverifikasi** (perlu scopus.com/sources).
 
 > **Threshold note (2026-11-10):** a/b (1/2, 1/3, 3/4) in test scripts are illustrative only — NOT a clinical standard nor a hospital-agreed definition; no valid reference found. Calibrate tau empirically on real data (ROC of planted same-disease vs background pairs); treat a/b as a query-time parameter and account for Query Budget B per distinct tau. Never write "threshold agreed by hospitals" in manuscripts.
@@ -454,3 +458,21 @@ Always use these exact verified citations across all manuscripts:
 - **Belum selesai:** G-c/G-l/G-m (desain spike-in); tiga pertanyaan WP1b (R = 64, `drop_any_shared`, Guard 1 di kolom latar); |q| di WP4b dikirim
   klinisi atau dijumlah RS; tanggapan Sensei; B35 (profil AppArmor bwrap); PMC5558784 di slr_expansion_v2; lit2 v2 masih merujuk v5; revisi §3C menunggu G-x.
 
+### 2026-12-02
+- **Bahan rapat Sensei (12.00 JST):** `presentations/paper_review/` berisi 3 deck — formal `Paper_Review_Shimizu_PRISM_v1_2026-12-02.pptx`
+  (REV21 TERIMA DENGAN REVISI, tambalan diterapkan, belum dicek ulang), bahasa bayi `Paper_Review_Shimizu_PRISM_Bahasa_Bayi_v1_2026-12-02.pptx`
+  (31 slide), dan `Paper_Review_PRISM_v2_2026-12-02.pptx` (20 slide, hanya PRISM). Generator di `presentations/generators/build_paper_review_*.js`;
+  naskah + Penjelasan di `presentations/notes/`. Gambar `figures/PhD_Research_Positioning_Shimizu_PRISM_v1_2026-12-02.{png,svg}` dan
+  `figures/Two_Layer_Security_Architecture_v1_2026-12-02.{png,svg}` (generator `scripts/figures/generate_positioning_architecture_v1.py`).
+- **Aturan deck untuk Sensei:** tanpa pembahasan venue; ditulis dari sudut pandang @avip (slide, notes, metadata tanpa nama alat/agen, nomor REV,
+  C1/J1; author = avip). Deck PRISM v2 tidak memuat kata "bayi" maupun "bahasa sederhana".
+- **Kalimat baku:** riset = mencari "pasien penyakit langka yang mirip secara genetik (berbagi varian langka) di banyak rumah sakit".
+  Posisi terhadap PRISM: domain sama (penyakit langka) dan alat sama; PRISM menyaring varian, @avip mencari pasien; kontribusi = model ancaman,
+  bukti, evaluasi serangan–pertahanan, bukan primitif baru.
+- **LIT3 pencarian kasus sama** (`literature/notes/same_case_search_v1_2026-12-02.md`, 24 paper baru; belum direview independen): PatDiscover 2025,
+  Jagadeesh 2019, Akgün 2020 ditambahkan ke §4 #10. **Jangan klaim "pertama"** untuk: penemuan pasien serupa lintas institusi dengan FHE, uji ambang
+  BFV OpenFHE untuk pencocokan pasien, cohort discovery penyakit langka yang privat, MPC lintas situs untuk penyakit langka. Yang belum ditemukan hanya
+  kombinasinya (tulis "belum ditemukan", bukan "pertama"). PatDiscover dan Jagadeesh 2019 wajib dikutip di related work C1 dan J1.
+- **Belum selesai:** review independen kedua gambar, deck bahasa bayi, deck PRISM v2, cek ulang tambalan REV21, review LIT3; baca teks penuh Zhao dkk. 2019
+  dan PatDiscover §5.4; pencarian sumber Jepang (IRUD/MGeND); form Q38 setelah rapat Sensei (G-c/G-l/G-m spike-in PLA2G6 k = 4 / ARSA k = 5,
+  pertanyaan WP1b, |q| di WP4b).
