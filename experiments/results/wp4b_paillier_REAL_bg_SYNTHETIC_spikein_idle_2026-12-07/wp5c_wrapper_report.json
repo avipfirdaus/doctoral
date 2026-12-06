@@ -1,0 +1,21 @@
+{
+ "task": "WP5c",
+ "wrapper": "experiments/scripts/wp5c_paillier_idle_wrapper_v1.py",
+ "wrapper_sha256": "5feb5cac45fa8b9fa2e0921566923cf054594247da9e56bb51c7823cd3213bf3",
+ "target": "experiments/scripts/wp4b_paillier_report_v2.py",
+ "target_sha256": "3561d90984296497d01196d483d9549675cb6c2ba8ffdc4e2724540456d14fc3",
+ "constants_before": {
+  "BFV_TRANSCRIPT": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/process_log/09_wp4_run_v4.txt"
+ },
+ "constants_after": {
+  "BFV_TRANSCRIPT": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/process_log/02_wp4_run_v4_idle.txt"
+ },
+ "note_override": "Two runs back to back in one session on 2026-12-07 (BFV 01:11-01:45 JST, Paillier 01:46-05:11 JST) on the same shared desktop with no other benchmark running; governor powersave (frequency not fixed), 1 thread each. Swap in use stayed at 1.36 GiB of idle pages with no swap traffic (vmstat si/so = 0 in 239 of 240 one-minute samples; one BFV sample si = 8 KiB/s), MemAvailable >= 19.5 GiB; the 1-min load includes the benchmark itself (about 1.0) and other desktop sessions (process_log/machine_samples_during_*.tsv).",
+ "target_argv": [
+  "--v1-json",
+  "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v1_2026-12-07.json"
+ ],
+ "started": "2026-12-07T05:11:40+0900",
+ "ended": "2026-12-07T05:11:43+0900",
+ "target_return": 0
+}

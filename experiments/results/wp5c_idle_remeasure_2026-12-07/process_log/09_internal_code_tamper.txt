@@ -1,0 +1,13 @@
+# 2026-12-07 05:14:37 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 experiments/scripts/wp5c_internal_code_tamper_v1.py
+# shell: bash -o pipefail
+stopped: CHECK FAILED: internal project code(s) ['WP4'] in manuscript text: tamper
+stopped: CHECK FAILED: internal project code(s) ['REV2'] in manuscript text: tamper
+stopped: CHECK FAILED: internal project code(s) ['PATCH2'] in manuscript text: tamper
+stopped: CHECK FAILED: internal project code(s) ['LEAK1'] in manuscript text: tamper
+stopped: CHECK FAILED: internal project code(s) ['C1'] in manuscript text: tamper
+stopped: CHECK FAILED: internal project code(s) ['WP1'] in manuscript text: tamper
+passed clean: single-key BFV
+passed clean: Fig. 1
+passed clean: Table 3
+18 / 9 + 9 checks as expected

@@ -556,3 +556,13 @@ Always use these exact verified citations across all manuscripts:
   - Gambar naskah tanpa Author di metadata (double-blind); tanggal PDF dikunci lewat metadata (cairo mengabaikan `SOURCE_DATE_EPOCH`).
   - CSV timing BFV wajib sama dengan JSON-nya (kecuali `--bfv-timing-other-run`); kalimat kondisi mesin dibaca dari JSON input.
   - `.tex` belum pernah dikompilasi (tidak ada TeX di mesin Linux); butuh `booktabs`, `amssymb`, `stmaryrd`.
+- **WP5c ukur ulang latensi idle (REV30 TERIMA, `internal_review/reviews/review_WP5c_idle_remeasure_v1_2026-12-07.md`):** BFV v4 dan Paillier diukur ulang
+  dalam satu sesi (01.11–05.11 JST, 7 Des) dengan skrip kanonik tanpa perubahan logika; hasil `experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/`,
+  `experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/`, laporan `experiments/results/wp5c_idle_remeasure_2026-12-07/`.
+  - Kondisi: tanpa swapping aktif, RAM tersedia ≥ 19,6 GiB, governor powersave, swap lama 1,36 GiB menganggur (desktop bersama; tulis apa adanya di naskah).
+  - Selisih dengan run 6 Des: median 0,35%, semua operasi utama dalam ±1%; mismatch 0 (kedua verifier PASS).
+  - **Angka final C1** dari `experiments/results/c1_tables_v3_2026-12-07/` dan `figures/C1_*_v3_2026-12-07.*` (generator `scripts/figures/generate_c1_{tables,figures}_v3.py`);
+    contoh ALL L = 8192: BFV online 59,78 s; Paillier total 291,5 s. v2 di `_archive/`.
+  - Kriteria idle: tanpa swapping aktif (si/so ≈ 0), swap tidak penuh, MemAvailable ≥ 8 GiB, tanpa major page fault, CPU/wall ≥ 99%.
+  - Teks naskah/tabel bebas kode internal (WP/REV/PATCH/LEAK1/C1); dicek oleh generator v3.
+  - Temuan minor REV30 (m1–m5, "Paillier (T3)" → "Table 3", docstring v3 masih menyebut `_v2`) digabung ke revisi setelah WP6.

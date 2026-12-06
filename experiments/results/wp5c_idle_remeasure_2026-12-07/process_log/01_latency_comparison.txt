@@ -1,0 +1,4 @@
+# 2026-12-07 05:12:26 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 -I experiments/scripts/wp5c_compare_idle_vs_2026-12-06_v1.py --out-dir experiments/results/wp5c_idle_remeasure_2026-12-07
+# shell: bash -o pipefail
+402 rows; |Δ mean| max 11.76 %, median 0.35 %; wrote experiments/results/wp5c_idle_remeasure_2026-12-07/wp5c_latency_comparison_v1_2026-12-07.csv/.md

@@ -1,0 +1,53 @@
+# 2026-12-07 05:11:47 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 -I experiments/scripts/wp4b_paillier_raw_verify_v2.py experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json
+# shell: bash -o pipefail
+PASS  sha256 raw_timing equals JSON  762c58d4b676cfe1
+PASS  sha256 raw_pairs equals JSON  b9ec4fde4cb88d16
+PASS  sha256 raw_synthetic equals JSON  a0935b4d95b6d16a
+PASS  inputs SHA-256 now == JSON before == JSON after  25 files
+PASS  raw_pairs row count equals JSON  264880
+PASS  raw_pairs Z_plain_recomputed: 0  0
+PASS  raw_pairs union_recomputed: 0  0
+PASS  raw_pairs Z_paillier_vs_plain: 0  0
+PASS  raw_pairs bit_paillier_vs_Z: 0  0
+PASS  raw_pairs bit_paillier_vs_fraction: 0  0
+PASS  raw_pairs bit_plain_fraction_column: 0  0
+PASS  raw_pairs tau_in_config_list: 0  0
+PASS  raw_pairs rerandomised_iff_primary: 0  0
+PASS  raw_pairs is_primary_column: 0  0
+PASS  raw_pairs pair_without_bfv_row: 0  0
+PASS  raw_pairs bfv_query_record_differs: 0  0
+PASS  raw_pairs bfv_Z_differs: 0  0
+PASS  raw_pairs bfv_bit_differs: 0  0
+PASS  raw_pairs bfv_columns_differ: 0  0
+PASS  raw_pairs pair_tau_duplicate: 0  0
+PASS  every evaluated pair carries every tau of its tier x L  31110 pairs
+PASS  every BFV v4 row in scope matched exactly once  292440/292440
+PASS  rows and Paillier TP/FP/FN/TN per tier x L x tau equal JSON
+PASS  raw_pairs inter, |q|, |x_i| equal the input .npy matrices (every row)  264880 rows
+PASS  raw_timing row count equals JSON  686824
+PASS  timing summaries recomputed from raw equal JSON (warm-up excluded)  90 series; []
+PASS  per pair: eval = inner + affine; online = eval + rerand online  31110 pairs
+PASS  per query: RS total = norm sum + gcd + invert + pow a  60 queries
+PASS  one eval sample per evaluated pair
+PASS  one query-encryption sample per query
+PASS  per-query online/offline formula recomputed from JSON medians
+PASS  raw_synthetic: every control ok, edge Z recomputed  23 rows
+PASS  keygen_ms summary recomputed from raw rows without tier  n = 5
+PASS  micro-benchmark r^N standard / CRT summaries recomputed from raw  n = 200 / 200
+PASS  per query: clinician encryption total = offline r^N + online  60 queries
+PASS  raw_pairs is_positive_SYNTHETIC and pair_index equal the pairs TSV  264880 rows, 0 bad
+PASS  every per_query field recomputed (7 Paillier fields + BFV v4 values against the v4 JSON)  132 values; []
+PASS  BFV v4 per-pair timing and sizes copied unchanged from the v4 JSON
+PASS  source v1 JSON sha256 equals v2 record  experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v1_2026-12-07.json
+PASS  v2 JSON equals the v1 JSON except version, scope and v2_report  []
+PASS  render script sha256 equals the file now
+PASS  inputs at render == inputs before the run
+PASS  v2 per-query numbers (N x median, N x mean, incl./excl. decrypt, traffic) and measured scans recomputed  234 values; []
+PASS  re-randomisation counts recomputed from raw_pairs  {('1', '1'): 31110, ('0', '0'): 233770, ('1', '0'): 0, ('0', '1'): 0}
+PASS  large-a costs recomputed from raw  ['rs_affine_Z_other_tau_ms@516/1547', 'rs_norm_pow_a_other_tau_ms@516/1547']
+PASS  attack control rows (m3) recomputed; both present with ok = 1
+PASS  machine comparison (M1) values equal the two JSONs  []
+PASS  v2 report MD exists and shows every N x mean online value  wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.md; missing []
+
+VERIFY PASS

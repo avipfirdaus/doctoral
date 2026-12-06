@@ -1,0 +1,25 @@
+# 2026-12-07 01:11:10 JST  ·  cwd: <repo root>  ·  exit code 0
+$ uptime; free -m; swapon --show; vmstat 2 4; sort /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor | uniq -c; top -bn1 -o %CPU | sed -n '7,15p'
+# shell: bash -o pipefail
+ 01:11:10 up 19 days, 13:29, 12 users,  load average: 0.93, 0.82, 0.83
+               total        used        free      shared  buff/cache   available
+Mem:           31961       11395       13214         686        8514       20566
+Swap:           8191        1391        6800
+NAME      TYPE SIZE USED PRIO
+/swap.img file   8G 1.4G   -1
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 1  0 1424660 13531640 325428 8393736    0    8   165  1348 6677   54 13  5 83  0  0  0
+ 0  0 1424660 13539864 325460 8393764    0    0     0  2108 7939 9577 13  2 85  0  0  0
+ 0  0 1424660 13539108 325460 8393772    0    0     0     4 7160 10039 13  2 85  0  0  0
+ 0  0 1424660 13537092 325460 8393780    0    0     0    80 7010 8342 12  1 87  0  0  0
+      6 powersave
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+4098928 vipkas    20   0 4916888 701084 108460 R  63.6   2.1     66,16 ghostex+
+2730623 vipkas    20   0 2975848 386664 146928 S  18.2   1.2   0:06.61 agy
+   4010 vipkas    20   0  212264  78360  35616 S   9.1   0.2     41,26 gxserver
+2646589 vipkas    20   0   38876  36196   2372 S   9.1   0.1   1:39.56 zmx
+2733054 vipkas    20   0   14520   5672   3504 R   9.1   0.0   0:00.01 top
+      1 root      20   0   23776  14396   9156 S   0.0   0.0  23:47.49 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.74 kthreadd
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+

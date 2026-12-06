@@ -1,0 +1,27 @@
+{
+ "task": "WP5c",
+ "wrapper": "experiments/scripts/wp5c_paillier_idle_wrapper_v1.py",
+ "wrapper_sha256": "5feb5cac45fa8b9fa2e0921566923cf054594247da9e56bb51c7823cd3213bf3",
+ "target": "experiments/scripts/wp4b_paillier_final.py",
+ "target_sha256": "2d7f6018bfc14d9e5937811d0af985867424d01d393ea28328014e54e9f1fae5",
+ "constants_before": {
+  "BFV_V4_JSON": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-06.json"
+ },
+ "constants_after": {
+  "BFV_V4_JSON": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json"
+ },
+ "note_override": null,
+ "target_argv": [
+  "--data-label",
+  "SYNTHETIC_spikein_REAL_bg",
+  "--tiers",
+  "JPT",
+  "EAS",
+  "ALL",
+  "--out-dir",
+  "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07"
+ ],
+ "started": "2026-12-07T01:46:42+0900",
+ "ended": "2026-12-07T05:11:16+0900",
+ "target_return": 0
+}
