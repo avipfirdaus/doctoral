@@ -536,3 +536,12 @@ Always use these exact verified citations across all manuscripts:
   - Aman dikutip: c_i dan |q| bocor 100% (1.500/1.500); alel q_j = 1 terbukti di DB 1 RS: JPT 0%, EAS 0–1,4%, ALL 57,5–76,7%. Inferensi LD belum diukur, jadi angka ini
     batas bawah. Bukan klaim serangan baru; ditulis sebagai keterbatasan C1 yang ditutup di J1.
   - Angka SYNTHETIC reviewer lama (EAS 53–62%) tidak boleh dikutip sebagai hasil 1000G.
+- **Keputusan form Q50–Q53 (WP5, draf C1):** naskah kerja C1 = **naskah induk 6 halaman** (versi 2 halaman diturunkan bila venue akhirnya ICCE-TW;
+  tidak boleh submit ganda); venue final menunggu Sensei; latensi BFV + Paillier diukur ulang dalam satu sesi di mesin sepi (tanpa beban paralel/swap,
+  governor tidak wajib diubah) **tanpa memblokir WP5a/WP5b**, lalu generator dijalankan ulang; WP5a dimulai. F3/T3 memakai satu basis **N × mean**.
+  Rencana: `research_management/reports/C1_WP5_plan_v1_2026-12-06.md`; brief `research_management/task_specs/WP5a_C1_figures_tables.md`.
+  Izin memasang `matplotlib` di venv terisolasi `~/.venvs/doctoral-figures`.
+- **CFP COMPSAC 2027 (dicek di `ieeecompsac.computer.org/2027/`, 2026-12-06):** Tokyo 13–16 Jul 2027; full paper due 31 Jan 2027 (tenggat short paper
+  tidak disebut terpisah); notifikasi **7 Apr 2027** (melewati target notifikasi ≤ akhir Mar); camera-ready 1 Jun; full 10 hlm, **short 6 hlm**
+  (termasuk gambar & referensi), letter; simposium **SEPT** (Security, Privacy & Trust in Computing) ada; review **double-blind**; submit ganda dilarang;
+  konten buatan AI wajib diungkap di acknowledgments; IEEE Xplore hanya tersirat (teks open access).
