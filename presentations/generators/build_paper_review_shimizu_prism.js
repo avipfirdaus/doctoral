@@ -1,4 +1,6 @@
-// Builds presentations/paper_review/Paper_Review_Shimizu_PRISM_v1_2026-12-02.pptx
+// Builds presentations/paper_review/Paper_Review_Shimizu_PRISM_v2_2026-12-04.pptx
+// v2 (2026-12-04): review minor fixes (slide 2 Shimizu release qualified; slide 19 labels Stage 1 / planned; speaker script v2;
+//   library name removed from the metadata of embedded chart workbooks).
 // Paper review deck: Shimizu et al. 2015 (BMC Bioinformatics) and PRISM (Akkaya et al., Bioinformatics 2025),
 // presented from the reader's point of view. Full version: 22 slides (title, 20 content slides, references appendix). Speaker notes are read from the speaker script .md.
 // Brief: research_management/task_specs/PRV2_paper_review_deck.md
@@ -17,13 +19,14 @@ require("module").Module._initPaths();
 const pptxgen = require("pptxgenjs");
 
 const ROOT = path.join(__dirname, "..", "..");
-const OUT = process.env.DECK_OUT || path.join(ROOT, "presentations", "paper_review", "Paper_Review_Shimizu_PRISM_v1_2026-12-02.pptx");
+const OUT = process.env.DECK_OUT || path.join(ROOT, "presentations", "paper_review", "Paper_Review_Shimizu_PRISM_v2_2026-12-04.pptx");
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 
 const THEME_JS = process.env.PPTX_THEME_JS || path.join(os.homedir(), ".claude", "skills", "synced",
   "2e932cb3-d906-47d3-9a05-87ec0253307b_636ac387-3e13-402a-bd8d-8e453e1b3935", "pptx", "scripts", "apply_theme.js");
 if (!fs.existsSync(THEME_JS)) { console.error("Theme helper not found: " + THEME_JS); process.exit(1); }
 const { applyTheme } = require(THEME_JS);
+const { scrubEmbeddedMetadata } = require(path.join(__dirname, "scrub_embedded_metadata.js"));
 
 const THEME = { name: "VCF Academic", headFontFace: "Cambria", bodyFontFace: "Calibri",
   colors: { dk1:"1A2238", lt1:"FFFFFF", dk2:"0C447C", lt2:"F3F5F9", accent1:"0C447C", accent2:"4F7F2A",
@@ -50,7 +53,7 @@ pres.defineSlideMaster({ title: "CONTENT", background: { color: "FFFFFF" },
   slideNumber: { x: 12.2, y: 7.05, w: 0.53, h: 0.3, fontSize: 10, color: GRAY, fontFace: "Calibri", align: "right" } });
 
 // Speaker notes = the full per-slide text of the speaker script (one source of truth, Indonesian).
-const NASKAH = path.join(ROOT, "presentations", "notes", "Naskah_Paper_Review_Shimizu_PRISM_v1_2026-12-02.md");
+const NASKAH = path.join(ROOT, "presentations", "notes", "Naskah_Paper_Review_Shimizu_PRISM_v2_2026-12-04.md");
 const NOTES = (() => {
   const t = fs.readFileSync(NASKAH, "utf8");
   const qa = (t.split(/^## Jawaban siap pakai.*$/m)[1] || "").split(/\n---\n/)[0].trim();
@@ -142,7 +145,7 @@ const PR = "literature/notes/paper_review_PRISM_Akkaya2025_v2_2026-12-01.md";
   txt(s, "Paper review: two papers that bound my research", { x: 0.9, y: 1.6, w: 11.6, h: 1.3, fontFace: "Cambria", fontSize: 40, bold: true, color: "FFFFFF" });
   txt(s, "Shimizu et al. 2015 (BMC Bioinformatics) · Akkaya, Erdoğmuş & Akgün 2025, PRISM (Bioinformatics)\nWhat I read, what I found, and what it means for my rare-disease research:\nfinding genetically similar patients (shared rare variants) across many hospitals, under encryption", { x: 0.9, y: 3.0, w: 11.4, h: 1.2, fontSize: 19, color: "CADCFC" });
   s.addShape(pres.shapes.LINE, { x: 0.9, y: 4.45, w: 2.0, h: 0, line: { color: "CADCFC", width: 1.5 } });
-  txt(s, "Vipkas Al Hadid Firdaus\nGraduate School of Environmental, Life, Natural Science and Technology, Okayama University\n2 December 2026 (v1)", { x: 0.9, y: 4.7, w: 11, h: 1.3, fontSize: 15, color: "FFFFFF" });
+  txt(s, "Vipkas Al Hadid Firdaus\nGraduate School of Environmental, Life, Natural Science and Technology, Okayama University\n4 December 2026 (v2)", { x: 0.9, y: 4.7, w: 11, h: 1.3, fontSize: 15, color: "FFFFFF" });
   addNotesFor(s);
 }
 
@@ -158,7 +161,7 @@ const PR = "literature/notes/paper_review_PRISM_Akkaya2025_v2_2026-12-01.md";
   bcard(s, 6.78, 1.35, 5.95, 3.6, "Shimizu et al. 2015 — closest in technique", [
     "Private similarity search on chemical compound databases.",
     "Same division-free threshold formula as my Z_i (thresholded Tversky index).",
-    "Releases only the threshold outcome, not the score; server recomputes |q|; rejects non-binary queries.",
+    "Targets threshold-only release (via heuristic dummies); server recomputes |q|; rejects non-binary queries.",
     "Already names SNP-pattern search as an application.",
   ], BLUE, { bs: 15, gap: 9 });
   card(s, 0.6, 5.15, 12.13, 1.35, "My question while reading",
@@ -594,10 +597,10 @@ const PR = "literature/notes/paper_review_PRISM_Akkaya2025_v2_2026-12-01.md";
     [a("Function"), d("Rare disease: filters each variant locus separately; test “= 0”"), d("Rare disease as well: finds patients who are genetically similar (share rare variants) — one patient vs many patients over many loci; threshold test Z_i ≥ 0")],
     [a("Who asks about whose data"), d("A researcher analyses their own family trio or affected / unaffected cohort, pooled from the institutions"), d("A clinician queries other hospitals’ rare-disease patient databases")],
     [a("Output"), d("Plaintext to the researcher; protected by governance only"), d("1 bit; in Stage 2 no party sees the score (planned)")],
-    [a("Attacker on the output"), d("The querying researcher is not modelled as an attacker (membership inference out of scope); the cloud is honest-but-curious, < t members collude"), d("A clinician asking repeatedly (probe / padding queries, Beacon-style LD reconstruction) and the key-holding hospital")],
-    [a("Defence"), d("Approved cohorts and query review (no single-variant / single-gene queries); no technical limit on queries"), d("Query policy (w_min, τ_min, binary check, server recomputes |q|, budget B), noise flooding, dishonest-majority MPC — each piece already published")],
+    [a("Attacker on the output"), d("The querying researcher is not modelled as an attacker (membership inference out of scope); the cloud is honest-but-curious, < t members collude"), d("A clinician asking repeatedly (probe / padding queries, Beacon-style LD reconstruction) and the key-holding hospital (Stage 1)")],
+    [a("Defence"), d("Approved cohorts and query review (no single-variant / single-gene queries); no technical limit on queries"), d("Planned: query policy (w_min, τ_min, binary check, |q| recomputed by server, budget B), noise flooding, dishonest-majority MPC — each piece published")],
     [a("Proof"), d("None"), d("Planned: ideal functionality F_SPQ + simulation proof sketch (not done)", { color: GRAY })],
-  ], { x: 0.6, y: 1.4, w: 12.13, colW: [2.2, 4.7, 5.23], rowH: [0.36, 0.55, 0.6, 0.42, 0.7, 0.7, 0.42] });
+  ], { x: 0.6, y: 1.4, w: 12.13, colW: [2.2, 4.45, 5.48], rowH: [0.36, 0.55, 0.6, 0.42, 0.7, 0.7, 0.42] });
   card(s, 0.6, 5.3, 7.25, 1.3, "Key sentence",
     "Same domain (rare disease) and same cryptographic tools as PRISM; PRISM filters variants, I search for patients. My problem is finding rare-disease patients who are genetically similar (share rare variants) across many hospitals, so the main threat is leakage from repeated answers. My contribution is the threat model, proof and attack–defence evaluation for that problem, not a new primitive.", BLUE, { bs: 11, hs: 12.5 });
   card(s, 8.03, 5.3, 4.7, 1.3, "Honest notes",
@@ -663,5 +666,6 @@ const PR = "literature/notes/paper_review_PRISM_Akkaya2025_v2_2026-12-01.md";
 (async () => {
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
+  await scrubEmbeddedMetadata(OUT, "avip");
   console.log("ok", OUT);
 })();

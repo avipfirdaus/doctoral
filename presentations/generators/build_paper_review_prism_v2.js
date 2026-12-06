@@ -1,11 +1,14 @@
-// Builds presentations/paper_review/Paper_Review_PRISM_v2_2026-12-02.pptx
+// Builds presentations/paper_review/Paper_Review_PRISM_v3_2026-12-04.pptx
+// v3 (2026-12-04): review fixes (noise flooding sized for Q = B(N+1+k); download time; de novo data size; exact numbers without "≈";
+//   Shimizu releases a count via heuristic dummies; review section numbers; Akgün dates; Z_i formula; labels Stage 1 / RENCANA;
+//   figures v2; title and footer without version number).
 // Paper review deck, version 2: PRISM only (Akkaya, Erdoğmuş & Akgün 2025), in simple Indonesian, plus the comparison with my research
 // and the two figures. Shimizu 2015 appears only briefly (figure, "not claimed" list, references).
 // Brief: research_management/task_specs/PRV4_paper_review_PRISM_only_v2.md
 // Based on the plain-language v1 deck generator of 2026-12-02 (that deck and the formal deck are not touched).
 // Content source (only): literature/notes/paper_review_PRISM_Akkaya2025_v2_2026-12-01.md, the plain-language explanation notes
 //   in presentations/notes/ (2026-12-02), and the research plan (CLAUDE.md §3-§4, §7).
-// Embeds figures/PhD_Research_Positioning_Shimizu_PRISM_v1_2026-12-02.png and figures/Two_Layer_Security_Architecture_v1_2026-12-02.png
+// Embeds figures/PhD_Research_Positioning_Shimizu_PRISM_v2_2026-12-04.png and figures/Two_Layer_Security_Architecture_v2_2026-12-04.png
 // (aspect ratio kept). Numbers read from a figure carry "≈"; unbuilt parts of the research carry "RENCANA".
 // Setup once:  cd presentations/generators && npm install
 // Run:         node presentations/generators/build_paper_review_prism_v2.js
@@ -18,9 +21,9 @@ require("module").Module._initPaths();
 const pptxgen = require("pptxgenjs");
 
 const ROOT = path.join(__dirname, "..", "..");
-const OUT = process.env.DECK_OUT || path.join(ROOT, "presentations", "paper_review", "Paper_Review_PRISM_v2_2026-12-02.pptx");
-const FIG_POS = path.join(ROOT, "figures", "PhD_Research_Positioning_Shimizu_PRISM_v1_2026-12-02.png");
-const FIG_ARCH = path.join(ROOT, "figures", "Two_Layer_Security_Architecture_v1_2026-12-02.png");
+const OUT = process.env.DECK_OUT || path.join(ROOT, "presentations", "paper_review", "Paper_Review_PRISM_v3_2026-12-04.pptx");
+const FIG_POS = path.join(ROOT, "figures", "PhD_Research_Positioning_Shimizu_PRISM_v2_2026-12-04.png");
+const FIG_ARCH = path.join(ROOT, "figures", "Two_Layer_Security_Architecture_v2_2026-12-04.png");
 for (const f of [FIG_POS, FIG_ARCH]) if (!fs.existsSync(f)) { console.error("Figure not found: " + f); process.exit(1); }
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 
@@ -28,6 +31,7 @@ const THEME_JS = process.env.PPTX_THEME_JS || path.join(os.homedir(), ".claude",
   "2e932cb3-d906-47d3-9a05-87ec0253307b_636ac387-3e13-402a-bd8d-8e453e1b3935", "pptx", "scripts", "apply_theme.js");
 if (!fs.existsSync(THEME_JS)) { console.error("Theme helper not found: " + THEME_JS); process.exit(1); }
 const { applyTheme } = require(THEME_JS);
+const { scrubEmbeddedMetadata } = require(path.join(__dirname, "scrub_embedded_metadata.js"));
 
 const THEME = { name: "VCF Academic", headFontFace: "Cambria", bodyFontFace: "Calibri",
   colors: { dk1:"1A2238", lt1:"FFFFFF", dk2:"0C447C", lt2:"F3F5F9", accent1:"0C447C", accent2:"4F7F2A",
@@ -36,7 +40,7 @@ const THEME = { name: "VCF Academic", headFontFace: "Cambria", bodyFontFace: "Ca
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";
 pres.theme = { headFontFace: "Cambria", bodyFontFace: "Calibri" };
-pres.title = "Paper review PRISM 2025 (v2)";
+pres.title = "Paper review PRISM 2025";
 pres.author = "avip";
 pres.company = "";
 pres.subject = "Paper review";
@@ -48,7 +52,7 @@ pres.defineSlideMaster({ title: "TITLE", background: { color: BLUE } });
 pres.defineSlideMaster({ title: "CONTENT", background: { color: "FFFFFF" },
   objects: [
     { line: { x: 0.6, y: 7.0, w: 12.13, h: 0, line: { color: LINE, width: 0.75 } } },
-    { text: { text: "Paper review PRISM 2025 (v2)  |  “≈” = dibaca dari grafik  ·  RENCANA = belum dikerjakan", options: { x: 0.6, y: 7.05, w: 11, h: 0.3, fontSize: 10, color: GRAY, fontFace: "Calibri", margin: 0, isTextBox: true } } },
+    { text: { text: "Paper review PRISM 2025  |  “≈” = dibaca dari grafik  ·  RENCANA = belum dikerjakan", options: { x: 0.6, y: 7.05, w: 11, h: 0.3, fontSize: 10, color: GRAY, fontFace: "Calibri", margin: 0, isTextBox: true } } },
     { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.3, w: 10.0, h: 0.9, fontFace: "Cambria", fontSize: 24, bold: true, color: BLUE, valign: "middle", align: "left", margin: 0 }, text: "" } },
   ],
   slideNumber: { x: 12.2, y: 7.05, w: 0.53, h: 0.3, fontSize: 10, color: GRAY, fontFace: "Calibri", align: "right" } });
@@ -135,7 +139,7 @@ function figure(s, file) {
 
 const SH = "review Shimizu v2 (literature/notes/paper_review_Shimizu2015_v2_2026-12-01.md)";
 const PR = "review PRISM v2 (literature/notes/paper_review_PRISM_Akkaya2025_v2_2026-12-01.md)";
-const BB = "catatan penjelasan v1 (presentations/notes, 2026-12-02)";
+const BB = "catatan penjelasan v2 (presentations/notes, 2026-12-04)";
 const PLAN = "catatan rencana riset §3, §7 (2026-11-12, 2026-11-27, 2026-12-01)";
 const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbagi varian langka) di banyak rumah sakit";
 
@@ -146,7 +150,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
   txt(s, "Paper review: PRISM (2025)", { x: 0.9, y: 1.4, w: 11.6, h: 1.0, fontFace: "Cambria", fontSize: 40, bold: true, color: "FFFFFF" });
   txt(s, "Akkaya, Erdoğmuş & Akgün 2025, “PRISM: privacy-preserving rare disease analysis using fully homomorphic encryption” (Bioinformatics)\nApa isinya, apa temuan saya, dan apa artinya untuk riset saya:\n" + MYGOAL + ", dengan data tetap terenkripsi", { x: 0.9, y: 2.55, w: 11.6, h: 1.7, fontSize: 19, color: "CADCFC" });
   s.addShape(pres.shapes.LINE, { x: 0.9, y: 4.45, w: 2.0, h: 0, line: { color: "CADCFC", width: 1.5 } });
-  txt(s, "Vipkas Al Hadid Firdaus\nGraduate School of Environmental, Life, Natural Science and Technology, Okayama University\n2 Desember 2026 (v2)", { x: 0.9, y: 4.7, w: 11, h: 1.3, fontSize: 15, color: "FFFFFF" });
+  txt(s, "Vipkas Al Hadid Firdaus\nGraduate School of Environmental, Life, Natural Science and Technology, Okayama University\n4 Desember 2026", { x: 0.9, y: 4.7, w: 11, h: 1.3, fontSize: 15, color: "FFFFFF" });
   addNotes(s, "Judul", { u: [
     "Selamat siang, Sensei.",
     "Hari ini saya membahas satu paper: PRISM, dari Akkaya, Erdoğmuş, dan Akgün, 2025.",
@@ -166,7 +170,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
     "Jadi bedanya: PRISM menyaring varian, saya mencari pasien.",
     "Alat kami sama: BFV di OpenFHE, dengan kunci yang dibagi ke beberapa institusi. Jadi alat itu bukan kebaruan saya.",
     "Celah yang tersisa ada di keamanan sisi jawaban: apa yang bocor bila orang bertanya berulang-ulang.",
-  ], r: "kata “celah” di sini artinya belum saya temukan di literatur yang saya baca; pencarian terarah belum selesai." });
+  ], r: "kata “celah” di sini artinya belum saya temukan di literatur yang saya baca. Pencarian kasus sama menemukan PatDiscover 2025 dan Jagadeesh dkk. 2019; keduanya mencocokkan atribut klinis atau fenotipe, bukan varian langka, dan keduanya saya kutip." });
   tags(s, ["DARI PAPER", "ANALISIS SAYA"]);
   card(s, 0.6, 1.35, 3.95, 3.2, "PRISM 2025",
     "Penyakit langka.\nMenyaring varian di trio keluarga atau kohort sakit / tidak sakit.\nBFV di OpenFHE, kunci dibagi ke panitia.", TEAL);
@@ -267,7 +271,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
   ], r: "BFV berbasis kisi (RLWE); setiap kotak membawa derau kecil yang bertambah tiap dihitung, dan derau yang terlalu besar merusak isi. “Membuka” bersama sebenarnya adalah dekripsi parsial: tiap anggota membuat potongan hasil dari potongan kuncinya, lalu potongan itu digabung." });
   tags(s, ["ANALOGI", "DARI PAPER"]);
   card(s, 0.6, 1.35, 3.95, 2.55, "BFV",
-    "Kotak terkunci yang bisa ⊕ dan ×.\n🔒2 × 🔒3 = 🔒6\nSatu kotak = ribuan laci (SIMD); di PRISM ≈ 25.000 varian per kotak.", BLUE, { bs: 14 });
+    "Kotak terkunci yang bisa ⊕ dan ×.\n🔒2 × 🔒3 = 🔒6\nSatu kotak = ribuan laci (SIMD); di kode PRISM: 25.000 varian per kotak.", BLUE, { bs: 14 });
   card(s, 4.69, 1.35, 3.95, 2.55, "Depth",
     "Jumlah perkalian berurutan.\n(a×b) × (c×d) = depth 2.\nDepth besar → gembok lebih berat dan lambat.", BLUE, { bs: 14 });
   card(s, 8.78, 1.35, 3.95, 2.55, "Honest-but-curious",
@@ -308,7 +312,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
     "Depth 12.\nKeluaran: JUMLAH varian yang lolos, misalnya “12”.\nHasil kecil: 10,5 MB.", GRAY, { bs: 14.5 });
   card(s, 6.78, 4.4, 5.95, 2.1, "ADD-IN (banyak penjumlahan)",
     "Depth 2 → hingga 17× (resesif / dominan) dan hingga 22× (de novo) lebih cepat.\nKeluaran: vektor teracak, 0 = lolos, acak = gagal.\nHasil besar: 201–805 MB.", TEAL, { bs: 14 });
-  src(s, BB + " B4; " + PR + " §3.4 (Alg. 1–4), §6 (Table 5)");
+  src(s, BB + " B4; " + PR + " §3.4 (Alg. 1–4), §5 (Table 5)");
 }
 
 // 17. PRISM: alur
@@ -337,7 +341,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
     "De novo tidak punya vektor kueri. “Kuerinya” hanya pembagian: siapa sakit, siapa tidak.", PURPLE, { bs: 13.5 });
   card(s, 4.5, 5.5, 8.23, 1.0, "Catatan saya 2: dua alur dekripsi",
     "§4 / Gambar 2: cloud → panitia → peneliti.   §5.2: cloud → peneliti → panitia.", PURPLE, { bs: 13 });
-  src(s, BB + " B3; " + PR + " §4, §5.2 (Fig. 2)");
+  src(s, BB + " B3; " + PR + " §3.3 (paper §4, §5.2, Fig. 2)");
 }
 
 // 18. PRISM: siapa melihat apa
@@ -351,7 +355,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
     "Yang tidak dibahas: peneliti bersekongkol dengan cloud, cloud curang, kueri berulang, dan IND-CPA^D dengan noise flooding.",
     "IND-CPA^D: keamanan ketika penyerang juga melihat hasil dekripsi yang sah. Untuk BFV sudah ada serangan yang mengambil informasi kunci dari sisa derau.",
     "Noise flooding: tiap anggota menambahkan derau besar, seperti berbisik di ruangan sangat bising.",
-  ], r: "besar derau noise flooding harus dihitung (lemma smudging); proyek saya memakai syarat σ_flood ≥ 2⁴⁰·σ, dan derau yang terlalu besar bisa merusak isi kotak. Serangan IND-CPA^D: Cheon dkk. 2024; Checri dkk. 2024." });
+  ], r: "besar derau noise flooding harus dihitung (lemma smudging). Di proyek saya, besar derau diturunkan untuk total Q = B(N+1+k) pemanggilan Enc2Share per klinisi, bukan menyalin satu angka tetap 2⁴⁰·σ; derau yang terlalu besar bisa merusak isi kotak. Serangan IND-CPA^D: Cheon dkk. 2024; Checri dkk. 2024." });
   tags(s, ["DARI PAPER", "ANALISIS SAYA"]);
   table(s, [
     [TH("Pihak"), TH("Genotipe"), TH("Kueri"), TH("Hasil saringan"), TH("Asumsi")],
@@ -373,7 +377,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
   ], GRAY, { bs: 13, gap: 5 });
   card(s, 8.78, 3.75, 3.95, 2.75, "Dua istilah",
     "IND-CPA^D: aman walau penyerang melihat hasil dekripsi sah. BFV bisa bocor dari “remah” derau.\nNoise flooding: tambah derau besar, seperti berbisik di ruangan bising.", TEAL, { fill: "E9F5F3", bs: 12.5 });
-  src(s, BB + " B5; " + PR + " §4, §7");
+  src(s, BB + " B5; " + PR + " §2.2–§2.3, §4");
 }
 
 // 19. PRISM: hasil
@@ -381,9 +385,9 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
   const s = slide("PRISM 2025: hasilnya", "PRISM 2025", { u: [
     "Mesinnya Google Cloud, 360 vCPU, 708 GB RAM. Yang diukur hanya komputasi server.",
     "ADD-IN 15 detik, MUL-IN 254 detik, untuk 1,6 juta varian dan 128 sampel.",
-    "Untuk de novo: 1,5 detik lawan 33 detik.",
+    "Untuk de novo, dengan 6,4 juta varian dan 16 sampel: 1,5 detik lawan 33 detik.",
     "Ukuran hasil: MUL-IN 10,5 MB. ADD-IN 201, 403, 805 MB.",
-    "Dekripsi bersama ADD-IN naik dari 508 ke 979 milidetik, dari 2 ke 8 anggota. MUL-IN tetap sekitar 220 milidetik.",
+    "Dekripsi bersama ADD-IN naik dari 508 ke 979 milidetik, dari 2 ke 8 anggota. MUL-IN hampir tetap, 214 sampai 224 milidetik.",
     "Data nyata: eksom dua trio, sekitar 1,8 menit. Gen penyebab TMCO1 ditemukan.",
     "“Langka” di paper ini berarti frekuensi kurang dari 5 persen.",
   ], r: "mesin memakai 256 jalur paralel OpenMP, AMD Genoa, BFV 128-bit; unggahan 805 MB sekali per institusi untuk 6,4 juta varian." });
@@ -391,16 +395,16 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
   table(s, [
     [TH("Yang diukur"), TH("MUL-IN"), TH("ADD-IN")],
     [TD("Resesif / dominan, 1,6 juta varian, 128 sampel"), TD("254 s", { align: "center" }), TD("15 s (hingga 17× lebih cepat)", { align: "center", bold: true, color: TEAL })],
-    [TD("De novo"), TD("33 s", { align: "center" }), TD("1,5 s (hingga 22×)", { align: "center", bold: true, color: TEAL })],
+    [TD("De novo, 6,4 juta varian, 16 sampel"), TD("33 s", { align: "center" }), TD("1,5 s (hingga 22×)", { align: "center", bold: true, color: TEAL })],
     [TD("Ukuran hasil (1,6 / 3,2 / 6,4 juta varian)"), TD("10,5 MB", { align: "center" }), TD("201 / 403 / 805 MB", { align: "center", bold: true, color: RED })],
     [TD("Waktu dekripsi (4 anggota, sama)"), TD("216–222 ms", { align: "center" }), TD("372 / 698 / 1.258 ms", { align: "center" })],
-    [TD("Dekripsi bersama 2 → 4 → 8 anggota (3,2 juta)"), TD("≈ 214–224 ms (tetap)", { align: "center" }), TD("508 → 698 → 979 ms", { align: "center" })],
+    [TD("Dekripsi bersama 2 → 4 → 8 anggota (3,2 juta)"), TD("214–224 ms (hampir tetap)", { align: "center" }), TD("508 → 698 → 979 ms", { align: "center" })],
   ], { x: 0.6, y: 1.4, w: 12.13, colW: [5.2, 3.0, 3.93], rowH: 0.45 });
   card(s, 0.6, 4.3, 5.95, 2.2, "Data nyata (Tabel 2)",
     "Eksom dua trio, penyakit cerebrofaciothoracic dysplasia.\nMUL-IN resesif: 1,831 dan 1,827 menit.\nVarian terungkap 12 dan 7; gen penyebab TMCO1 ditemukan.\n“Langka” = frekuensi < 5%.", GREEN, { bs: 13 });
   card(s, 6.78, 4.3, 5.95, 2.2, "Mesin",
     "Google Cloud, 360 vCPU AMD Genoa, 708 GB RAM, 256 jalur paralel OpenMP.\nBFV 128-bit.\nHanya komputasi server yang diukur.", GRAY, { bs: 13 });
-  src(s, BB + " B6; " + PR + " §6 (Tables 2, 5, 7)");
+  src(s, BB + " B6; " + PR + " §5 (Tables 2, 5, 7)");
 }
 
 // 20. PRISM vs 2PC
@@ -444,7 +448,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
 {
   const s = slide("PRISM 2025: kelebihan dan kelemahan", "PRISM 2025", { u: [
     "Kelebihannya: hasil eksak, satu cloud tanpa bolak-balik, kunci dibagi ke panitia, biaya dekripsi untuk 2, 4, 8 anggota dilaporkan, dan diuji pada pasien nyata. Kodenya terbuka.",
-    "Keterbatasan yang diakui penulis: hasil ADD-IN besar, unggahan lama untuk data besar, 2PC lebih baik di atas 256 sampel, dan membership inference di luar cakupan.",
+    "Keterbatasan yang diakui penulis: hasil ADD-IN besar, waktu unduh makin lama untuk data besar, 2PC lebih baik di atas 256 sampel, dan membership inference di luar cakupan.",
     "Kelemahan menurut saya: peneliti menerima plaintext. Privasi terhadap peneliti hanya tata kelola, tanpa batas kueri.",
     "Tidak ada definisi keamanan formal atau bukti. Paper hanya menyebut keamanan semantik BFV.",
     "Parameter tidak dilaporkan di paper, dan “langka” berarti kurang dari 5 persen, bukan kurang dari 1 persen.",
@@ -458,7 +462,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
     "Pasien nyata, gen penyebab ditemukan; kode terbuka.",
   ], GREEN, { bs: 14, gap: 8 });
   bcard(s, 4.72, 1.35, 3.9, 5.15, "Diakui penulis", [
-    "Hasil ADD-IN besar; unggahan lama untuk data besar.",
+    "Hasil ADD-IN besar; waktu unduh makin lama untuk data besar.",
     "2PC berskala lebih baik di atas 256 sampel.",
     "Membership inference dan uniqueness attack di luar cakupan.",
     "Pola pewarisan rumit ditunda.",
@@ -515,7 +519,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
     "“Adakah pasien penyakit langka lain yang mirip secara genetik (berbagi varian langka) dengan pasien saya, di rumah sakit mana pun?”  — PRISM menyaring varian; saya mencari pasien.", PURPLE, { bs: 14.5 });
   bcard(s, 0.6, 2.7, 3.95, 3.8, "Rumus dan jawaban", [
     "q, x_i ∈ {0,1}^L, L = 4096 / 8192, sangat jarang.",
-    "Jaccard = irisan ÷ gabungan (contoh 2/4 = 0,5); mirip bila Z_i ≥ 0, tanpa pembagian (rumus sudah terbit: Shimizu 2015).",
+    "Jaccard = irisan ÷ gabungan (contoh 2/4 = 0,5). Dengan τ = a/b: Z_i = (a+b)·⟨q, x_i⟩ − a·(|q| + |x_i|); mirip bila Z_i ≥ 0, tanpa pembagian (rumus sudah terbit: Shimizu 2015).",
     "Mode A: 1 bit per kueri.",
     "Mode B: 1 bit per kandidat; membuka indeks i.",
     "Guard 1: |q|, |x_i| ≥ 1. Guard 2: Z_i tidak “memutar” seperti odometer.",
@@ -528,7 +532,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
   ], RED, { bs: 13, gap: 5 });
   bcard(s, 8.78, 2.7, 3.95, 3.8, "Stage 2 (RENCANA)", [
     "Kunci dibagi ke 3 rumah sakit (3-of-3).",
-    "Enc2Share: kotak → potongan acak, dengan noise flooding.",
+    "Enc2Share: kotak → potongan acak; tiap rumah sakit menambah mask seragam atas seluruh R_t, plus noise flooding.",
     "Contoh potongan: 7 = 100 + (−50) + (−43).",
     "MPC dishonest-majority: aman walau 2 dari 3 bersekongkol.",
     "Yang keluar hanya bit.",
@@ -557,8 +561,8 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
     [a("Fungsi"), d("Penyakit langka: menyaring tiap lokus; uji “= 0”"), d("Penyakit langka juga: mencari pasien yang mirip secara genetik (berbagi varian langka); uji Z_i ≥ 0")],
     [a("Siapa bertanya data siapa"), d("Peneliti menganalisis trio keluarga atau kohort sakit / tidak sakit miliknya"), d("Klinisi bertanya ke basis data pasien penyakit langka rumah sakit lain")],
     [a("Keluaran"), d("Plaintext ke peneliti; hanya tata kelola"), d("1 bit; di Stage 2 tidak ada yang melihat skor (RENCANA)")],
-    [a("Penyerang pada keluaran"), d("Peneliti tidak dimodelkan sebagai penyerang; cloud honest-but-curious, < t anggota bersekongkol"), d("Klinisi yang bertanya berulang (probe, padding, rekonstruksi LD) dan rumah sakit pemegang kunci")],
-    [a("Pertahanan"), d("Kohort disetujui, review kueri; tanpa batas teknis jumlah kueri"), d("w_min, τ_min, cek biner, |q| dihitung server, budget B, noise flooding, MPC dishonest-majority — tiap potong sudah terbit")],
+    [a("Penyerang pada keluaran"), d("Peneliti tidak dimodelkan sebagai penyerang; cloud honest-but-curious, < t anggota bersekongkol"), d("Klinisi yang bertanya berulang (probe, padding, rekonstruksi LD) dan rumah sakit pemegang kunci (Stage 1)")],
+    [a("Pertahanan"), d("Kohort disetujui, review kueri; tanpa batas teknis jumlah kueri"), d("RENCANA: w_min, τ_min, cek biner, |q| dihitung server, budget B, noise flooding, MPC dishonest-majority — tiap potong sudah terbit")],
     [a("Bukti"), d("Tidak ada"), d("RENCANA: fungsi ideal F_SPQ + sketsa bukti simulasi", { color: GRAY })],
   ], { x: 0.6, y: 1.4, w: 12.13, colW: [2.2, 4.6, 5.33], rowH: [0.36, 0.55, 0.55, 0.42, 0.68, 0.68, 0.42] });
   card(s, 0.6, 5.15, 7.25, 1.45, "Kalimat kunci",
@@ -573,7 +577,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
   const s = slide("Peta posisi riset: dari karya terdahulu ke kontribusi saya", "Riset saya", { u: [
     "Gambar ini dibaca dari atas ke bawah, tiga tingkat.",
     "Tingkat 1, abu-abu: karya terdahulu yang saya kutip, bukan saya klaim.",
-    "Shimizu 2015: rumus Z_i, server menghitung |q|, hanya tanda yang dirilis, dua pihak HE aditif, dan analisis kebocoran untuk ambang tinggi.",
+    "Shimizu 2015: rumus Z_i, server menghitung |q|, keluaran berupa jumlah yang disamarkan dummy heuristik (user tetap membuka nilai TĪ asli), dua pihak HE aditif, dan analisis kebocoran untuk ambang tinggi.",
     "EdalatNejad 2023: cek biner acak di BFV tanpa bukti nol-pengetahuan, hitung ulang |q|, dan perbandingan biaya BFV dengan HE aditif.",
     "PRISM 2025: penyakit langka, BFV OpenFHE dengan kunci bersama, saringan per lokus di keluarga atau kohort, keluaran plaintext dengan tata kelola.",
     "Mouchet 2021: kunci bersama tanpa dealer, dan Enc2Share, yaitu dekripsi langsung menjadi potongan rahasia.",
@@ -585,7 +589,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
     "Year 1 Short Paper: Stage 1 satu kunci, biaya dan pelajaran implementasi, dibandingkan dengan HE aditif Paillier, dengan batas yang jujur.",
     "Year 1 Main Journal: protokol tiga rumah sakit dengan fungsi ideal dan sketsa bukti, noise flooding, kebijakan kueri dan uji tanda di MPC, dan pengukuran kebocoran.",
     "Years 2–3: kebocoran pola akses LSH, DP-SVT di MPC, kebocoran lewat kerabat, kunci t-of-M, dan klien jahat penuh atau survei.",
-  ], r: "kalimat celah ditulis “to our knowledge”: belum ditemukan di literatur yang saya tinjau, dan pencarian terarah masih berjalan. Istilah di gambar: prior art = karya terdahulu; PLANNED = RENCANA; LSH = hash yang menaruh pasien mirip di keranjang yang sama; DP-SVT = teknik differential privacy yang menjawab banyak kueri ambang dengan derau acak; ZK-PoK = bukti tanpa membuka isi; SoK = survei sistematis. Contoh titik buta: |x_i| = 1, |q| ≥ 8 → Jaccard ≤ 1/8 < 1/4.",
+  ], r: "kalimat celah ditulis “to our knowledge”: belum ditemukan di literatur yang saya tinjau. Pencarian kasus sama menemukan PatDiscover 2025 dan Jagadeesh dkk. 2019 (atribut klinis atau fenotipe, bukan varian langka); keduanya disebut di catatan kaki gambar dan saya kutip. Istilah di gambar: prior art = karya terdahulu; PLANNED = RENCANA; LSH = hash yang menaruh pasien mirip di keranjang yang sama; DP-SVT = teknik differential privacy yang menjawab banyak kueri ambang dengan derau acak; ZK-PoK = bukti tanpa membuka isi; SoK = survei sistematis. Contoh titik buta: |x_i| = 1, |q| ≥ 8 → Jaccard ≤ 1/8 < 1/4.",
      t: "“Kalau semua potong sudah terbit, apa yang baru?” Jawab: susunannya untuk masalah ini, buktinya, dan pengukuran kebocoran pada varian langka REAL; itu masih RENCANA dan belum saya klaim sebagai terbukti baru." });
   tags(s, ["RENCANA"], 0.42);
   figure(s, FIG_POS);
@@ -597,16 +601,16 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
     "Gambar ini dibaca dari kiri ke kanan. Semua isinya RENCANA untuk Year 1 Main Journal.",
     "Kiri: klinisi. Ia punya kueri q, mengunci q dengan gembok bersama, dan tidak mengirim |q|. Ambang τ = a/b terbuka. Klinisi bisa nakal dalam memilih isi q. Ia hanya menerima bit.",
     "Tengah: cloud tak tepercaya. Ia hanya melihat kotak terkunci.",
-    "Cloud menghitung ⟦Z_i⟧ dengan depth 1. ⟦|x_i|⟧ dikirim lebih dulu oleh pemilik data. ⟦|q|⟧ dihitung ulang oleh cloud dari ⟦q⟧. ⟦γ⟧ adalah cek biner bermask.",
+    "Cloud menghitung ⟦Z_i⟧ dengan depth 1. ⟦|x_i|⟧ dikirim lebih dulu oleh pemilik data. ⟦Z_i⟧ dihitung per rekam; ⟦|q|⟧ dan ⟦γ⟧ hanya sekali per kueri. ⟦|q|⟧ dihitung ulang oleh cloud dari ⟦q⟧. ⟦γ⟧ adalah cek biner bermask.",
     "Lapis 1, kotak biru: panitia tiga rumah sakit dengan kunci 3-of-3.",
     "Langkah satu: koin publik. Tiap rumah sakit menulis angka di amplop tertutup, lalu dibuka bersama setelah kueri datang. Jadi cloud tidak bisa mengatur angka acak cek biner.",
     "Langkah dua: Enc2Share. Kotak diubah langsung menjadi potongan acak, dengan mask dari tiap rumah sakit dan noise flooding.",
     "Langkah tiga: MPC tiga pihak, aman walau dua rumah sakit bersekongkol. MPC memeriksa cek biner, batas |q|, batas τ, budget B, lalu menguji tanda Z_i.",
-    "Lapis 2, kotak hijau: jawaban 1 bit yang terkendali. Mode A satu bit per kohort, Mode B satu bit per kandidat dan membuka indeks. Z_i dan |q| tidak pernah dibuka.",
+    "Lapis 2, kotak hijau: gerbang keluaran di akhir MPC dan audit luring. Jawaban 1 bit yang terkendali. Mode A satu bit per kohort, Mode B satu bit per kandidat dan membuka indeks. Z_i dan |q| tidak pernah dibuka.",
     "Lapis 2 juga mengaudit kueri berulang: pengetahuan awal penyerang lawan titik buta utilitas, efek LD dan kerabat, dan budget B yang nanti bisa diganti DP-SVT.",
     "Garis hijau bawah: yang kembali ke klinisi hanya 1 bit, dalam batas budget.",
     "Kotak merah: baseline satu kunci. Satu rumah sakit membuka Z_i, jadi tahu irisan, |q|, dan sebagian besar q. Itu yang ditutup oleh panitia tiga rumah sakit.",
-  ], r: "Q = B(N+1+k) adalah perkiraan jumlah dekripsi bersama yang harus dilindungi noise flooding: untuk tiap kueri ada N skor Z_i, satu |q|, dan k cek, dikali B kueri. n = 16384 belum diverifikasi. Penyerang dalam model semi-honest: cloud, klinisi, sampai 2 rumah sakit, dan koalisi cloud + klinisi + 2 rumah sakit; kalau ketiga rumah sakit bersekongkol, mereka bisa membuka q, jadi itu di luar model.",
+  ], r: "Q = B(N+1+k) adalah perkiraan jumlah dekripsi bersama yang harus dilindungi noise flooding: untuk tiap kueri ada N skor Z_i, satu |q|, dan k cek, dikali B kueri. n = 16384 dan depth penuh Stage 2 belum diverifikasi. Penyerang dalam model semi-honest dalam menjalankan protokol (klinisi tetap boleh memilih nilai q yang nakal; itu disaring kebijakan kueri): cloud, klinisi, sampai 2 rumah sakit, dan koalisi cloud + klinisi + 2 rumah sakit; kalau ketiga rumah sakit bersekongkol, mereka bisa membuka q, jadi itu di luar model.",
      t: "“Kenapa koin acak tidak dibuat cloud saja?” Jawab: kalau cloud yang memilih, cloud bisa bersekongkol dengan klinisi untuk lolos dari cek biner; karena itu koinnya dari panitia rumah sakit." });
   tags(s, ["RENCANA"], 0.42);
   figure(s, FIG_ARCH);
@@ -717,7 +721,7 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
   ] });
   txt(s, bl([
     "G. Akkaya, N. Erdoğmuş, M. Akgün. “PRISM: privacy-preserving rare disease analysis using fully homomorphic encryption.” Bioinformatics 41(10): btaf468, 2025. doi:10.1093/bioinformatics/btaf468. Kode: github.com/mdppml/PRISM.",
-    "Bagian PRISM: Akgün dkk., Bioinformatics 36(21): 5205–5213 (doi:10.1093/bioinformatics/btaa641) — pembanding 2PC; Cheon dkk., ACM CCS 2024 (doi:10.1145/3658644.3690341); Checri dkk., CRYPTO 2024 (doi:10.1007/978-3-031-68382-4_1).",
+    "Bagian PRISM: Akgün dkk., Bioinformatics 36(21): 5205–5213, daring 2020, cetak 2021 (doi:10.1093/bioinformatics/btaa641) — pembanding 2PC; Cheon dkk., ACM CCS 2024 (doi:10.1145/3658644.3690341); Checri dkk., CRYPTO 2024 (doi:10.1007/978-3-031-68382-4_1).",
     "Disebut singkat (sudah terbit, tidak saya klaim): K. Shimizu dkk., BMC Bioinformatics 16 (Suppl. 18): S6, 2015 (doi:10.1186/1471-2105-16-S18-S6); Essex, IEEE TIFS 14(10), 2019 (doi:10.1109/TIFS.2019.2903651); Salem dkk., PoPETs 2019(1) (doi:10.2478/popets-2019-0004); Pratapa & Essex, JISA 85, 2024 (doi:10.1016/j.jisa.2024.103861); EdalatNejad dkk., PoPETs 2023 (doi:10.56553/popets-2023-0091); Blindenbach dkk. (SQUiD), Genome Biology 25, 2024 (doi:10.1186/s13059-024-03447-9).",
     "Potongan Stage 2: Mouchet dkk., PoPETs 2021(4) (doi:10.2478/popets-2021-0071); Raisaro dkk., JAMIA 24(4), 2017 (doi:10.1093/jamia/ocw167); Woods dkk., JMIR Bioinformatics and Biotechnology 4, 2023 (doi:10.2196/44700).",
   ], 12.5, 10), { x: 0.6, y: 1.35, w: 12.13, h: 5.2 });
@@ -727,5 +731,6 @@ const MYGOAL = "mencari pasien penyakit langka yang mirip secara genetik (berbag
 (async () => {
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
+  await scrubEmbeddedMetadata(OUT, "avip");
   console.log("ok", OUT, "slides:", slideNo);
 })();
