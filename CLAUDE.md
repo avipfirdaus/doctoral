@@ -493,3 +493,22 @@ Always use these exact verified citations across all manuscripts:
   - N2: EdalatNejad dkk. 2023 (PoPETs, doi:10.56553/popets-2023-0091) **wajib dikutip di C1**.
   - N3: kontras Mode B vs MedCo F2 — kebocoran ke penanya sama (indeks/pseudonim cocok); kebocoran ke cloud/SPU dan model kolusi berbeda (J1 lebih kuat).
   - N4: koreksi editorial (penunjuk AnoniMME §2b/§2e; kualifikasi "controlled benchmark with synthetic ClinVar spike-in on real 1000G carrier vectors"; Nakagawa 2022 = 2PC (2,2)-SS + trusted initializer).
+
+### 2026-12-06
+- **Keputusan form Q40–Q45:** R = 64 slot cadangan (**wajib di WP4: masker cek biner m_j = 0 pada semua slot cadangan tak terpakai**, REV17 M1);
+  `drop_any_shared` dipertahankan; Guard 1 dihitung pada kolom latar saja; G-l = 20 kasus per tier, split kalibrasi/uji 50/50, **multi-seed (≥ 10 seed)**,
+  tanpa kebocoran sampel uji JPT ke kalibrasi EAS (JPT ⊂ EAS); G-e = Jaccard tingkat gen tetap di J1 (bukan C1); **"mulai" WP4a**.
+- **WP4a v2 (SYNTHETIC spike-in di latar REAL; REV24 TERIMA DENGAN REVISI → PATCH24 → REV24b TERIMA):**
+  `experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/`, skrip `experiments/scripts/wp4a_plaintext_similarity_v2.py`
+  (v1 di `_archive/`), bahan WP4 `data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/` (`manifest_SYNTHETIC.json`: SHA-256, m_j atas n = 8192,
+  daftar (a, b) usulan). Desain utama PLA2G6 M = 4, m = 2, p = 1,0; 20 seed. AUC Jaccard uji JPT 0,68–0,75, EAS 0,86–0,88, ALL 0,89–0,90;
+  norma saja 0,55–0,64; Hamming ≈ 0,47–0,50 (bias ukuran). Plafon TPR ≈ 0,83 (1/6 pasangan kasus tanpa lokus bersama → argumen Jaccard tingkat gen di J1).
+  I(Z ≥ 0) vs J ≥ a/b: 0 mismatch / 225.456.048 evaluasi (175 τ). t = 65537 membatasi τ ≥ 1/66 (w = 500) dan menurunkan TPR JPT → WP4 pakai t = 1032193.
+- **Q46:** objektif kalibrasi τ utama C1 = **Youden**, F1 dilaporkan juga. τ dilaporkan sebagai median [IQR] + rentang (tidak stabil antar seed).
+- **Q47:** konflik τ terkalibrasi vs kebijakan a·w_min > b (75–100% rekam REAL ditolak) ditulis di C1 sebagai **trade-off privasi–utilitas**;
+  a·w_min > b = mode ketat opsional, bukan klaim bersamaan dengan τ WP4a.
+- **G-n:** posisi J1 dibahas ulang dengan Sensei (ringkasan 1 halaman: J1 layak hanya dengan bukti simulasi, σ_flood untuk Q = B(N+1+k),
+  kebijakan kueri di MPC, benchmark WAN).
+- **Catatan WP4 dari REV24b:** tambah kontrol (33, 98) untuk t = 65537; uji wrap-around butuh vektor tepi sintetis |q| = |x_i| = 500;
+  docstring skrip v2 masih menyebut "F1 (primary)".
+- **Belum selesai:** daftar (a, b) WP4 dikunci (Q49) + "mulai" WP4; ringkasan G-n untuk Sensei; teks penuh Zhao 2019; Shen 2026; B35 bwrap; PMC5558784; revisi §3C menunggu G-x.
