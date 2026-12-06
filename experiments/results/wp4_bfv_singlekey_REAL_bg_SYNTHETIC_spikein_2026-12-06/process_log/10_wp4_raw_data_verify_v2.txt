@@ -1,0 +1,40 @@
+# 2026-12-06 16:26:34 JST  ·  cwd: <repo root>  ·  exit code 0
+$ ~/.venvs/doctoral-openfhe/bin/python -I experiments/scripts/wp4_raw_data_verify_v2.py experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-06.json
+# shell: bash -o pipefail
+PASS  sha256 raw_timing matches JSON  b5bd444ee5cc938f
+PASS  sha256 raw_pairs matches JSON  a35feb5b57c56369
+PASS  sha256 raw_synthetic matches JSON  0eee845be80ff643
+PASS  raw_pairs row count equals JSON  292440
+PASS  raw_pairs Z_plain_recomputed: 0 mismatches  0
+PASS  raw_pairs union_recomputed: 0 mismatches  0
+PASS  raw_pairs Z_decrypted_vs_plain: 0 mismatches  0
+PASS  raw_pairs bit_bfv_vs_Z: 0 mismatches  0
+PASS  raw_pairs bit_bfv_vs_fraction: 0 mismatches  0
+PASS  raw_pairs bit_plain_fraction_column: 0 mismatches  0
+PASS  raw_pairs ip_decrypted_vs_inter: 0 mismatches  0
+PASS  raw_pairs released_bit_consistent_with_acceptance: 0 mismatches  0
+PASS  raw_pairs rows per tier x L x t x tau equal JSON exactness  55 groups
+PASS  raw_pairs BFV TP/FP/FN/TN equal JSON
+PASS  raw_pairs released TP/FP/FN/TN (refusal = no answer) equal JSON
+PASS  raw_pairs inter, |q|, |x_i| equal the input .npy matrices (every row)  292440 rows
+PASS  raw_timing n / median / p95 / mean / std / min / max equal JSON summary (warm-up excluded)  312 groups
+INFO  raw-only operations (not in JSON summary): ['affine_Z_other_tau_ms', 'decrypt_Z_other_tau_test_only_ms']
+PASS  raw_synthetic row count equals JSON  1473
+PASS  raw_synthetic Z_plain_recomputed: 0 mismatches  0
+PASS  raw_synthetic union_recomputed: 0 mismatches  0
+PASS  raw_synthetic bit_plain_Z: 0 mismatches  0
+PASS  raw_synthetic bit_plain_fraction: 0 mismatches  0
+PASS  raw_synthetic Z_decrypted_eq_centre_lift_Z_plain: 0 mismatches  0
+PASS  raw_synthetic wrapped_iff_outside_signed_range: 0 mismatches  0
+PASS  raw_synthetic wrap_only_in_forced_negative_controls: 0 mismatches  0
+PASS  raw_synthetic bit_dec_from_Z_decrypted: 0 mismatches  0
+PASS  raw_synthetic gamma_decrypted_eq_expected: 0 mismatches  0
+PASS  raw_synthetic gamma_count_equals_k: 0 mismatches  0
+PASS  raw_synthetic policy_reasons_recomputed: 0 mismatches  0
+PASS  raw_synthetic policy_accepted_iff_no_reason: 0 mismatches  0
+PASS  raw_synthetic malicious_q_norm_decrypted_eq_true_norm_mod_t: 0 mismatches  0
+PASS  raw_synthetic malicious_expected_reason: 0 mismatches  0
+PASS  raw_synthetic rows per tier x L x t x test and headroom bits equal JSON  12 configs
+PASS  input SHA-256 now == before the run == after the run  42 files
+
+RESULT: ALL PASS

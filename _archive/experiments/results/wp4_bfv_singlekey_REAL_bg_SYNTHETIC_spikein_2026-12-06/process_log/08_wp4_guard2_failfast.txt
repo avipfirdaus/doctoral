@@ -1,0 +1,7 @@
+# 2026-12-06 13:43:25 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 ~/.venvs/doctoral-openfhe/bin/python -I experiments/scripts/wp4_bfv_singlekey_openfhe.py --data-label SYNTHETIC_spikein_REAL_bg --tiers JPT --extra-taus 1/1034@1032193 2>&1 | tail -3; echo; OMP_NUM_THREADS=1 ~/.venvs/doctoral-openfhe/bin/python -I experiments/scripts/wp4_bfv_singlekey_openfhe.py --data-label SYNTHETIC --tiers JPT 2>&1 | tail -1
+  File "/home/vipkas/Documents/doctoral/experiments/scripts/wp4_bfv_singlekey_openfhe.py", line 1107, in main
+    raise ValueError(f"{tier}_L{L} t={t}: tau {tt['ab']} ({tt['roles']}) fails Guard 2 before encryption: {why}")
+ValueError: JPT_L4096 t=1032193: tau (1, 1034) (['extra (--extra-taus)']) fails Guard 2 before encryption: a/b=1/1034, w=500: max(1000, 516500) > (t-1)/2=516096 (t=1032193), (b-a)w side
+
+ValueError: --data-label SYNTHETIC does not match manifest label SYNTHETIC_spikein_REAL_bg

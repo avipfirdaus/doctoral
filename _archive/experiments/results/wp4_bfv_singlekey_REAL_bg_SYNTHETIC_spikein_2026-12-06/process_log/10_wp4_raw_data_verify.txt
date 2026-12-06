@@ -1,0 +1,20 @@
+# 2026-12-06 15:27:54 JST  ·  cwd: <repo root>  ·  exit code 0
+$ ~/.venvs/doctoral-openfhe/bin/python -I experiments/scripts/wp4_raw_data_verify.py experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v3_2026-12-06.json
+PASS  sha256 raw_timing matches JSON  dbb0f2cf0d8ddb29
+PASS  sha256 raw_pairs matches JSON  e36d6c7f11036105
+PASS  sha256 raw_synthetic matches JSON  c27ae6ff56816451
+PASS  raw_pairs row count equals JSON  292440
+PASS  raw_pairs Z_plain_recomputed: 0 mismatches  0
+PASS  raw_pairs union_recomputed: 0 mismatches  0
+PASS  raw_pairs Z_decrypted_vs_plain: 0 mismatches  0
+PASS  raw_pairs bit_bfv_vs_Z: 0 mismatches  0
+PASS  raw_pairs bit_bfv_vs_fraction: 0 mismatches  0
+PASS  raw_pairs bit_plain_fraction_column: 0 mismatches  0
+PASS  raw_pairs ip_decrypted_vs_inter: 0 mismatches  0
+PASS  raw_pairs rows per tier x L x t x tau equal JSON exactness  55 groups
+PASS  raw_pairs TP/FP/FN/TN equal JSON
+PASS  raw_timing n / median / p95 equal JSON summary (warm-up excluded)  192 groups
+INFO  raw-only operations (not in JSON summary): ['affine_Z_other_tau_ms', 'decrypt_Z_other_tau_test_only_ms']
+PASS  input SHA-256 now == before the run == after the run  42 files
+
+RESULT: ALL PASS

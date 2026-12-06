@@ -513,3 +513,11 @@ Always use these exact verified citations across all manuscripts:
 - **Catatan WP4 dari REV24b:** tambah kontrol (33, 98) untuk t = 65537; uji wrap-around butuh vektor tepi sintetis |q| = |x_i| = 500;
   docstring skrip v2 masih menyebut "F1 (primary)".
 - **Belum selesai:** daftar (a, b) WP4 dikunci (Q49) + "mulai" WP4; ringkasan G-n untuk Sensei; teks penuh Zhao 2019; Shen 2026; B35 bwrap; PMC5558784; revisi §3C menunggu G-x.
+- **WP4 v4 (SYNTHETIC spike-in di latar REAL; REV26 TERIMA DENGAN REVISI → PATCH26 → REV26b TERIMA):**
+  skrip `experiments/scripts/wp4_bfv_singlekey_openfhe_v4.py`, hasil `experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/`
+  (`…_v4_*` dan `…_v4_strict_*`, data mentah `_raw_*.csv.gz`; v1/v3 di `_archive/`).
+  - 0 mismatch pada 292.440 evaluasi pasangan × τ; enkripsi kueri/DB 4,55 ms (pustaka saja); cek biner k = 3 ±77 ms;
+    eval per pasangan 22,6 ms (L = 4096) / 23,9 ms (L = 8192); headroom 516/1547 9–10 bit; kueri terenkripsi |q| = 0 dan |q| = 501 ditolak.
+  - Mode ketat a·w_min > b (`--w-min auto`): hampir semua kueri EAS/ALL ditolak pada τ Youden (TPR yang dirilis 0–0,07) → hanya opsi (Q47).
+  - Kondisi ukur: swap penuh, governor powersave; angka latensi final diukur ulang di mesin idle.
+  - Alat baru: `experiments/scripts/terminal_capture_v2.py`, `experiments/scripts/wp4_raw_data_verify_v2.py`.

@@ -1,0 +1,24 @@
+# 2026-12-06 15:51:44 JST  ·  cwd: <repo root>  ·  exit code 0
+$ P="env OMP_NUM_THREADS=1 /home/vipkas/.venvs/doctoral-openfhe/bin/python -I experiments/scripts/wp4_bfv_singlekey_openfhe_v4.py"; bad=0
+for case in "--data-label SYNTHETIC_spikein_REAL_bg --tiers JPT --extra-taus 1/1034@1032193" "--data-label SYNTHETIC_spikein_REAL_bg --tiers JPT --extra-taus 33/98@65537" "--data-label SYNTHETIC --tiers JPT" "--data-label SYNTHETIC_spikein_REAL_bg --tiers JPT --plain-modulus 1032193 --extra-taus 1/10@65537" "--data-label SYNTHETIC_spikein_REAL_bg --tiers JPT --w-min auto" "--data-label SYNTHETIC_spikein_REAL_bg --tiers JPT --plain-modulus 65536"; do
+  echo "## v4 $case"; $P $case 2>&1 | tail -1; rc=${PIPESTATUS[0]}; echo "   -> exit $rc (expected non-zero, before any encryption)"; [ $rc -ne 0 ] || bad=1; done
+exit $bad
+# shell: bash -o pipefail
+## v4 --data-label SYNTHETIC_spikein_REAL_bg --tiers JPT --extra-taus 1/1034@1032193
+ValueError: JPT_L4096 t=1032193: tau (1, 1034) (['extra (--extra-taus)']) fails Guard 2 before encryption: a/b=1/1034, w=500: max(1000, 516500) > (t-1)/2=516096 (t=1032193), (b-a)w side
+   -> exit 1 (expected non-zero, before any encryption)
+## v4 --data-label SYNTHETIC_spikein_REAL_bg --tiers JPT --extra-taus 33/98@65537
+ValueError: JPT_L4096 t=65537: tau (33, 98) (['extra (--extra-taus)']) fails Guard 2 before encryption: a/b=33/98, w=500: max(33000, 32500) > (t-1)/2=32768 (t=65537), a-side (2aw)
+   -> exit 1 (expected non-zero, before any encryption)
+## v4 --data-label SYNTHETIC --tiers JPT
+ValueError: --data-label SYNTHETIC does not match manifest label SYNTHETIC_spikein_REAL_bg
+   -> exit 1 (expected non-zero, before any encryption)
+## v4 --data-label SYNTHETIC_spikein_REAL_bg --tiers JPT --plain-modulus 1032193 --extra-taus 1/10@65537
+ValueError: --extra-taus 1/10@65537: t=65537 is not in --plain-modulus [1032193]
+   -> exit 1 (expected non-zero, before any encryption)
+## v4 --data-label SYNTHETIC_spikein_REAL_bg --tiers JPT --w-min auto
+ValueError: --w-min auto is only meaningful with --strict-policy
+   -> exit 1 (expected non-zero, before any encryption)
+## v4 --data-label SYNTHETIC_spikein_REAL_bg --tiers JPT --plain-modulus 65536
+ValueError: plain modulus t=65536 must be an odd prime
+   -> exit 1 (expected non-zero, before any encryption)

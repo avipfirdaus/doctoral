@@ -1,0 +1,42 @@
+# 2026-12-06 13:43:25 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 -I -c "import json,hashlib;m=json.load(open('data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/manifest_SYNTHETIC.json'));r=json.load(open('data/processed/wp1b_carrier_REAL_2026-12-01/manifest_REAL.json'));h=lambda p:hashlib.sha256(open(p,'rb').read()).hexdigest();ok=0;n=0
+for tag,f in m['files'].items():
+  for k in ('npy','rows_tsv','reserved_cols_tsv','pairs_test_tsv'):
+    n+=1;g=h(f[k])==f[k+'_sha256'];ok+=g;print(('OK ' if g else 'BAD'),f[k].split('/')[-1])
+for p,s in m['real_inputs_sha256'].items():
+  n+=1;g=h(p)==s;ok+=g;print(('OK ' if g else 'BAD'),p.split('/')[-1],'(REAL)')
+print(ok,'/',n,'files match the manifests')"
+OK  X_JPT_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+OK  rows_JPT_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv
+OK  reserved_cols_JPT_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  pairs_test_seed0_JPT_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  X_JPT_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+OK  rows_JPT_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv
+OK  reserved_cols_JPT_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  pairs_test_seed0_JPT_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  X_EAS_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+OK  rows_EAS_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv
+OK  reserved_cols_EAS_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  pairs_test_seed0_EAS_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  X_EAS_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+OK  rows_EAS_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv
+OK  reserved_cols_EAS_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  pairs_test_seed0_EAS_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  X_ALL_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+OK  rows_ALL_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv
+OK  reserved_cols_ALL_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  pairs_test_seed0_ALL_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  X_ALL_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+OK  rows_ALL_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv
+OK  reserved_cols_ALL_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  pairs_test_seed0_ALL_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  carrier_bg_JPT_L4096_REAL.npy (REAL)
+OK  carrier_bg_JPT_L8192_REAL.npy (REAL)
+OK  carrier_bg_EAS_L4096_REAL.npy (REAL)
+OK  carrier_bg_EAS_L8192_REAL.npy (REAL)
+OK  carrier_bg_ALL_L4096_REAL.npy (REAL)
+OK  carrier_bg_ALL_L8192_REAL.npy (REAL)
+OK  clinvar_plp_in1000G_JPT_REAL.npy (REAL)
+OK  clinvar_plp_in1000G_EAS_REAL.npy (REAL)
+OK  clinvar_plp_in1000G_ALL_REAL.npy (REAL)
+33 / 33 files match the manifests

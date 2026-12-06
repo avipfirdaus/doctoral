@@ -1,0 +1,56 @@
+tier,L,t,tau,roles,pairs,mismatch_Z,mismatch_bit_vs_Z,mismatch_bit_vs_fraction,Z_min,Z_max,Z_eq_0,BFV_TP,BFV_FP,BFV_FN,BFV_TN,retrieval_identical_to_plaintext
+JPT,4096,1032193,1/124,operational_Youden_seed0_calibrated,510,0,0,0,-171,867,2,62,130,28,290,True
+JPT,4096,1032193,1/125,representative_Youden_median_over_seeds,510,0,0,0,-171,875,6,62,136,28,284,True
+JPT,4096,1032193,1/110,operational_F1_seed0_calibrated (extra); representative_F1_median_over_seeds (extra),510,0,0,0,-171,755,0,60,109,30,311,True
+JPT,4096,1032193,1/157,stress_largest_b_selected (extra),510,0,0,0,-171,1131,1,84,233,6,187,True
+JPT,4096,1032193,516/1547,guard2_boundary (must pass),510,0,0,0,-88236,-44376,0,0,0,90,420,True
+JPT,4096,1032193,1/1033,guard2_boundary (must pass),510,0,0,0,-171,8139,0,84,236,6,184,True
+JPT,4096,65537,1/64,t65537_Youden_seed0_calibrated,510,0,0,0,-171,387,2,40,59,50,361,True
+JPT,4096,65537,32/97,guard2_boundary (must pass),510,0,0,0,-5472,-2752,0,0,0,90,420,True
+JPT,4096,65537,1/66,guard2_boundary (must pass),510,0,0,0,-171,403,0,40,64,50,356,True
+JPT,8192,1032193,1/219,operational_Youden_seed0_calibrated; operational_F1_seed0_calibrated (extra),510,0,0,0,-310,3471,0,76,232,14,188,True
+JPT,8192,1032193,1/143,representative_Youden_median_over_seeds,510,0,0,0,-310,2179,1,74,203,16,217,True
+JPT,8192,1032193,1/138,representative_F1_median_over_seeds (extra),510,0,0,0,-310,2094,6,64,186,26,234,True
+JPT,8192,1032193,2/297,stress_largest_b_selected (extra),510,0,0,0,-620,4545,0,74,211,16,209,True
+JPT,8192,1032193,516/1547,guard2_boundary (must pass),510,0,0,0,-167185,-97524,0,0,0,90,420,True
+JPT,8192,1032193,1/1033,guard2_boundary (must pass),510,0,0,0,-310,17309,0,90,334,0,86,True
+JPT,8192,65537,1/56,t65537_Youden_seed0_calibrated,510,0,0,0,-310,700,0,16,44,74,376,True
+JPT,8192,65537,32/97,guard2_boundary (must pass),510,0,0,0,-10367,-6048,0,0,0,90,420,True
+JPT,8192,65537,1/66,guard2_boundary (must pass),510,0,0,0,-310,870,1,32,62,58,358,True
+EAS,4096,1032193,1/45,operational_Youden_seed0_calibrated; representative_F1_median_over_seeds (extra),2530,0,0,0,-64,183,3,80,180,10,2260,True
+EAS,4096,1032193,1/47,representative_Youden_median_over_seeds,2530,0,0,0,-64,193,5,82,188,8,2252,True
+EAS,4096,1032193,1/40,operational_F1_seed0_calibrated (extra),2530,0,0,0,-64,158,2,72,158,18,2282,True
+EAS,4096,1032193,1/60,stress_largest_b_selected (extra),2530,0,0,0,-64,258,0,86,205,4,2235,True
+EAS,4096,1032193,516/1547,guard2_boundary (must pass),2530,0,0,0,-33024,-7740,0,0,0,90,2440,True
+EAS,4096,1032193,1/1033,guard2_boundary (must pass),2530,0,0,0,-64,5123,0,86,206,4,2234,True
+EAS,4096,65537,1/45,t65537_Youden_seed0_calibrated,2530,0,0,0,-64,183,3,80,180,10,2260,True
+EAS,4096,65537,32/97,guard2_boundary (must pass),2530,0,0,0,-2048,-480,0,0,0,90,2440,True
+EAS,4096,65537,1/66,guard2_boundary (must pass),2530,0,0,0,-64,288,0,86,206,4,2234,True
+EAS,8192,1032193,1/85,operational_Youden_seed0_calibrated,2530,0,0,0,-119,678,2,80,317,10,2123,True
+EAS,8192,1032193,1/87,representative_Youden_median_over_seeds,2530,0,0,0,-119,696,2,80,325,10,2115,True
+EAS,8192,1032193,2/81,operational_F1_seed0_calibrated (extra),2530,0,0,0,-238,555,3,36,63,54,2377,True
+EAS,8192,1032193,1/64,representative_F1_median_over_seeds (extra),2530,0,0,0,-119,489,11,66,226,24,2214,True
+EAS,8192,1032193,1/110,stress_largest_b_selected (extra),2530,0,0,0,-119,903,0,84,371,6,2069,True
+EAS,8192,1032193,516/1547,guard2_boundary (must pass),2530,0,0,0,-61404,-13932,0,0,0,90,2440,True
+EAS,8192,1032193,1/1033,guard2_boundary (must pass),2530,0,0,0,-119,9210,0,86,374,4,2066,True
+EAS,8192,65537,1/66,t65537_Youden_seed0_calibrated; guard2_boundary (must pass),2530,0,0,0,-119,507,11,68,247,22,2193,True
+EAS,8192,65537,32/97,guard2_boundary (must pass),2530,0,0,0,-3808,-864,0,0,0,90,2440,True
+ALL,4096,1032193,1/33,operational_Youden_seed0_calibrated,12450,0,0,0,-59,273,28,66,654,24,11706,True
+ALL,4096,1032193,1/32,representative_Youden_median_over_seeds,12450,0,0,0,-59,264,30,64,628,26,11732,True
+ALL,4096,1032193,1/29,operational_F1_seed0_calibrated (extra),12450,0,0,0,-59,237,22,58,555,32,11805,True
+ALL,4096,1032193,1/16,representative_F1_median_over_seeds (extra),12450,0,0,0,-59,120,27,30,282,60,12078,True
+ALL,4096,1032193,1/45,stress_largest_b_selected (extra),12450,0,0,0,-59,381,8,74,886,16,11474,True
+ALL,4096,1032193,516/1547,guard2_boundary (must pass),12450,0,0,0,-30444,1539,0,0,1,90,12359,True
+ALL,4096,1032193,1/1033,guard2_boundary (must pass),12450,0,0,0,-59,9273,0,74,916,16,11444,True
+ALL,4096,65537,1/33,t65537_Youden_seed0_calibrated,12450,0,0,0,-59,273,28,66,654,24,11706,True
+ALL,4096,65537,32/97,guard2_boundary (must pass),12450,0,0,0,-1888,105,0,0,1,90,12359,True
+ALL,4096,65537,1/66,guard2_boundary (must pass),12450,0,0,0,-59,570,0,74,916,16,11444,True
+ALL,8192,1032193,1/59,operational_Youden_seed0_calibrated; representative_Youden_median_over_seeds,12580,0,0,0,-90,1190,12,70,942,20,11548,True
+ALL,8192,1032193,1/17,operational_F1_seed0_calibrated (extra),12580,0,0,0,-90,308,14,16,116,74,12374,True
+ALL,8192,1032193,2/45,representative_F1_median_over_seeds (extra),12580,0,0,0,-180,847,0,24,307,66,12183,True
+ALL,8192,1032193,1/80,stress_largest_b_selected (extra),12580,0,0,0,-90,1631,12,72,1294,18,11196,True
+ALL,8192,1032193,516/1547,guard2_boundary (must pass),12580,0,0,0,-46441,7203,0,0,1,90,12489,True
+ALL,8192,1032193,1/1033,guard2_boundary (must pass),12580,0,0,0,-90,21644,0,74,1340,16,11150,True
+ALL,8192,65537,1/59,t65537_Youden_seed0_calibrated,12580,0,0,0,-90,1190,12,70,942,20,11548,True
+ALL,8192,65537,32/97,guard2_boundary (must pass),12580,0,0,0,-2880,469,0,0,1,90,12489,True
+ALL,8192,65537,1/66,guard2_boundary (must pass),12580,0,0,0,-90,1337,17,70,1051,20,11439,True
