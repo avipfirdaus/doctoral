@@ -1,0 +1,9 @@
+# 2026-12-06 12:37:55 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 -I -c "import json,hashlib;m=json.load(open('data/processed/wp1b_carrier_REAL_2026-12-01/manifest_REAL.json'));[print(k, 'OK' if hashlib.sha256(open(v['npy'],'rb').read()).hexdigest()==v['npy_sha256'] else 'CHANGED') for k,v in m['matrices'].items()]"; git status --short data/processed/wp1b_carrier_REAL_2026-12-01; ls -1 data/processed/wp4a_spikein_SYNTHETIC_2026-12-06 | wc -l
+JPT_L4096 OK
+JPT_L8192 OK
+EAS_L4096 OK
+EAS_L8192 OK
+ALL_L4096 OK
+ALL_L8192 OK
+18

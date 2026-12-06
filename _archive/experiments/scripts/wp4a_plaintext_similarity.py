@@ -1,0 +1,914 @@
+#!/usr/bin/env python3
+"""
+wp4a_plaintext_similarity.py — WP4a: plaintext similarity ROC/PR and calibration of tau = a/b (C1), 2026-12-06.
+
+Controlled benchmark with a synthetic ClinVar spike-in on real 1000G carrier vectors.
+  * Background = REAL WP1b carrier matrices (data/processed/wp1b_carrier_REAL_2026-12-01/), opened read-only;
+    their SHA-256 is checked against manifest_REAL.json before and after the run. They are never written.
+  * Spike-in = SYNTHETIC (planted on an in-memory copy). Every output carries the --data-label.
+
+Design (decisions Q39-Q45, brief research_management/task_specs/WP4a_plaintext_similarity_roc_tau.md)
+------------------------------------------------------------------------------------------------------
+Signature (G-c): one gene, allelic heterogeneity. A configuration has a pool of M ClinVar P/LP SNVs of one gene,
+placed in the first M reserved slots (POS order) of the panel; the other 64 - M reserved slots are UNUSED (all 0;
+WP4 must set the binary-check mask m_j = 0 there, REV17 M1). Locus values for non-planted rows are the REAL
+ALT-carrier bits from clinvar_plp_in1000G_<tier>_REAL.npy; loci absent from 1000G are filled with 0 under the
+explicit assumption "absent from the 1000G site list = homozygous REF" (ASSUMED_HOMREF).
+Each case draws a uniform m-subset of the M loci; each drawn locus is set to 1 (OR with the REAL bit) with
+probability p ("penetrance / detection"). Loci of a pool: the gene's loci present in 1000G (same POS/REF/ALT,
+site not shared), ranked by (>=2 stars first, then SHA-256 rank with salt WP4a-sig-v1); if M exceeds that number,
+the pool is extended with >=2-star ClinVar SNVs of the same gene absent from 1000G (no other allele at that POS
+in 1000G), SHA-256 ranked.
+
+Split (G-l): per seed, every one of the 2,504 sample IDs gets calib/test 50/50, stratified by population (pop),
+at the ID level, so the same individual has the same split in JPT, EAS and ALL (no JPT test sample can enter
+EAS or ALL calibration). Per tier, 20 cases: 10 drawn from the tier's calib IDs, 10 from its test IDs
+(cases are identical for L = 4096 and L = 8192; for ALL they are drawn from samples kept in both L).
+Pairs: within a split only; queries = the split's cases; records = every kept row of that split except the
+query (ordered pairs). Positive = record is a case (same signature), negative = record is not a case.
+
+Metrics per pair: Jaccard <q,x>/(|q|+|x|-<q,x>), cosine <q,x>/sqrt(|q||x|), Hamming |q|+|x|-2<q,x> (score =
+-Hamming; Hamming == SMC at fixed L), and the size-leakage control "norm only" (score = |x_i| of the record).
+AUC = Mann-Whitney with ties 1/2; AUPRC = average precision (step-wise, ties grouped).
+
+Calibration of tau (calibration split only): objective F1 (primary) and Youden J (secondary). The objective is
+piecewise constant in tau, so for each interval (J_(k+1), J_(k)] the simplest fraction a/b (smallest b, then
+smallest a) that satisfies Guard 2 for plaintext modulus t and w = 500 is chosen:
+  max(2 a w, (b - a) w) <= (t - 1) / 2,  t in {1032193, 65537}.
+Among intervals with the best objective, the fraction with the smallest b is taken (tie: larger tau).
+Test metrics use the integer offset Z = (a+b)<q,x> - a(|q|+|x|) >= 0.
+
+Cross-check (reference for WP4/BFV): for every selected tau, I(Z >= 0) (int64) is compared with the exact
+rational test Fraction(<q,x>, |q u x|) >= Fraction(a, b) on every case-vs-record pair of the tier (both splits),
+and for the primary configuration, seed 0, on every unordered pair of distinct rows of the tier.
+
+Usage (repo root):
+  python3 experiments/scripts/wp4a_plaintext_similarity.py --data-label SYNTHETIC_spikein_REAL_bg \
+     --real-dir data/processed/wp1b_carrier_REAL_2026-12-01 \
+     --outdir experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_2026-12-06 \
+     --export-dir data/processed/wp4a_spikein_SYNTHETIC_2026-12-06
+  python3 experiments/scripts/wp4a_plaintext_similarity.py --data-label SYNTHETIC_selftest --selftest
+"""
+import argparse
+import csv
+import datetime
+import hashlib
+import json
+import math
+import os
+import platform
+import sys
+import time
+from fractions import Fraction
+
+import numpy as np
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+TIERS = ("JPT", "EAS", "ALL")
+LS = (4096, 8192)
+W_GUARD = 500
+T_MODS = (1032193, 65537)
+BASE_SEED = 20261206
+SIG_SALT = "WP4a-sig-v1"
+METRICS = ("jaccard", "cosine", "neg_hamming", "norm_only")
+ALLOWED_LABELS = ("SYNTHETIC_spikein_REAL_bg", "SYNTHETIC_selftest")
+
+# name: gene, pool size M, subset size m, penetrance/detection p, primary flag
+CONFIGS = [
+    ("PLA2G6_M4_m2_p100", "PLA2G6", 4, 2, 1.00, True),
+    ("PLA2G6_M4_m2_p085", "PLA2G6", 4, 2, 0.85, False),
+    ("PLA2G6_M3_m2_p100", "PLA2G6", 3, 2, 1.00, False),
+    ("ARSA_M5_m2_p100", "ARSA", 5, 2, 1.00, False),
+    ("PLA2G6_M10_m2_p100", "PLA2G6", 10, 2, 1.00, False),
+]
+
+
+def die(msg):
+    raise RuntimeError(msg)
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for b in iter(lambda: fh.read(1 << 22), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def read_tsv(path):
+    with open(path) as fh:
+        lines = [l for l in fh if not l.startswith("#")]
+    return list(csv.DictReader(lines, delimiter="\t"))
+
+
+# ----------------------------------------------------------------------------------------------- metrics
+def auc(scores, labels):
+    """Mann-Whitney AUC, ties count 1/2."""
+    s = np.asarray(scores, float)
+    y = np.asarray(labels, bool)
+    n1 = int(y.sum())
+    n0 = len(y) - n1
+    if n1 == 0 or n0 == 0:
+        return float("nan")
+    _, inv, cnt = np.unique(s, return_inverse=True, return_counts=True)
+    cum = np.cumsum(cnt)
+    avg_rank = (cum - cnt + 1 + cum) / 2.0
+    r = avg_rank[inv]
+    return float((r[y].sum() - n1 * (n1 + 1) / 2.0) / (n1 * n0))
+
+
+def pr_roc_points(scores, labels):
+    """Thresholds = distinct scores (descending); returns tp, fp at each threshold (predict score >= thr)."""
+    s = np.asarray(scores, float)
+    y = np.asarray(labels, bool)
+    order = np.argsort(-s, kind="mergesort")
+    s, y = s[order], y[order]
+    last = np.r_[np.nonzero(np.diff(s))[0], len(s) - 1]
+    tp = np.cumsum(y)[last]
+    fp = np.cumsum(~y)[last]
+    return s[last], tp, fp
+
+
+def average_precision(scores, labels):
+    y = np.asarray(labels, bool)
+    P = int(y.sum())
+    if P == 0:
+        return float("nan")
+    _, tp, fp = pr_roc_points(scores, labels)
+    prec = tp / (tp + fp)
+    rec = tp / P
+    rec_prev = np.r_[0.0, rec[:-1]]
+    return float(((rec - rec_prev) * prec).sum())
+
+
+def pair_scores(inter, wq, wd):
+    inter = inter.astype(np.float64)
+    wq = wq.astype(np.float64)
+    wd = wd.astype(np.float64)
+    union = wq + wd - inter
+    return {"jaccard": inter / union, "cosine": inter / np.sqrt(wq * wd),
+            "neg_hamming": -(wq + wd - 2 * inter), "norm_only": wd.copy()}
+
+
+# ------------------------------------------------------------------------------------- tau calibration
+def guard2_ok(a, b, t, w=W_GUARD):
+    half = (t - 1) // 2
+    return 2 * a * w <= half and (b - a) * w <= half
+
+
+def simplest_feasible(lo, hi, t, w=W_GUARD):
+    """Smallest-denominator fraction a/b (then smallest a) with lo < a/b <= hi, 0 < a <= b, Guard 2 for t.
+    lo, hi are Fractions with 0 <= lo < hi <= 1. Returns (a, b) or None."""
+    half = (t - 1) // 2
+    A = half // (2 * w)          # a <= A
+    D = half // w                # b - a <= D
+    for b in range(1, A + D + 1):
+        a_lo = (lo.numerator * b) // lo.denominator + 1          # smallest a with a/b > lo
+        a_hi = (hi.numerator * b) // hi.denominator              # largest a with a/b <= hi
+        a_lo = max(a_lo, 1, b - D)
+        a_hi = min(a_hi, b, A)
+        if a_lo <= a_hi:
+            return a_lo, b
+    return None
+
+
+def calibrate(inter, union, labels, objective, t):
+    """Choose tau = a/b on calibration pairs. inter/union int arrays (J = inter/union exactly)."""
+    y = np.asarray(labels, bool)
+    P = int(y.sum())
+    Nn = len(y) - P
+    g = np.gcd(inter, union)
+    num, den = inter // g, union // g
+    key = num.astype(np.float64) / den.astype(np.float64)   # distinct rationals with den <= ~1e3: exact order
+    order = np.argsort(-key, kind="mergesort")
+    ks, ys, nums, dens = key[order], y[order], num[order], den[order]
+    last = np.r_[np.nonzero(np.diff(ks))[0], len(ks) - 1]
+    tp = np.cumsum(ys)[last]
+    fp = np.cumsum(~ys)[last]
+    vals = [Fraction(int(nums[i]), int(dens[i])) for i in last]
+    levels = []
+    for k, v in enumerate(vals):
+        if v <= 0:
+            continue
+        lo = vals[k + 1] if k + 1 < len(vals) else Fraction(0)
+        lo = max(lo, Fraction(0))
+        TP, FP = int(tp[k]), int(fp[k])
+        FN = P - TP
+        if objective == "F1":
+            obj = 2 * TP / (2 * TP + FP + FN) if (2 * TP + FP + FN) else 0.0
+        else:
+            obj = TP / P - FP / Nn
+        levels.append((round(obj, 12), lo, v, TP, FP))
+    if not levels:
+        return None
+    for objv in sorted({l[0] for l in levels}, reverse=True):
+        best = None
+        for (o, lo, hi, TP, FP) in levels:
+            if o != objv:
+                continue
+            ab = simplest_feasible(lo, hi, t)
+            if ab is None:
+                continue
+            cand = (ab[1], -Fraction(*ab), ab, TP, FP)
+            if best is None or cand[:2] < best[:2]:
+                best = cand
+        if best is not None:
+            a, b = best[2]
+            TP, FP = best[3], best[4]
+            return {"a": a, "b": b, "tau": a / b, "cal_obj": objv, "cal_TP": TP, "cal_FP": FP,
+                    "cal_TPR": TP / P, "cal_FPR": FP / Nn, "cal_P": P, "cal_N": Nn}
+    return None
+
+
+def apply_tau(a, b, inter, wq, wd, labels):
+    Z = (a + b) * inter.astype(np.int64) - a * (wq.astype(np.int64) + wd.astype(np.int64))
+    pred = Z >= 0
+    y = np.asarray(labels, bool)
+    TP = int((pred & y).sum()); FP = int((pred & ~y).sum())
+    FN = int((~pred & y).sum()); TN = int((~pred & ~y).sum())
+    return {"TP": TP, "FP": FP, "FN": FN, "TN": TN,
+            "TPR": TP / (TP + FN) if TP + FN else float("nan"),
+            "FPR": FP / (FP + TN) if FP + TN else float("nan"),
+            "precision": TP / (TP + FP) if TP + FP else float("nan"),
+            "F1": 2 * TP / (2 * TP + FP + FN) if (2 * TP + FP + FN) else float("nan")}
+
+
+def verify_Z_vs_rational(a, b, inter, wq, wd):
+    """I(Z >= 0) (int64) vs Fraction(inter, union) >= Fraction(a, b) on every pair. Returns (n, mismatches, Zmin, Zmax)."""
+    inter = inter.astype(np.int64); wq = wq.astype(np.int64); wd = wd.astype(np.int64)
+    if (wq < 1).any() or (wd < 1).any():
+        die("Guard 1 violated: empty vector in verification")
+    Z = (a + b) * inter - a * (wq + wd)
+    zbit = Z >= 0
+    union = wq + wd - inter
+    keyarr = inter * (1 << 32) + union
+    uk, inv = np.unique(keyarr, return_inverse=True)
+    tau = Fraction(a, b)
+    rat = np.array([Fraction(int(k >> 32), int(k & 0xFFFFFFFF)) >= tau for k in uk], dtype=bool)
+    mism = int((rat[inv] != zbit).sum())
+    return int(Z.size), mism, int(Z.min()), int(Z.max())
+
+
+# ------------------------------------------------------------------------------------------ data model
+def load_real(real_dir):
+    man = json.load(open(os.path.join(real_dir, "manifest_REAL.json")))
+    if man.get("label") != "REAL":
+        die("manifest label is not REAL")
+    R = int(man["params"]["reserved_R"])
+    data, hashes = {}, {}
+    for t in TIERS:
+        for L in LS:
+            tag = f"{t}_L{L}"
+            m = man["matrices"][tag]
+            path = os.path.join(REPO, m["npy"])
+            h = sha256_file(path)
+            if h != m["npy_sha256"]:
+                die(f"REAL matrix {tag} differs from manifest")
+            hashes[path] = h
+            Xb = np.load(path, mmap_mode="r")
+            samples = read_tsv(os.path.join(REPO, m["samples_tsv"]))
+            kept = [s for s in samples if s["status"] == "kept"]
+            if Xb.shape != (len(kept), L - R):
+                die(f"{tag}: shape {Xb.shape} != ({len(kept)}, {L - R})")
+            if [int(s["matrix_row"]) for s in kept] != list(range(len(kept))):
+                die(f"{tag}: matrix_row order unexpected")
+            data[tag] = {"Xb": Xb, "kept": kept, "Lbg": L - R, "all_samples": samples}
+    cv = {}
+    for t in TIERS:
+        p_npy = os.path.join(real_dir, f"clinvar_plp_in1000G_{t}_REAL.npy")
+        hashes[p_npy] = sha256_file(p_npy)
+        rows = read_tsv(os.path.join(real_dir, f"clinvar_plp_in1000G_{t}_REAL.tsv"))
+        cv[t] = {"rows": rows, "mat": np.load(p_npy, mmap_mode="r")}
+    return man, R, data, cv, hashes
+
+
+def star_rank(key):
+    return hashlib.sha256(f"{SIG_SALT}|{key}".encode()).hexdigest()
+
+
+def build_signatures(cv, loci_csv):
+    """Signature pools per config. Uses the EAS TSV for the in-1000G list (same 43 rows in every tier)."""
+    rows = cv["EAS"]["rows"]
+    allcv = list(csv.DictReader(open(loci_csv)))
+    sigs = {}
+    for name, gene, M, m, p, prim in CONFIGS:
+        in1k = []
+        for j, r in enumerate(rows):
+            if r["gene"] != gene or r["site_shared"] != "False":
+                continue
+            if r["carrier_allele"] != r["ALT"]:
+                die(f"{gene} {r['POS']}: carrier allele is not ALT")
+            key = f"22:{r['POS']}:{r['REF']}:{r['ALT']}"
+            in1k.append({"key": key, "POS": int(r["POS"]), "REF": r["REF"], "ALT": r["ALT"], "gene": gene,
+                         "stars": int(r["stars"]), "cv_row": j, "status": "SIGNATURE_IN_1000G"})
+        in1k.sort(key=lambda d: (d["stars"] < 2, star_rank(d["key"])))
+        pool = in1k[:M]
+        if M > len(in1k):
+            absent = []
+            for r in allcv:
+                if r["gene"] != gene or r["in_1000G"] != "False" or r["pos_in_1000G_other_allele"] != "":
+                    continue
+                if int(r["stars"]) < 2:
+                    continue
+                key = f"22:{r['pos']}:{r['ref']}:{r['alt']}"
+                absent.append({"key": key, "POS": int(r["pos"]), "REF": r["ref"], "ALT": r["alt"], "gene": gene,
+                               "stars": int(r["stars"]), "cv_row": None, "status": "SIGNATURE_ASSUMED_HOMREF",
+                               "clinvar_id": r["clinvar_id"]})
+            absent.sort(key=lambda d: star_rank(d["key"]))
+            pool += absent[:M - len(in1k)]
+        if len(pool) != M:
+            die(f"{name}: only {len(pool)} loci available for M = {M}")
+        if len({d["POS"] for d in pool}) != M:
+            die(f"{name}: duplicate POS in pool")
+        pool.sort(key=lambda d: d["POS"])
+        sigs[name] = {"gene": gene, "M": M, "m": m, "p": p, "primary": prim, "loci": pool}
+    return sigs
+
+
+def global_split(all_samples, seed):
+    """ID-level calib/test split, 50/50 per population; identical for every tier."""
+    rng = np.random.default_rng([BASE_SEED, seed, 7])
+    bypop = {}
+    for s in all_samples:
+        bypop.setdefault(s["pop"], []).append(s["sample"])
+    split = {}
+    for pop in sorted(bypop):
+        ids = sorted(bypop[pop])
+        perm = rng.permutation(len(ids))
+        half = len(ids) // 2
+        for r, i in enumerate(perm):
+            split[ids[i]] = "calib" if r < half else "test"
+    return split
+
+
+def choose_cases(data, tier, split, seed, n_per_split):
+    kept4 = {s["sample"] for s in data[f"{tier}_L4096"]["kept"]}
+    kept8 = {s["sample"] for s in data[f"{tier}_L8192"]["kept"]}
+    elig = sorted(kept4 & kept8)
+    rng = np.random.default_rng([BASE_SEED, seed, TIERS.index(tier), 11])
+    cases = {}
+    for sp in ("calib", "test"):
+        pool = [s for s in elig if split[s] == sp]
+        pick = rng.choice(len(pool), size=n_per_split, replace=False)
+        cases[sp] = sorted(pool[i] for i in pick)
+    return cases
+
+
+def plant_pattern(sig, case_ids, seed, tier, cfg_idx):
+    """Per case: sorted list of pool indices set to 1."""
+    rng = np.random.default_rng([BASE_SEED, seed, TIERS.index(tier), cfg_idx, 13])
+    pat = {}
+    for cid in case_ids:
+        sub = rng.choice(sig["M"], size=sig["m"], replace=False)
+        keep = rng.random(sig["m"]) < sig["p"]
+        pat[cid] = sorted(int(x) for x, k in zip(sub, keep) if k)
+    return pat
+
+
+def reserved_block(sig, data_tl, cv_t, pat):
+    """N x M uint8 block (signature loci values incl. planting) + per-locus REAL carriers among non-planted rows."""
+    kept = data_tl["kept"]
+    tier_idx = np.array([int(s["tier_index"]) for s in kept])
+    N = len(kept)
+    Rm = np.zeros((N, sig["M"]), dtype=np.uint8)
+    for c, loc in enumerate(sig["loci"]):
+        if loc["cv_row"] is not None:
+            Rm[:, c] = np.asarray(cv_t["mat"][tier_idx, loc["cv_row"]], dtype=np.uint8)
+    real_carriers = Rm.sum(0).astype(int).tolist()
+    row_of = {s["sample"]: i for i, s in enumerate(kept)}
+    new_bits = 0
+    for cid, loci in pat.items():
+        r = row_of[cid]
+        for c in loci:
+            new_bits += int(Rm[r, c] == 0)
+            Rm[r, c] = 1
+    return Rm, real_carriers, new_bits
+
+
+# --------------------------------------------------------------------------------------------- selftest
+def selftest():
+    from scipy.stats import mannwhitneyu
+    rng = np.random.default_rng(1)
+    ok = 0
+    for _ in range(50):
+        n = int(rng.integers(5, 60))
+        s = rng.integers(0, 6, n).astype(float)
+        y = rng.random(n) < 0.3
+        if y.sum() == 0 or (~y).sum() == 0:
+            continue
+        u = mannwhitneyu(s[y], s[~y]).statistic / (y.sum() * (~y).sum())
+        if abs(u - auc(s, y)) > 1e-12:
+            die("auc mismatch vs scipy")
+        # AP brute force (threshold at each distinct score)
+        ap_b, prev_r = 0.0, 0.0
+        for thr in sorted(set(s), reverse=True):
+            pr = s >= thr
+            tp = (pr & y).sum()
+            r = tp / y.sum()
+            ap_b += (r - prev_r) * tp / pr.sum()
+            prev_r = r
+        if abs(ap_b - average_precision(s, y)) > 1e-12:
+            die("AP mismatch vs brute force")
+        ok += 1
+    # simplest_feasible vs brute force over Farey fractions
+    for _ in range(150):
+        b1, b2 = int(rng.integers(1, 120)), int(rng.integers(1, 120))
+        x1 = Fraction(int(rng.integers(0, b1 + 1)), b1)
+        x2 = Fraction(int(rng.integers(0, b2 + 1)), b2)
+        lo, hi = min(x1, x2), max(x1, x2)
+        if lo == hi:
+            continue
+        for t in T_MODS:
+            got = simplest_feasible(lo, hi, t)
+            best = None
+            half = (t - 1) // 2
+            for b in range(1, half // (2 * W_GUARD) + half // W_GUARD + 1):
+                for a in range(1, b + 1):
+                    if lo < Fraction(a, b) <= hi and guard2_ok(a, b, t):
+                        best = (a, b)
+                        break
+                if best:
+                    break
+            if got != best:
+                die(f"simplest_feasible mismatch {lo} {hi} {t}: {got} vs {best}")
+    # Z vs rational on random vectors
+    X = (rng.random((40, 300)) < 0.05).astype(np.uint8)
+    X[X.sum(1) == 0, 0] = 1
+    G = X.astype(np.int64) @ X.T.astype(np.int64)
+    w = X.sum(1)
+    iu = np.triu_indices(40, 1)
+    for a, b in [(1, 2), (1, 3), (3, 4), (1, 50), (7, 61), (516, 1548)]:
+        n, mm, _, _ = verify_Z_vs_rational(a, b, G[iu], w[iu[0]], w[iu[1]])
+        if mm:
+            die("Z vs rational mismatch in selftest")
+    print(f"SELFTEST OK: {ok} AUC/AP cases vs scipy/brute force; simplest_feasible vs brute force (t in {T_MODS}); "
+          f"Z vs Fraction on 780 pairs x 6 tau.")
+
+
+# ------------------------------------------------------------------------------------------------- main
+def mean_sd(v):
+    v = np.asarray([x for x in v if not (isinstance(x, float) and math.isnan(x))], float)
+    if len(v) == 0:
+        return {"mean": None, "sd": None, "min": None, "max": None, "n": 0}
+    return {"mean": float(v.mean()), "sd": float(v.std(ddof=1)) if len(v) > 1 else 0.0,
+            "min": float(v.min()), "max": float(v.max()), "n": int(len(v))}
+
+
+def fmt(ms, d=3):
+    if ms["n"] == 0:
+        return "n/a"
+    return f"{ms['mean']:.{d}f} ± {ms['sd']:.{d}f}"
+
+
+def fmt_rng(ms, d=3):
+    if ms["n"] == 0:
+        return "n/a"
+    return f"[{ms['min']:.{d}f}, {ms['max']:.{d}f}]"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--data-label", required=True, choices=ALLOWED_LABELS)
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--real-dir", default="data/processed/wp1b_carrier_REAL_2026-12-01")
+    ap.add_argument("--loci-csv", default="experiments/results/wp1b_carrier_REAL_2026-12-01/clinvar_gm_loci_REAL.csv")
+    ap.add_argument("--outdir")
+    ap.add_argument("--export-dir", help="write the primary configuration, seed 0, as .npy (SYNTHETIC) for WP4")
+    ap.add_argument("--seeds", type=int, default=20)
+    ap.add_argument("--n-cases-per-split", type=int, default=10)
+    ap.add_argument("--fig", help="optional ROC figure (PNG) for the primary configuration, test split")
+    a = ap.parse_args()
+    if a.selftest:
+        if a.data_label != "SYNTHETIC_selftest":
+            die("--selftest requires --data-label SYNTHETIC_selftest")
+        selftest()
+        return
+    if a.data_label != "SYNTHETIC_spikein_REAL_bg" or not a.outdir:
+        die("a real run needs --data-label SYNTHETIC_spikein_REAL_bg and --outdir")
+    LABEL = a.data_label
+    t0 = time.time()
+    real_dir = os.path.join(REPO, a.real_dir)
+    outdir = os.path.join(REPO, a.outdir)
+    os.makedirs(outdir, exist_ok=True)
+    man, R, data, cv, hashes = load_real(real_dir)
+    sigs = build_signatures(cv, os.path.join(REPO, a.loci_csv))
+    all_samples = data["ALL_L8192"]["all_samples"]
+    if len(all_samples) != 2504:
+        die("expected 2504 samples in samples_ALL_L8192_REAL.tsv")
+    meta = {s["sample"]: s for s in all_samples}
+    script_sha = sha256_file(os.path.abspath(__file__))
+
+    # float32 background + weights once per tier x L
+    bg = {}
+    for tag, d in data.items():
+        Xf = np.asarray(d["Xb"], dtype=np.float32)
+        w = np.asarray(d["Xb"], dtype=np.uint8).sum(1).astype(np.int64)
+        if (w < 1).any():
+            die(f"{tag}: Guard 1 violated in REAL background")
+        q13, q23 = np.quantile(w, [1 / 3, 2 / 3])
+        bg[tag] = {"Xf": Xf, "w": w, "cut": (float(q13), float(q23))}
+
+    auc_rows, tau_rows, case_rows, plant_rows = [], [], [], []
+    strata_acc = {}   # (cfg, tag, stype, stratum) -> {metric: [scores], 'y': []}
+    roc_acc = {}      # (tag, metric) -> scores/labels pooled over seeds (primary, test)
+    verify_rows = []
+    sig_rows = []
+    export_info = {}
+    for name, s in sigs.items():
+        for c, loc in enumerate(s["loci"]):
+            sig_rows.append({"config": name, "pool_index": c, "key": loc["key"], "gene": loc["gene"],
+                             "stars": loc["stars"], "status": loc["status"],
+                             "reserved_col_L4096": 4096 - R + c, "reserved_col_L8192": 8192 - R + c})
+
+    for seed in range(a.seeds):
+        split = global_split(all_samples, seed)
+        for tier in TIERS:
+            cases = choose_cases(data, tier, split, seed, a.n_cases_per_split)
+            case_ids = cases["calib"] + cases["test"]
+            for sp in ("calib", "test"):
+                for cid in cases[sp]:
+                    case_rows.append({"seed": seed, "tier": tier, "sample": cid, "pop": meta[cid]["pop"],
+                                      "super_pop": meta[cid]["super_pop"], "split": sp})
+            for L in LS:
+                tag = f"{tier}_L{L}"
+                d = data[tag]
+                kept = d["kept"]
+                N = len(kept)
+                row_of = {x["sample"]: i for i, x in enumerate(kept)}
+                sp_arr = np.array([split[x["sample"]] for x in kept])
+                case_rows_idx = np.array([row_of[c] for c in case_ids])
+                is_case = np.zeros(N, bool)
+                is_case[case_rows_idx] = True
+                Gbg = (bg[tag]["Xf"][case_rows_idx] @ bg[tag]["Xf"].T).astype(np.int64)   # 20 x N, exact
+                wbg = bg[tag]["w"]
+                grp = np.array([x["super_pop"] if tier == "ALL" else x["pop"] for x in kept])
+                for ci, (name, s) in enumerate(sigs.items()):
+                    pat = plant_pattern(s, case_ids, seed, tier, ci)
+                    Rm, real_car, new_bits = reserved_block(s, d, cv[tier], pat)
+                    if L == 4096:
+                        for cid in case_ids:
+                            plant_rows.append({"seed": seed, "tier": tier, "config": name, "sample": cid,
+                                               "planted_loci": ";".join(s["loci"][k]["key"] for k in pat[cid]),
+                                               "n_planted": len(pat[cid])})
+                    Rf = Rm.astype(np.int64)
+                    inter_all = Gbg + Rf[case_rows_idx] @ Rf.T            # 20 x N
+                    w_all = wbg + Rf.sum(1)
+                    if w_all.max() > W_GUARD:
+                        die(f"{tag}: |x| > w_max after planting")
+                    # observed |x_i| (after planting), cut points = tertiles of the REAL background weights
+                    stratum_w = np.digitize(w_all, bg[tag]["cut"], right=True)   # 0 low, 1 mid, 2 high
+                    per_split = {}
+                    for sp in ("calib", "test"):
+                        qi = [k for k, c in enumerate(case_ids) if split[c] == sp]
+                        recs = np.nonzero(sp_arr == sp)[0]
+                        I, Wq, Wd, Y, REC = [], [], [], [], []
+                        for k in qi:
+                            qrow = case_rows_idx[k]
+                            rr = recs[recs != qrow]
+                            I.append(inter_all[k, rr]); Wq.append(np.full(len(rr), w_all[qrow]))
+                            Wd.append(w_all[rr]); Y.append(is_case[rr]); REC.append(rr)
+                        I, Wq, Wd = np.concatenate(I), np.concatenate(Wq), np.concatenate(Wd)
+                        Y, REC = np.concatenate(Y), np.concatenate(REC)
+                        per_split[sp] = (I, Wq, Wd, Y, REC)
+                        sc = pair_scores(I, Wq, Wd)
+                        for met in METRICS:
+                            auc_rows.append({"config": name, "tier": tier, "L": L, "seed": seed, "split": sp,
+                                             "metric": met, "AUC": auc(sc[met], Y), "AUPRC": average_precision(sc[met], Y),
+                                             "n_pos": int(Y.sum()), "n_neg": int((~Y).sum()),
+                                             "prevalence": float(Y.mean())})
+                        if sp == "test":
+                            for stype, lab in (("obs_weight_tertile", stratum_w[REC]), ("group", grp[REC])):
+                                for st in np.unique(lab):
+                                    msk = lab == st
+                                    acc = strata_acc.setdefault((name, tag, stype, str(st)),
+                                                                {"y": [], **{m: [] for m in METRICS}})
+                                    acc["y"].append(Y[msk])
+                                    for met in METRICS:
+                                        acc[met].append(sc[met][msk])
+                            if s["primary"]:
+                                for met in METRICS:
+                                    ra = roc_acc.setdefault((tag, met), {"s": [], "y": []})
+                                    ra["s"].append(sc[met]); ra["y"].append(Y)
+                    # calibration -> test
+                    Ic, Wqc, Wdc, Yc, _ = per_split["calib"]
+                    It, Wqt, Wdt, Yt, _ = per_split["test"]
+                    for objective in ("F1", "Youden"):
+                        for tmod in T_MODS:
+                            cal = calibrate(Ic, Wqc + Wdc - Ic, Yc, objective, tmod)
+                            row = {"config": name, "tier": tier, "L": L, "seed": seed, "objective": objective, "t": tmod}
+                            if cal is None:
+                                row.update({"a": None, "b": None, "tau": None})
+                                tau_rows.append(row)
+                                continue
+                            te = apply_tau(cal["a"], cal["b"], It, Wqt, Wdt, Yt)
+                            # cross-check on every case-vs-record pair of the tier (both splits)
+                            qq = np.repeat(np.arange(len(case_ids)), N)
+                            rr = np.tile(np.arange(N), len(case_ids))
+                            keep = case_rows_idx[qq] != rr
+                            n, mm, zmin, zmax = verify_Z_vs_rational(cal["a"], cal["b"], inter_all.ravel()[keep],
+                                                                     w_all[case_rows_idx][qq][keep], w_all[rr][keep])
+                            half = (tmod - 1) // 2
+                            row.update({k: cal[k] for k in ("a", "b", "tau", "cal_obj", "cal_TPR", "cal_FPR")})
+                            row.update({f"test_{k}": v for k, v in te.items()})
+                            row.update({"guard2_ok": guard2_ok(cal["a"], cal["b"], tmod), "verify_pairs": n,
+                                        "verify_mismatch": mm, "Zmin_obs": zmin, "Zmax_obs": zmax,
+                                        "Z_within_half_t": (-half <= zmin and zmax <= half)})
+                            tau_rows.append(row)
+                    # all-vs-all verification + export: primary configuration, seed 0
+                    if s["primary"] and seed == 0:
+                        X = np.concatenate([np.asarray(d["Xb"], dtype=np.uint8), np.zeros((N, R), np.uint8)], axis=1)
+                        X[:, d["Lbg"]:d["Lbg"] + s["M"]] = Rm
+                        Xf = X.astype(np.float32)
+                        Gfull = (Xf @ Xf.T).astype(np.int64)
+                        wf = X.sum(1).astype(np.int64)
+                        if not np.array_equal(wf, w_all):
+                            die("weight mismatch between full and block computation")
+                        if not np.array_equal(Gfull[case_rows_idx], inter_all):
+                            die("inner-product mismatch between full and block computation")
+                        iu = np.triu_indices(N, 1)
+                        taus = sorted({(r["a"], r["b"]) for r in tau_rows
+                                       if r["config"] == name and r["tier"] == tier and r["L"] == L and r["a"]})
+                        verify_rows.append({"tag": tag, "N": N, "pairs": int(len(iu[0])), "taus": []})
+                        for (aa, bb) in taus:
+                            n, mm, zmin, zmax = verify_Z_vs_rational(aa, bb, Gfull[iu], wf[iu[0]], wf[iu[1]])
+                            verify_rows[-1]["taus"].append({"a": aa, "b": bb, "pairs": n, "mismatch": mm,
+                                                            "Zmin": zmin, "Zmax": zmax})
+                        if a.export_dir:
+                            ed = os.path.join(REPO, a.export_dir)
+                            os.makedirs(ed, exist_ok=True)
+                            npy = os.path.join(ed, f"X_{tag}_{name}_seed0_{LABEL}.npy")
+                            np.save(npy, X)
+                            lab = os.path.join(ed, f"rows_{tag}_{name}_seed0_{LABEL}.tsv")
+                            with open(lab, "w", newline="") as fh:
+                                wr = csv.writer(fh, delimiter="\t", lineterminator="\n")
+                                wr.writerow([f"# label={LABEL}", "controlled benchmark: SYNTHETIC ClinVar spike-in on REAL 1000G background"])
+                                wr.writerow(["matrix_row", "sample", "pop", "super_pop", "split_seed0", "is_case_SYNTHETIC",
+                                             "planted_loci", "weight"])
+                                for i, x in enumerate(kept):
+                                    cid = x["sample"]
+                                    wr.writerow([i, cid, x["pop"], x["super_pop"], split[cid], int(is_case[i]),
+                                                 ";".join(s["loci"][k]["key"] for k in pat.get(cid, [])), int(wf[i])])
+                            cols = os.path.join(ed, f"reserved_cols_{tag}_{name}_{LABEL}.tsv")
+                            with open(cols, "w", newline="") as fh:
+                                wr = csv.writer(fh, delimiter="\t", lineterminator="\n")
+                                wr.writerow([f"# label={LABEL}", "m_j = binary-check mask for WP4 (REV17 M1: 0 on UNUSED reserved slots)"])
+                                wr.writerow(["col", "status", "key", "gene", "stars", "m_j"])
+                                for c in range(R):
+                                    if c < s["M"]:
+                                        loc = s["loci"][c]
+                                        wr.writerow([d["Lbg"] + c, loc["status"], loc["key"], loc["gene"], loc["stars"], 1])
+                                    else:
+                                        wr.writerow([d["Lbg"] + c, "UNUSED", "", "", "", 0])
+                            export_info[tag] = {"npy": os.path.relpath(npy, REPO), "npy_sha256": sha256_file(npy),
+                                                "rows_tsv": os.path.relpath(lab, REPO),
+                                                "reserved_cols_tsv": os.path.relpath(cols, REPO), "shape": list(X.shape)}
+                    if seed == 0:
+                        s.setdefault("real_carriers", {})[tag] = real_car
+        print(f"seed {seed} done ({time.time() - t0:.1f} s)", flush=True)
+
+    # REAL files unchanged?
+    for path, h in hashes.items():
+        if sha256_file(path) != h:
+            die(f"REAL file changed during run: {path}")
+
+    # ------------------------------------------------------------------ aggregate
+    def sel(rows, **kw):
+        return [r for r in rows if all(r.get(k) == v for k, v in kw.items())]
+
+    summary = {}
+    for name in sigs:
+        for t in TIERS:
+            for L in LS:
+                for met in METRICS:
+                    rr = sel(auc_rows, config=name, tier=t, L=L, metric=met, split="test")
+                    summary[(name, t, L, met)] = {"AUC": mean_sd([r["AUC"] for r in rr]),
+                                                  "AUPRC": mean_sd([r["AUPRC"] for r in rr]),
+                                                  "prevalence": mean_sd([r["prevalence"] for r in rr])}
+    tau_summary = {}
+    for name in sigs:
+        for t in TIERS:
+            for L in LS:
+                for obj in ("F1", "Youden"):
+                    for tmod in T_MODS:
+                        rr = sel(tau_rows, config=name, tier=t, L=L, objective=obj, t=tmod)
+                        okr = [r for r in rr if r["a"]]
+                        fr = {}
+                        for r in okr:
+                            fr[f"{r['a']}/{r['b']}"] = fr.get(f"{r['a']}/{r['b']}", 0) + 1
+                        tau_summary[(name, t, L, obj, tmod)] = {
+                            "n_seeds": len(rr), "n_feasible": len(okr),
+                            "tau_counts": dict(sorted(fr.items(), key=lambda kv: -kv[1])),
+                            "tau": mean_sd([r["tau"] for r in okr]),
+                            "b": mean_sd([r["b"] for r in okr]),
+                            "cal_obj": mean_sd([r["cal_obj"] for r in okr]),
+                            **{k: mean_sd([r[f"test_{k}"] for r in okr]) for k in ("TPR", "FPR", "precision", "F1")},
+                            "test_TP_FP_sum": [sum(r["test_TP"] for r in okr), sum(r["test_FP"] for r in okr)],
+                            "verify_pairs": sum(r["verify_pairs"] for r in okr),
+                            "verify_mismatch": sum(r["verify_mismatch"] for r in okr),
+                            "guard2_all_ok": all(r["guard2_ok"] for r in okr),
+                            "Z_within_half_t_all": all(r["Z_within_half_t"] for r in okr),
+                            "Zmin": min([r["Zmin_obs"] for r in okr], default=None),
+                            "Zmax": max([r["Zmax_obs"] for r in okr], default=None)}
+    strata = []
+    for (name, tag, stype, st), acc in strata_acc.items():
+        y = np.concatenate(acc["y"])
+        row = {"config": name, "tag": tag, "stratum_type": stype, "stratum": st,
+               "n_pos": int(y.sum()), "n_neg": int((~y).sum())}
+        for met in METRICS:
+            row[f"AUC_{met}"] = auc(np.concatenate(acc[met]), y) if y.sum() and (~y).sum() else float("nan")
+        strata.append(row)
+
+    # ------------------------------------------------------------------ outputs
+    date = "2026-12-06"
+    def wcsv(fn, rows):
+        if not rows:
+            return
+        keys = list(rows[0].keys())
+        for r in rows:
+            for k in r:
+                if k not in keys:
+                    keys.append(k)
+        with open(os.path.join(outdir, fn), "w", newline="") as fh:
+            wr = csv.DictWriter(fh, fieldnames=keys, lineterminator="\n")
+            wr.writeheader()
+            for r in rows:
+                wr.writerow(r)
+    wcsv(f"wp4a_auc_runs_{LABEL}.csv", auc_rows)
+    wcsv(f"wp4a_tau_runs_{LABEL}.csv", tau_rows)
+    wcsv(f"wp4a_strata_test_pooled_{LABEL}.csv", strata)
+    wcsv(f"wp4a_cases_{LABEL}.csv", case_rows)
+    wcsv(f"wp4a_planted_{LABEL}.csv", plant_rows)
+    wcsv(f"wp4a_signature_loci_{LABEL}.csv", sig_rows)
+
+    fig_path = None
+    if a.fig:
+        try:
+            import matplotlib
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            fig, axes = plt.subplots(2, 3, figsize=(13, 8.2), sharex=True, sharey=True)
+            colors = {"jaccard": "#2a6fdb", "cosine": "#1a9e77", "neg_hamming": "#d95f02", "norm_only": "#7f7f7f"}
+            names = {"jaccard": "Jaccard", "cosine": "cosine", "neg_hamming": "Hamming", "norm_only": "|x_i| only"}
+            for i, L in enumerate(LS):
+                for j, t in enumerate(TIERS):
+                    ax = axes[i, j]
+                    tag = f"{t}_L{L}"
+                    for met in METRICS:
+                        ra = roc_acc[(tag, met)]
+                        sc, yy = np.concatenate(ra["s"]), np.concatenate(ra["y"])
+                        _, tp, fp = pr_roc_points(sc, yy)
+                        ax.plot(np.r_[0, fp / (~yy).sum()], np.r_[0, tp / yy.sum()], color=colors[met], lw=1.6,
+                                label=f"{names[met]} (pooled AUC {auc(sc, yy):.3f})")
+                    ax.plot([0, 1], [0, 1], color="#cccccc", lw=0.8, ls="--")
+                    ax.set_title(f"{t}, L = {L}", fontsize=11)
+                    ax.legend(fontsize=7.5, loc="lower right", frameon=False)
+                    if i == 1:
+                        ax.set_xlabel("FPR")
+                    if j == 0:
+                        ax.set_ylabel("TPR")
+            fig.suptitle(f"WP4a ROC, test split pooled over {a.seeds} seeds — PLA2G6 M=4, m=2, p=1.0\n"
+                         "Controlled benchmark: SYNTHETIC ClinVar spike-in on REAL 1000G chr22 carrier vectors",
+                         fontsize=11)
+            fig.tight_layout()
+            fig_path = os.path.join(REPO, a.fig)
+            os.makedirs(os.path.dirname(fig_path), exist_ok=True)
+            fig.savefig(fig_path, dpi=130)
+        except ImportError:
+            fig_path = None
+
+    out = {"label": LABEL, "date": date,
+           "description": "Controlled benchmark with synthetic ClinVar spike-in on real 1000G carrier vectors (not clinical patient data).",
+           "software": {"python": platform.python_version(), "numpy": np.__version__,
+                        "script": os.path.relpath(os.path.abspath(__file__), REPO), "script_sha256": script_sha,
+                        "argv": sys.argv[1:], "runtime_s": round(time.time() - t0, 1)},
+           "inputs": {"real_dir": a.real_dir, "real_manifest_label": man["label"],
+                      "real_sha256_checked_before_after": {os.path.relpath(p, REPO): h for p, h in hashes.items()},
+                      "loci_csv": a.loci_csv},
+           "params": {"seeds": a.seeds, "base_seed": BASE_SEED, "n_cases_per_split": a.n_cases_per_split,
+                      "reserved_R": R, "w_guard": W_GUARD, "t": list(T_MODS), "sig_salt": SIG_SALT,
+                      "pairs": "ordered (query case -> record), within split, self excluded",
+                      "split": "ID-level 50/50 per population, same for every tier"},
+           "signatures": {n: {k: v for k, v in s.items()} for n, s in sigs.items()},
+           "auc_test_summary": {f"{k[0]}|{k[1]}_L{k[2]}|{k[3]}": v for k, v in summary.items()},
+           "tau_summary": {f"{k[0]}|{k[1]}_L{k[2]}|{k[3]}|t={k[4]}": v for k, v in tau_summary.items()},
+           "verify_all_pairs_primary_seed0": verify_rows,
+           "export_primary_seed0": export_info,
+           "roc_figure": os.path.relpath(fig_path, REPO) if fig_path else None}
+    with open(os.path.join(outdir, f"wp4a_plaintext_{LABEL}.json"), "w") as fh:
+        json.dump(out, fh, indent=1, default=str)
+
+    # markdown
+    prim = [n for n, s in sigs.items() if s["primary"]][0]
+    md = [f"# WP4a — plaintext similarity, ROC/PR and τ calibration ({LABEL}, {date})", "",
+          "**Label: SYNTHETIC spike-in on REAL background.** Controlled benchmark with synthetic ClinVar spike-in on real "
+          "1000G carrier vectors (1000G Phase 3 chr22 v5b, WP1b matrices); not clinical patient data.", "",
+          f"Script `{out['software']['script']}` (sha256 `{script_sha}`), Python {out['software']['python']}, "
+          f"numpy {np.__version__}, runtime {out['software']['runtime_s']} s. REAL inputs: SHA-256 of "
+          f"{len(hashes)} files checked against the WP1b manifest before the run and unchanged after it.", "",
+          "## 1. Design", "",
+          f"- Seeds: {a.seeds} (base {BASE_SEED}); per seed an ID-level calib/test split, 50/50 per population, "
+          "identical in JPT, EAS and ALL (a JPT test individual is test in every tier).",
+          f"- Cases: {2 * a.n_cases_per_split} per tier ({a.n_cases_per_split} calib + {a.n_cases_per_split} test); same individuals for L = 4096 and 8192.",
+          "- Pairs: ordered (query case → record), within one split, self excluded; positive = record is a case.",
+          f"- Reserved slots: R = {R}; the M signature loci take the first M reserved columns, the other {R} − M are UNUSED "
+          "(all 0; WP4 sets m_j = 0 there, REV17 M1).",
+          "- Each case: uniform m-subset of the M pool loci; each drawn locus set to 1 (OR with the REAL bit) with probability p.",
+          "- τ = a/b chosen on the calibration split only (objective F1; Youden in the JSON/CSV), simplest fraction in the "
+          "optimal interval that meets Guard 2 max(2aw, (b−a)w) ≤ (t−1)/2 with w = 500. τ is a query parameter, not a clinical standard.", "",
+          "| Configuration | gene | M | m | p | loci (POS:REF:ALT, stars, status) |", "|---|---|---|---|---|---|"]
+    for n, s in sigs.items():
+        loci = "; ".join(f"{l['key'][3:]} ({l['stars']}★{', ASSUMED 0/0' if l['status'] == 'SIGNATURE_ASSUMED_HOMREF' else ''})"
+                         for l in s["loci"])
+        md.append(f"| {n}{' (primary)' if s['primary'] else ''} | {s['gene']} | {s['M']} | {s['m']} | {s['p']} | {loci} |")
+    md += ["", "REAL ALT carriers at the pool loci before planting (seed 0; per locus in pool order):", ""]
+    for n, s in sigs.items():
+        md.append(f"- {n}: " + ", ".join(f"{tag} {v}" for tag, v in s.get("real_carriers", {}).items()))
+    md += ["", f"## 2. AUC / AUPRC, test split, mean ± sd over {a.seeds} seeds — primary {prim}", "",
+           "| Tier × L | prevalence | Jaccard AUC | cosine AUC | Hamming AUC | norm-only AUC | Jaccard AUPRC | cosine AUPRC | Hamming AUPRC | norm-only AUPRC |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    for t in TIERS:
+        for L in LS:
+            s4 = [summary[(prim, t, L, m)] for m in METRICS]
+            md.append(f"| {t}_L{L} | {s4[0]['prevalence']['mean']:.4f} | " + " | ".join(fmt(x["AUC"]) for x in s4) + " | "
+                      + " | ".join(fmt(x["AUPRC"]) for x in s4) + " |")
+    md += ["", "Per-seed range of the Jaccard and norm-only AUC (primary, test):", "",
+           "| Tier × L | Jaccard AUC range | norm-only AUC range | Jaccard AUPRC range |", "|---|---|---|---|"]
+    for t in TIERS:
+        for L in LS:
+            md.append(f"| {t}_L{L} | {fmt_rng(summary[(prim, t, L, 'jaccard')]['AUC'])} | "
+                      f"{fmt_rng(summary[(prim, t, L, 'norm_only')]['AUC'])} | {fmt_rng(summary[(prim, t, L, 'jaccard')]['AUPRC'])} |")
+    md += ["", "## 3. Ablations (test split, mean ± sd over seeds)", "",
+           "| Configuration | Tier × L | Jaccard AUC | cosine AUC | Hamming AUC | norm-only AUC | Jaccard AUPRC |",
+           "|---|---|---|---|---|---|---|"]
+    for n in sigs:
+        for t in TIERS:
+            for L in LS:
+                s4 = [summary[(n, t, L, m)] for m in METRICS]
+                md.append(f"| {n} | {t}_L{L} | " + " | ".join(fmt(x["AUC"]) for x in s4) + f" | {fmt(s4[0]['AUPRC'])} |")
+    md += ["", f"## 4. τ calibrated on the calibration split (objective F1) → test split — {prim}", "",
+           "| Tier × L | t | seeds feasible | τ chosen (count over seeds) | max b | cal F1 | test TPR | test FPR | test precision | test F1 | Guard 2 | Z vs rational mismatches / pairs |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for t in TIERS:
+        for L in LS:
+            for tmod in T_MODS:
+                ts = tau_summary[(prim, t, L, "F1", tmod)]
+                cnt = ", ".join(f"{k} ×{v}" for k, v in list(ts["tau_counts"].items())[:5])
+                more = "" if len(ts["tau_counts"]) <= 5 else f", … ({len(ts['tau_counts'])} distinct)"
+                md.append(f"| {t}_L{L} | {tmod} | {ts['n_feasible']}/{ts['n_seeds']} | {cnt}{more} | "
+                          f"{int(ts['b']['max']) if ts['b']['n'] else 'n/a'} | {fmt(ts['cal_obj'])} | {fmt(ts['TPR'])} | "
+                          f"{fmt(ts['FPR'], 4)} | {fmt(ts['precision'])} | {fmt(ts['F1'])} | "
+                          f"{'OK' if ts['guard2_all_ok'] and ts['Z_within_half_t_all'] else 'FAIL'} | "
+                          f"{ts['verify_mismatch']} / {ts['verify_pairs']} |")
+    md += ["", "Test precision is undefined for a seed with no predicted positive; such seeds are left out of its mean.", "",
+           "### τ for the ablations (objective F1, t = 1032193; test F1 mean ± sd)", "",
+           "| Configuration | Tier × L | τ chosen (top 3) | test TPR | test FPR | test F1 |", "|---|---|---|---|---|---|"]
+    for n in sigs:
+        if n == prim:
+            continue
+        for t in TIERS:
+            for L in LS:
+                ts = tau_summary[(n, t, L, "F1", 1032193)]
+                cnt = ", ".join(f"{k} ×{v}" for k, v in list(ts["tau_counts"].items())[:3])
+                md.append(f"| {n} | {t}_L{L} | {cnt} | {fmt(ts['TPR'])} | {fmt(ts['FPR'], 4)} | {fmt(ts['F1'])} |")
+    tot_p = sum(v["verify_pairs"] for v in tau_summary.values())
+    tot_m = sum(v["verify_mismatch"] for v in tau_summary.values())
+    av_p = sum(tt["pairs"] for v in verify_rows for tt in v["taus"])
+    av_m = sum(tt["mismatch"] for v in verify_rows for tt in v["taus"])
+    md += ["", "## 5. Cross-check I(Z ≥ 0) vs exact rational J ≥ a/b", "",
+           f"- Every selected τ (all configurations, seeds, objectives, both t) on every case-vs-record pair of its tier "
+           f"(both splits): **{tot_m} mismatches / {tot_p} pair evaluations**.",
+           f"- Primary configuration, seed 0, every unordered pair of distinct rows of each tier × L, for every τ selected "
+           f"for that tier × L over all seeds: **{av_m} mismatches / {av_p} pair evaluations**.", "",
+           "| Tier × L | N | unordered pairs | τ checked | mismatches | Z min | Z max |", "|---|---|---|---|---|---|---|"]
+    for v in verify_rows:
+        md.append(f"| {v['tag']} | {v['N']} | {v['pairs']} | {len(v['taus'])} | {sum(x['mismatch'] for x in v['taus'])} | "
+                  f"{min(x['Zmin'] for x in v['taus'])} | {max(x['Zmax'] for x in v['taus'])} |")
+    md += ["", f"## 6. Stratified AUC, test split pooled over seeds — {prim}", "",
+           "Strata of the record: its observed weight |x_i| (after planting) binned at the tertiles of the REAL background "
+           "weights of the tier × L (fixed, label-free cut points; bins are not equal-sized after planting), and "
+           "group (super-population in ALL, population in JPT/EAS).", "",
+           "| Tier × L | stratum | n_pos | n_neg | Jaccard | cosine | Hamming | norm-only |", "|---|---|---|---|---|---|---|---|"]
+    for t in TIERS:
+        for L in LS:
+            tag = f"{t}_L{L}"
+            for st in [r for r in strata if r["config"] == prim and r["tag"] == tag]:
+                lab = (f"|x| tertile {['low', 'mid', 'high'][int(st['stratum'])]} (cuts {bg[tag]['cut'][0]:.1f}, {bg[tag]['cut'][1]:.1f})"
+                       if st["stratum_type"] == "obs_weight_tertile" else f"group {st['stratum']}")
+                md.append(f"| {tag} | {lab} | {st['n_pos']} | {st['n_neg']} | " +
+                          " | ".join("n/a" if math.isnan(st[f'AUC_{m}']) else f"{st[f'AUC_{m}']:.3f}" for m in METRICS) + " |")
+    md += ["", "## 7. Files", "",
+           f"- `wp4a_auc_runs_{LABEL}.csv` (per config × tier × L × seed × split × metric), `wp4a_tau_runs_{LABEL}.csv`, "
+           f"`wp4a_strata_test_pooled_{LABEL}.csv`, `wp4a_cases_{LABEL}.csv`, `wp4a_planted_{LABEL}.csv`, "
+           f"`wp4a_signature_loci_{LABEL}.csv`, `wp4a_plaintext_{LABEL}.json`."]
+    if export_info:
+        md.append(f"- WP4 input (primary, seed 0; SYNTHETIC; .npy gitignored): `{a.export_dir}/` "
+                  "(X_*.npy, rows_*.tsv with split and planted loci, reserved_cols_*.tsv with m_j).")
+    if fig_path:
+        md.append(f"- ROC figure (primary, test split pooled): `{os.path.relpath(fig_path, REPO)}`.")
+    with open(os.path.join(outdir, f"wp4a_plaintext_{LABEL}.md"), "w") as fh:
+        fh.write("\n".join(md) + "\n")
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()

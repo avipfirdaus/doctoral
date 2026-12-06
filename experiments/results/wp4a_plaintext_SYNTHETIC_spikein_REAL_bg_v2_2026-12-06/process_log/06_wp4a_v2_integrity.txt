@@ -1,0 +1,26 @@
+# 2026-12-06 12:59:10 JST  ·  cwd: <repo root>  ·  exit code 0
+$ bash /tmp/claude-1000/s/720620544895/scratchpad/integrity_v2.sh
+== export files that existed before v2: sha256 before vs after
+18/18 identical (incl. 6 X_*.npy)
+== X_*.npy sha256 after
+bdc05c438385634fd3e3179cb56873a168a9872f4232981b77e332fa90a86a91  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_ALL_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+1060e786f652ab94fd8396c3efedf94ded12d5940115c61adda85c2aec8967a8  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_ALL_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+eede55c237ba0bf9a1dd8c5578c26fdf17bf2dd1d516bdd5a15b25de2ebffb2a  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_EAS_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+920fcbd54d04b7a2cbcc190f4092efb24eb1a86d649c63643e6daa5fe3d39d32  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_EAS_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+e137d88c1e191ec1a32edaa270bdade3a906a8ef7005a544a3c78517f566fe7a  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_JPT_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+c77ea01ef14888e741d5cfe8dfd3e28af43de609d62323e7700b1aee850a6b0e  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_JPT_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+== new files in export dir
+manifest_SYNTHETIC.json
+pairs_test_seed0_ALL_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+pairs_test_seed0_ALL_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+pairs_test_seed0_EAS_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+pairs_test_seed0_EAS_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+pairs_test_seed0_JPT_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+pairs_test_seed0_JPT_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+== manifest vs files on disk
+24 files match manifest_SYNTHETIC.json
+export_status: ['new', 'unchanged (identical bytes)']
+== REAL WP1b matrices vs manifest_REAL.json
+6 REAL background matrices OK
+== v1 script unchanged
+8dfc608eaaad5e591e86e14e8d6a443db51107b2092980b581f0fdce99954ad3  experiments/scripts/wp4a_plaintext_similarity.py

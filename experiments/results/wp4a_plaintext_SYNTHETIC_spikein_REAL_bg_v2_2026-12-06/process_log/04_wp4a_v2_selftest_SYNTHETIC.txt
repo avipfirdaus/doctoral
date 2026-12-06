@@ -1,0 +1,3 @@
+# 2026-12-06 12:57:24 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 -I experiments/scripts/wp4a_plaintext_similarity_v2.py --data-label SYNTHETIC_selftest --selftest
+SELFTEST OK: 50 AUC/AP cases vs scipy/brute force; simplest_feasible vs brute force (t in (1032193, 65537)); Z vs Fraction on 780 pairs x 6 tau.

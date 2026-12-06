@@ -1,0 +1,986 @@
+{
+ "label": "SYNTHETIC_spikein_REAL_bg",
+ "date": "2026-12-06",
+ "description": "WP4 input: controlled benchmark with SYNTHETIC ClinVar spike-in on REAL 1000G chr22 carrier vectors (WP1b). Primary configuration, seed 0. Not clinical patient data.",
+ "generator": {
+  "script": "experiments/scripts/wp4a_plaintext_similarity_v2.py",
+  "script_sha256": "db3e8246c53ef9358cc86014c1b22fd2634f516ecbded5590dc412ecdedb8aa9",
+  "first_written_by": "experiments/scripts/wp4a_plaintext_similarity.py (v1, sha256 8dfc608e...54ad3)"
+ },
+ "configuration": {
+  "name": "PLA2G6_M4_m2_p100",
+  "gene": "PLA2G6",
+  "M": 4,
+  "m": 2,
+  "p": 1.0,
+  "loci": [
+   {
+    "key": "22:38508566:G:A",
+    "POS": 38508566,
+    "REF": "G",
+    "ALT": "A",
+    "gene": "PLA2G6",
+    "stars": 2,
+    "cv_row": 21,
+    "status": "SIGNATURE_IN_1000G"
+   },
+   {
+    "key": "22:38516895:C:T",
+    "POS": 38516895,
+    "REF": "C",
+    "ALT": "T",
+    "gene": "PLA2G6",
+    "stars": 2,
+    "cv_row": 22,
+    "status": "SIGNATURE_IN_1000G"
+   },
+   {
+    "key": "22:38528924:C:A",
+    "POS": 38528924,
+    "REF": "C",
+    "ALT": "A",
+    "gene": "PLA2G6",
+    "stars": 2,
+    "cv_row": 23,
+    "status": "SIGNATURE_IN_1000G"
+   },
+   {
+    "key": "22:38541632:C:T",
+    "POS": 38541632,
+    "REF": "C",
+    "ALT": "T",
+    "gene": "PLA2G6",
+    "stars": 2,
+    "cv_row": 24,
+    "status": "SIGNATURE_IN_1000G"
+   }
+  ]
+ },
+ "seed": 0,
+ "base_seed": 20261206,
+ "split": "ID-level 50/50 per population, same in every tier",
+ "real_inputs_sha256": {
+  "data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_JPT_L4096_REAL.npy": "af7bd819858b245da788d8c5e6b5ed8fcf3d489668fa1f2dc7ac5cca3a448608",
+  "data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_JPT_L8192_REAL.npy": "58a880979aa78fcccde288d0649d2c26dd82b6ad97c192325941c42bf58d2c30",
+  "data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_EAS_L4096_REAL.npy": "efc7ed641185ee4f6adee240e838e778d497336bbcdfe417e00e73389c704be3",
+  "data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_EAS_L8192_REAL.npy": "1b170ec5371c58ea6e749763fe7005757fa00cc84792cd16989246f686885fb8",
+  "data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_ALL_L4096_REAL.npy": "d791e4c4cd185bef457c368456be780e16163f16d9216130f2873d683859e7bb",
+  "data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_ALL_L8192_REAL.npy": "548ffe1251f6d1ae2c0c62765d9d4ed6ac5b312717ec54951a704e6914c5e54c",
+  "data/processed/wp1b_carrier_REAL_2026-12-01/clinvar_plp_in1000G_JPT_REAL.npy": "ab54c20f28f35fa2bbaa83e8220c36825da9ffbe4df32697434af4ea45a3f990",
+  "data/processed/wp1b_carrier_REAL_2026-12-01/clinvar_plp_in1000G_EAS_REAL.npy": "e8228958540e9769b529314709a646934726278e4f267bb498ea3a224d18c7e3",
+  "data/processed/wp1b_carrier_REAL_2026-12-01/clinvar_plp_in1000G_ALL_REAL.npy": "98535c1a9ab351de0ba3f177a435e0d9080fc164e911a9324534961c77953c13"
+ },
+ "n_slots": 8192,
+ "reserved_R": 64,
+ "m_j_definition": "binary-check mask over the n = 8192 plaintext slots j = 0..n-1 (logical vector index): 1 on background columns and active signature columns, 0 on UNUSED reserved columns and on j >= L",
+ "m_j": {
+  "JPT_L4096": {
+   "m_j=1": [
+    [
+     0,
+     4032,
+     "background (REAL)"
+    ],
+    [
+     4032,
+     4036,
+     "signature loci (reserved, active)"
+    ]
+   ],
+   "m_j=0": [
+    [
+     4036,
+     4096,
+     "UNUSED reserved slots (REV17 M1)"
+    ],
+    [
+     4096,
+     8192,
+     "padding j >= L (L < n)"
+    ]
+   ],
+   "count_m1": 4036,
+   "count_m0": 4156
+  },
+  "JPT_L8192": {
+   "m_j=1": [
+    [
+     0,
+     8128,
+     "background (REAL)"
+    ],
+    [
+     8128,
+     8132,
+     "signature loci (reserved, active)"
+    ]
+   ],
+   "m_j=0": [
+    [
+     8132,
+     8192,
+     "UNUSED reserved slots (REV17 M1)"
+    ]
+   ],
+   "count_m1": 8132,
+   "count_m0": 60
+  },
+  "EAS_L4096": {
+   "m_j=1": [
+    [
+     0,
+     4032,
+     "background (REAL)"
+    ],
+    [
+     4032,
+     4036,
+     "signature loci (reserved, active)"
+    ]
+   ],
+   "m_j=0": [
+    [
+     4036,
+     4096,
+     "UNUSED reserved slots (REV17 M1)"
+    ],
+    [
+     4096,
+     8192,
+     "padding j >= L (L < n)"
+    ]
+   ],
+   "count_m1": 4036,
+   "count_m0": 4156
+  },
+  "EAS_L8192": {
+   "m_j=1": [
+    [
+     0,
+     8128,
+     "background (REAL)"
+    ],
+    [
+     8128,
+     8132,
+     "signature loci (reserved, active)"
+    ]
+   ],
+   "m_j=0": [
+    [
+     8132,
+     8192,
+     "UNUSED reserved slots (REV17 M1)"
+    ]
+   ],
+   "count_m1": 8132,
+   "count_m0": 60
+  },
+  "ALL_L4096": {
+   "m_j=1": [
+    [
+     0,
+     4032,
+     "background (REAL)"
+    ],
+    [
+     4032,
+     4036,
+     "signature loci (reserved, active)"
+    ]
+   ],
+   "m_j=0": [
+    [
+     4036,
+     4096,
+     "UNUSED reserved slots (REV17 M1)"
+    ],
+    [
+     4096,
+     8192,
+     "padding j >= L (L < n)"
+    ]
+   ],
+   "count_m1": 4036,
+   "count_m0": 4156
+  },
+  "ALL_L8192": {
+   "m_j=1": [
+    [
+     0,
+     8128,
+     "background (REAL)"
+    ],
+    [
+     8128,
+     8132,
+     "signature loci (reserved, active)"
+    ]
+   ],
+   "m_j=0": [
+    [
+     8132,
+     8192,
+     "UNUSED reserved slots (REV17 M1)"
+    ]
+   ],
+   "count_m1": 8132,
+   "count_m0": 60
+  }
+ },
+ "files": {
+  "JPT_L4096": {
+   "npy": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_JPT_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy",
+   "npy_sha256": "e137d88c1e191ec1a32edaa270bdade3a906a8ef7005a544a3c78517f566fe7a",
+   "rows_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_JPT_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv",
+   "rows_tsv_sha256": "c094e46d5bef85f7a8c57b2f222d007383775b9d9b59a64d5ed71edd75dfb0b0",
+   "reserved_cols_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_JPT_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv",
+   "reserved_cols_tsv_sha256": "b0d4b907c679a22a7227dc6252b25b1e52728c7f65b509ceb340a559ce4f347f",
+   "pairs_test_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/pairs_test_seed0_JPT_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv",
+   "pairs_test_tsv_sha256": "ee26bbcc5a5f3df1faf0477e7fe61cfa947091bc04f13fdfc9e1d29d926943aa",
+   "shape": [
+    104,
+    4096
+   ],
+   "L": 4096,
+   "L_background": 4032,
+   "M": 4,
+   "n_cases": 20
+  },
+  "JPT_L8192": {
+   "npy": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_JPT_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy",
+   "npy_sha256": "c77ea01ef14888e741d5cfe8dfd3e28af43de609d62323e7700b1aee850a6b0e",
+   "rows_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_JPT_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv",
+   "rows_tsv_sha256": "f8133880da0ff10dcb55cc30416e934fd9a9dc4d0947d29d5feb2398fb3311ff",
+   "reserved_cols_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_JPT_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv",
+   "reserved_cols_tsv_sha256": "9030fc635bd1f1b1d2879eb1fab5987a427f3b1b7f7cf9cf00b62188dff20a52",
+   "pairs_test_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/pairs_test_seed0_JPT_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv",
+   "pairs_test_tsv_sha256": "79f567c7d2d4105652a8e437728d460acd5697c6106b470e03c68a7b0f72b6a6",
+   "shape": [
+    104,
+    8192
+   ],
+   "L": 8192,
+   "L_background": 8128,
+   "M": 4,
+   "n_cases": 20
+  },
+  "EAS_L4096": {
+   "npy": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_EAS_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy",
+   "npy_sha256": "eede55c237ba0bf9a1dd8c5578c26fdf17bf2dd1d516bdd5a15b25de2ebffb2a",
+   "rows_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_EAS_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv",
+   "rows_tsv_sha256": "165a016396613ab1be46d69f41c9c3f9bd50ea3a6fea933ef888d5bca431a8f6",
+   "reserved_cols_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_EAS_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv",
+   "reserved_cols_tsv_sha256": "b0d4b907c679a22a7227dc6252b25b1e52728c7f65b509ceb340a559ce4f347f",
+   "pairs_test_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/pairs_test_seed0_EAS_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv",
+   "pairs_test_tsv_sha256": "08c4fcd249a4645405bad35bb259fbb7e9bcfe30537ac8e51294f5fbe127378f",
+   "shape": [
+    504,
+    4096
+   ],
+   "L": 4096,
+   "L_background": 4032,
+   "M": 4,
+   "n_cases": 20
+  },
+  "EAS_L8192": {
+   "npy": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_EAS_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy",
+   "npy_sha256": "920fcbd54d04b7a2cbcc190f4092efb24eb1a86d649c63643e6daa5fe3d39d32",
+   "rows_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_EAS_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv",
+   "rows_tsv_sha256": "e36c8d1a4329c57f9966c3ea638fa798546e2e049f59699027537df64fff5c6a",
+   "reserved_cols_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_EAS_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv",
+   "reserved_cols_tsv_sha256": "9030fc635bd1f1b1d2879eb1fab5987a427f3b1b7f7cf9cf00b62188dff20a52",
+   "pairs_test_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/pairs_test_seed0_EAS_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv",
+   "pairs_test_tsv_sha256": "210761c227af51817925ca2e794e652a822a7a6248f4889dd9f8a4e83aec8314",
+   "shape": [
+    504,
+    8192
+   ],
+   "L": 8192,
+   "L_background": 8128,
+   "M": 4,
+   "n_cases": 20
+  },
+  "ALL_L4096": {
+   "npy": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_ALL_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy",
+   "npy_sha256": "bdc05c438385634fd3e3179cb56873a168a9872f4232981b77e332fa90a86a91",
+   "rows_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_ALL_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv",
+   "rows_tsv_sha256": "0b4d85e49784d9803014f2eb3f660e96c14db6fa3c24e31f62a6dd4ddea63773",
+   "reserved_cols_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_ALL_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv",
+   "reserved_cols_tsv_sha256": "b0d4b907c679a22a7227dc6252b25b1e52728c7f65b509ceb340a559ce4f347f",
+   "pairs_test_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/pairs_test_seed0_ALL_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv",
+   "pairs_test_tsv_sha256": "8435d0a39d12f5b4908b5a375d46931faebd7cec3f4021eeaef3245fc1c7a437",
+   "shape": [
+    2478,
+    4096
+   ],
+   "L": 4096,
+   "L_background": 4032,
+   "M": 4,
+   "n_cases": 20
+  },
+  "ALL_L8192": {
+   "npy": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_ALL_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy",
+   "npy_sha256": "1060e786f652ab94fd8396c3efedf94ded12d5940115c61adda85c2aec8967a8",
+   "rows_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_ALL_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv",
+   "rows_tsv_sha256": "8f5e946cb489f42c0d07a525d9d9e1da1fa086fd95754e52c42589080d6ae238",
+   "reserved_cols_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_ALL_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv",
+   "reserved_cols_tsv_sha256": "9030fc635bd1f1b1d2879eb1fab5987a427f3b1b7f7cf9cf00b62188dff20a52",
+   "pairs_test_tsv": "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/pairs_test_seed0_ALL_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv",
+   "pairs_test_tsv_sha256": "4bb733103fbcd3be9f22e83b16307d661d918a03ab2a25c2244823f7cb8d1711",
+   "shape": [
+    2503,
+    8192
+   ],
+   "L": 8192,
+   "L_background": 8128,
+   "M": 4,
+   "n_cases": 20
+  }
+ },
+ "export_status": {
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_JPT_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_JPT_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_JPT_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/pairs_test_seed0_JPT_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv": "new",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_JPT_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_JPT_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_JPT_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/pairs_test_seed0_JPT_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv": "new",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_EAS_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_EAS_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_EAS_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/pairs_test_seed0_EAS_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv": "new",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_EAS_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_EAS_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_EAS_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/pairs_test_seed0_EAS_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv": "new",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_ALL_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_ALL_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_ALL_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/pairs_test_seed0_ALL_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv": "new",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_ALL_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_ALL_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_ALL_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv": "unchanged (identical bytes)",
+  "data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/pairs_test_seed0_ALL_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv": "new"
+ },
+ "wp4_proposed_ab_PROPOSAL_ONLY": [
+  {
+   "tag": "JPT_L4096",
+   "role": "operational_Youden_seed0_calibrated",
+   "t": 1032193,
+   "a": 1,
+   "b": 124,
+   "note": "tau calibrated on the seed-0 calibration split (out-of-sample for the seed-0 test pairs)",
+   "guard2_ok": true,
+   "tau": 0.008064516129032258,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -173,
+   "Zmax_seed0": 1481,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "JPT_L4096",
+   "role": "representative_Youden_median_over_seeds",
+   "t": 1032193,
+   "a": 1,
+   "b": 125,
+   "note": "selected fraction closest to the median tau over seeds (not out-of-sample for seed 0)",
+   "guard2_ok": true,
+   "tau": 0.008,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -173,
+   "Zmax_seed0": 1494,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "JPT_L4096",
+   "role": "t65537_Youden_seed0_calibrated",
+   "t": 65537,
+   "a": 1,
+   "b": 64,
+   "note": "same, under Guard 2 for t = 65537",
+   "guard2_ok": true,
+   "tau": 0.015625,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -173,
+   "Zmax_seed0": 701,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "JPT_L4096",
+   "role": "operational_F1_seed0_calibrated",
+   "t": 1032193,
+   "a": 1,
+   "b": 110,
+   "note": "tau calibrated on the seed-0 calibration split (out-of-sample for the seed-0 test pairs)",
+   "guard2_ok": true,
+   "tau": 0.00909090909090909,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -173,
+   "Zmax_seed0": 1299,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "JPT_L4096",
+   "role": "representative_F1_median_over_seeds",
+   "t": 1032193,
+   "a": 1,
+   "b": 110,
+   "note": "selected fraction closest to the median tau over seeds (not out-of-sample for seed 0)",
+   "guard2_ok": true,
+   "tau": 0.00909090909090909,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -173,
+   "Zmax_seed0": 1299,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "JPT_L4096",
+   "role": "stress_largest_b_selected",
+   "t": 1032193,
+   "a": 1,
+   "b": 157,
+   "note": "largest denominator selected for this tier x L over seeds and objectives",
+   "guard2_ok": true,
+   "tau": 0.006369426751592357,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -173,
+   "Zmax_seed0": 1910,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "JPT_L8192",
+   "role": "operational_Youden_seed0_calibrated",
+   "t": 1032193,
+   "a": 1,
+   "b": 219,
+   "note": "tau calibrated on the seed-0 calibration split (out-of-sample for the seed-0 test pairs)",
+   "guard2_ok": true,
+   "tau": 0.0045662100456621,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -335,
+   "Zmax_seed0": 6503,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "JPT_L8192",
+   "role": "representative_Youden_median_over_seeds",
+   "t": 1032193,
+   "a": 1,
+   "b": 143,
+   "note": "selected fraction closest to the median tau over seeds (not out-of-sample for seed 0)",
+   "guard2_ok": true,
+   "tau": 0.006993006993006993,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -335,
+   "Zmax_seed0": 4147,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "JPT_L8192",
+   "role": "t65537_Youden_seed0_calibrated",
+   "t": 65537,
+   "a": 1,
+   "b": 56,
+   "note": "same, under Guard 2 for t = 65537",
+   "guard2_ok": true,
+   "tau": 0.017857142857142856,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -335,
+   "Zmax_seed0": 1450,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "JPT_L8192",
+   "role": "operational_F1_seed0_calibrated",
+   "t": 1032193,
+   "a": 1,
+   "b": 219,
+   "note": "tau calibrated on the seed-0 calibration split (out-of-sample for the seed-0 test pairs)",
+   "guard2_ok": true,
+   "tau": 0.0045662100456621,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -335,
+   "Zmax_seed0": 6503,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "JPT_L8192",
+   "role": "representative_F1_median_over_seeds",
+   "t": 1032193,
+   "a": 1,
+   "b": 138,
+   "note": "selected fraction closest to the median tau over seeds (not out-of-sample for seed 0)",
+   "guard2_ok": true,
+   "tau": 0.007246376811594203,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -335,
+   "Zmax_seed0": 3992,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "JPT_L8192",
+   "role": "stress_largest_b_selected",
+   "t": 1032193,
+   "a": 2,
+   "b": 297,
+   "note": "largest denominator selected for this tier x L over seeds and objectives",
+   "guard2_ok": true,
+   "tau": 0.006734006734006734,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -670,
+   "Zmax_seed0": 8635,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "EAS_L4096",
+   "role": "operational_Youden_seed0_calibrated",
+   "t": 1032193,
+   "a": 1,
+   "b": 45,
+   "note": "tau calibrated on the seed-0 calibration split (out-of-sample for the seed-0 test pairs)",
+   "guard2_ok": true,
+   "tau": 0.022222222222222223,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -71,
+   "Zmax_seed0": 415,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "EAS_L4096",
+   "role": "representative_Youden_median_over_seeds",
+   "t": 1032193,
+   "a": 1,
+   "b": 47,
+   "note": "selected fraction closest to the median tau over seeds (not out-of-sample for seed 0)",
+   "guard2_ok": true,
+   "tau": 0.02127659574468085,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -71,
+   "Zmax_seed0": 435,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "EAS_L4096",
+   "role": "t65537_Youden_seed0_calibrated",
+   "t": 65537,
+   "a": 1,
+   "b": 45,
+   "note": "same, under Guard 2 for t = 65537",
+   "guard2_ok": true,
+   "tau": 0.022222222222222223,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -71,
+   "Zmax_seed0": 415,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "EAS_L4096",
+   "role": "operational_F1_seed0_calibrated",
+   "t": 1032193,
+   "a": 1,
+   "b": 40,
+   "note": "tau calibrated on the seed-0 calibration split (out-of-sample for the seed-0 test pairs)",
+   "guard2_ok": true,
+   "tau": 0.025,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -71,
+   "Zmax_seed0": 365,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "EAS_L4096",
+   "role": "representative_F1_median_over_seeds",
+   "t": 1032193,
+   "a": 1,
+   "b": 45,
+   "note": "selected fraction closest to the median tau over seeds (not out-of-sample for seed 0)",
+   "guard2_ok": true,
+   "tau": 0.022222222222222223,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -71,
+   "Zmax_seed0": 415,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "EAS_L4096",
+   "role": "stress_largest_b_selected",
+   "t": 1032193,
+   "a": 1,
+   "b": 60,
+   "note": "largest denominator selected for this tier x L over seeds and objectives",
+   "guard2_ok": true,
+   "tau": 0.016666666666666666,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -71,
+   "Zmax_seed0": 565,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "EAS_L8192",
+   "role": "operational_Youden_seed0_calibrated",
+   "t": 1032193,
+   "a": 1,
+   "b": 85,
+   "note": "tau calibrated on the seed-0 calibration split (out-of-sample for the seed-0 test pairs)",
+   "guard2_ok": true,
+   "tau": 0.011764705882352941,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -133,
+   "Zmax_seed0": 1109,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "EAS_L8192",
+   "role": "representative_Youden_median_over_seeds",
+   "t": 1032193,
+   "a": 1,
+   "b": 87,
+   "note": "selected fraction closest to the median tau over seeds (not out-of-sample for seed 0)",
+   "guard2_ok": true,
+   "tau": 0.011494252873563218,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -133,
+   "Zmax_seed0": 1137,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "EAS_L8192",
+   "role": "t65537_Youden_seed0_calibrated",
+   "t": 65537,
+   "a": 1,
+   "b": 66,
+   "note": "same, under Guard 2 for t = 65537",
+   "guard2_ok": true,
+   "tau": 0.015151515151515152,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -133,
+   "Zmax_seed0": 843,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "EAS_L8192",
+   "role": "operational_F1_seed0_calibrated",
+   "t": 1032193,
+   "a": 2,
+   "b": 81,
+   "note": "tau calibrated on the seed-0 calibration split (out-of-sample for the seed-0 test pairs)",
+   "guard2_ok": true,
+   "tau": 0.024691358024691357,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -266,
+   "Zmax_seed0": 972,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "EAS_L8192",
+   "role": "representative_F1_median_over_seeds",
+   "t": 1032193,
+   "a": 1,
+   "b": 64,
+   "note": "selected fraction closest to the median tau over seeds (not out-of-sample for seed 0)",
+   "guard2_ok": true,
+   "tau": 0.015625,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -133,
+   "Zmax_seed0": 815,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "EAS_L8192",
+   "role": "stress_largest_b_selected",
+   "t": 1032193,
+   "a": 1,
+   "b": 110,
+   "note": "largest denominator selected for this tier x L over seeds and objectives",
+   "guard2_ok": true,
+   "tau": 0.00909090909090909,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -133,
+   "Zmax_seed0": 1459,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "ALL_L4096",
+   "role": "operational_Youden_seed0_calibrated",
+   "t": 1032193,
+   "a": 1,
+   "b": 33,
+   "note": "tau calibrated on the seed-0 calibration split (out-of-sample for the seed-0 test pairs)",
+   "guard2_ok": true,
+   "tau": 0.030303030303030304,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -59,
+   "Zmax_seed0": 435,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "ALL_L4096",
+   "role": "representative_Youden_median_over_seeds",
+   "t": 1032193,
+   "a": 1,
+   "b": 32,
+   "note": "selected fraction closest to the median tau over seeds (not out-of-sample for seed 0)",
+   "guard2_ok": true,
+   "tau": 0.03125,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -59,
+   "Zmax_seed0": 421,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "ALL_L4096",
+   "role": "t65537_Youden_seed0_calibrated",
+   "t": 65537,
+   "a": 1,
+   "b": 33,
+   "note": "same, under Guard 2 for t = 65537",
+   "guard2_ok": true,
+   "tau": 0.030303030303030304,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -59,
+   "Zmax_seed0": 435,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "ALL_L4096",
+   "role": "operational_F1_seed0_calibrated",
+   "t": 1032193,
+   "a": 1,
+   "b": 29,
+   "note": "tau calibrated on the seed-0 calibration split (out-of-sample for the seed-0 test pairs)",
+   "guard2_ok": true,
+   "tau": 0.034482758620689655,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -59,
+   "Zmax_seed0": 379,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "ALL_L4096",
+   "role": "representative_F1_median_over_seeds",
+   "t": 1032193,
+   "a": 1,
+   "b": 16,
+   "note": "selected fraction closest to the median tau over seeds (not out-of-sample for seed 0)",
+   "guard2_ok": true,
+   "tau": 0.0625,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -59,
+   "Zmax_seed0": 197,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "ALL_L4096",
+   "role": "stress_largest_b_selected",
+   "t": 1032193,
+   "a": 1,
+   "b": 45,
+   "note": "largest denominator selected for this tier x L over seeds and objectives",
+   "guard2_ok": true,
+   "tau": 0.022222222222222223,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -59,
+   "Zmax_seed0": 603,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "ALL_L8192",
+   "role": "operational_Youden_seed0_calibrated",
+   "t": 1032193,
+   "a": 1,
+   "b": 59,
+   "note": "tau calibrated on the seed-0 calibration split (out-of-sample for the seed-0 test pairs)",
+   "guard2_ok": true,
+   "tau": 0.01694915254237288,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -102,
+   "Zmax_seed0": 1830,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "ALL_L8192",
+   "role": "representative_Youden_median_over_seeds",
+   "t": 1032193,
+   "a": 1,
+   "b": 59,
+   "note": "selected fraction closest to the median tau over seeds (not out-of-sample for seed 0)",
+   "guard2_ok": true,
+   "tau": 0.01694915254237288,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -102,
+   "Zmax_seed0": 1830,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "ALL_L8192",
+   "role": "t65537_Youden_seed0_calibrated",
+   "t": 65537,
+   "a": 1,
+   "b": 59,
+   "note": "same, under Guard 2 for t = 65537",
+   "guard2_ok": true,
+   "tau": 0.01694915254237288,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -102,
+   "Zmax_seed0": 1830,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "ALL_L8192",
+   "role": "operational_F1_seed0_calibrated",
+   "t": 1032193,
+   "a": 1,
+   "b": 17,
+   "note": "tau calibrated on the seed-0 calibration split (out-of-sample for the seed-0 test pairs)",
+   "guard2_ok": true,
+   "tau": 0.058823529411764705,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -102,
+   "Zmax_seed0": 486,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "ALL_L8192",
+   "role": "representative_F1_median_over_seeds",
+   "t": 1032193,
+   "a": 2,
+   "b": 45,
+   "note": "selected fraction closest to the median tau over seeds (not out-of-sample for seed 0)",
+   "guard2_ok": true,
+   "tau": 0.044444444444444446,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -204,
+   "Zmax_seed0": 1324,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "ALL_L8192",
+   "role": "stress_largest_b_selected",
+   "t": 1032193,
+   "a": 1,
+   "b": 80,
+   "note": "largest denominator selected for this tier x L over seeds and objectives",
+   "guard2_ok": true,
+   "tau": 0.0125,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -102,
+   "Zmax_seed0": 2502,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "every tier x L",
+   "role": "stress_guard2_boundary_a",
+   "t": 1032193,
+   "a": 516,
+   "b": 1547,
+   "note": "Guard 2 boundary (w = 500)",
+   "guard2_ok": true,
+   "tau": 0.3335488041370394,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -172860,
+   "Zmax_seed0": 25773,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "every tier x L",
+   "role": "stress_guard2_boundary_b_minus_a",
+   "t": 1032193,
+   "a": 1,
+   "b": 1033,
+   "note": "Guard 2 boundary (w = 500)",
+   "guard2_ok": true,
+   "tau": 0.000968054211035818,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -335,
+   "Zmax_seed0": 32998,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "every tier x L",
+   "role": "stress_guard2_boundary_a",
+   "t": 65537,
+   "a": 32,
+   "b": 97,
+   "note": "Guard 2 boundary (w = 500)",
+   "guard2_ok": true,
+   "tau": 0.32989690721649484,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -10720,
+   "Zmax_seed0": 1627,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "every tier x L",
+   "role": "stress_guard2_boundary_b_minus_a",
+   "t": 65537,
+   "a": 1,
+   "b": 66,
+   "note": "Guard 2 boundary (w = 500)",
+   "guard2_ok": true,
+   "tau": 0.015151515151515152,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -335,
+   "Zmax_seed0": 2054,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "every tier x L",
+   "role": "negative_control_guard2_must_refuse",
+   "t": 1032193,
+   "a": 517,
+   "b": 1549,
+   "note": "violates Guard 2 (w = 500): WP4 must refuse it",
+   "guard2_ok": false,
+   "tau": 0.3337637185280826,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -173195,
+   "Zmax_seed0": 25796,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "every tier x L",
+   "role": "negative_control_guard2_must_refuse",
+   "t": 1032193,
+   "a": 1,
+   "b": 1034,
+   "note": "violates Guard 2 (w = 500): WP4 must refuse it",
+   "guard2_ok": false,
+   "tau": 0.0009671179883945841,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -335,
+   "Zmax_seed0": 33030,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "every tier x L",
+   "role": "negative_control_guard2_must_refuse",
+   "t": 65537,
+   "a": 33,
+   "b": 100,
+   "note": "violates Guard 2 (w = 500): WP4 must refuse it",
+   "guard2_ok": false,
+   "tau": 0.33,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -11055,
+   "Zmax_seed0": 1677,
+   "Z_within_half_t_seed0": true
+  },
+  {
+   "tag": "every tier x L",
+   "role": "negative_control_guard2_must_refuse",
+   "t": 65537,
+   "a": 1,
+   "b": 67,
+   "note": "violates Guard 2 (w = 500): WP4 must refuse it",
+   "guard2_ok": false,
+   "tau": 0.014925373134328358,
+   "allpairs_seed0_mismatch": 0,
+   "Zmin_seed0": -335,
+   "Zmax_seed0": 2086,
+   "Z_within_half_t_seed0": true
+  }
+ ],
+ "wp4_acceptance_proposal": "decrypted BFV Z (or the BFV bit) equals the plaintext integer Z / I(Z >= 0) on every pair of pairs_test_seed0_*.tsv for every proposed (a, b) with guard2_ok = true; negative controls must be refused by the Guard 2 check before encryption."
+}
