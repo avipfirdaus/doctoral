@@ -1,0 +1,28 @@
+# 2026-12-07 00:31:10 JST  ·  cwd: <repo root>  ·  exit code 0
+$ sha256sum figures/C1_*_v2_2026-12-07.* experiments/results/c1_tables_v2_2026-12-07/*.md experiments/results/c1_tables_v2_2026-12-07/*.tex experiments/results/c1_tables_v2_2026-12-07/*.json > experiments/results/c1_tables_v2_2026-12-07/process_log/hashes_run2.txt && diff experiments/results/c1_tables_v2_2026-12-07/process_log/hashes_run1.txt experiments/results/c1_tables_v2_2026-12-07/process_log/hashes_run2.txt && echo "identical: $(wc -l < experiments/results/c1_tables_v2_2026-12-07/process_log/hashes_run2.txt) files" && cut -c1-16,65- experiments/results/c1_tables_v2_2026-12-07/process_log/hashes_run2.txt
+# shell: bash -o pipefail
+identical: 24 files
+b9f679b09f765752  figures/C1_Architecture_Threat_Model_v2_2026-12-07.pdf
+fe5d3e3c7a8ef860  figures/C1_Architecture_Threat_Model_v2_2026-12-07.png
+84a37a35aed359de  figures/C1_Architecture_Threat_Model_v2_2026-12-07.svg
+ae14b214e1ca9a2d  figures/C1_Cost_per_Query_vs_N_v2_2026-12-07.pdf
+e4520c14b60ba4cb  figures/C1_Cost_per_Query_vs_N_v2_2026-12-07.png
+85c2bf35d1aae16d  figures/C1_Cost_per_Query_vs_N_v2_2026-12-07.svg
+66acf236e4958f40  figures/C1_Keyholder_Leakage_v2_2026-12-07.pdf
+60d782a87c25a9b8  figures/C1_Keyholder_Leakage_v2_2026-12-07.png
+ed95541b9f4e43f1  figures/C1_Keyholder_Leakage_v2_2026-12-07.svg
+3b648f14244aab1a  figures/C1_Retrieval_AUC_Youden_v2_2026-12-07.pdf
+d4f7cb94f5f78b3c  figures/C1_Retrieval_AUC_Youden_v2_2026-12-07.png
+e9e70fc881a30c09  figures/C1_Retrieval_AUC_Youden_v2_2026-12-07.svg
+668c79d3e475db82  experiments/results/c1_tables_v2_2026-12-07/C1_figure_captions.md
+66a0fb01fa2a5a71  experiments/results/c1_tables_v2_2026-12-07/T1.md
+24132d717141faad  experiments/results/c1_tables_v2_2026-12-07/T2.md
+2d39f99493a66137  experiments/results/c1_tables_v2_2026-12-07/T3.md
+bad373677fb9a9c8  experiments/results/c1_tables_v2_2026-12-07/T4.md
+3da11ebef186b224  experiments/results/c1_tables_v2_2026-12-07/C1_figure_captions.tex
+021c611f059ae11e  experiments/results/c1_tables_v2_2026-12-07/T1.tex
+77e4b83fd6055cfc  experiments/results/c1_tables_v2_2026-12-07/T2.tex
+ce6482d2ff9dd46b  experiments/results/c1_tables_v2_2026-12-07/T3.tex
+62ea99976970ccdc  experiments/results/c1_tables_v2_2026-12-07/T4.tex
+60de7535afa43a39  experiments/results/c1_tables_v2_2026-12-07/c1_figures_numbers.json
+ab7dca84bc9a8932  experiments/results/c1_tables_v2_2026-12-07/c1_tables_numbers.json

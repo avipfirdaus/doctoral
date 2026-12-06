@@ -1,0 +1,4 @@
+# 2026-12-07 00:31:07 JST  ·  cwd: <repo root>  ·  exit code 0
+$ sha256sum figures/C1_*_v2_2026-12-07.* experiments/results/c1_tables_v2_2026-12-07/*.md experiments/results/c1_tables_v2_2026-12-07/*.tex experiments/results/c1_tables_v2_2026-12-07/*.json | tee experiments/results/c1_tables_v2_2026-12-07/process_log/hashes_run1.txt | wc -l
+# shell: bash -o pipefail
+24

@@ -1,0 +1,14 @@
+# 2026-12-07 00:31:10 JST  ·  cwd: <repo root>  ·  exit code 0
+$ T=$(mktemp -d) && awk -F, 'BEGIN{OFS=","} NR==1{for(i=1;i<=NF;i++) c[$i]=i} $c["tier"]=="JPT" && $c["L"]==4096 && $c["t"]==1032193 && $c["operation"]=="server_eval_per_pair_ms" {$c["mean_ms"]="99.999"} {print}' experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-06_timing.csv > $T/timing.csv && diff experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-06_timing.csv $T/timing.csv; echo '--- 1) tampered CSV with the BFV JSON of the same run:'; OMP_NUM_THREADS=1 nice -n 19 python3 -I scripts/figures/generate_c1_tables_v2.py --bfv-timing $T/timing.csv --out-dir $T/out 2>&1; echo "exit code $?"; echo '--- 2) untampered copy from another folder:'; cp experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-06_timing.csv $T/copy.csv && OMP_NUM_THREADS=1 nice -n 19 python3 -I scripts/figures/generate_c1_tables_v2.py --bfv-timing $T/copy.csv --out-dir $T/out2 | tail -1; echo '--- 3) tampered CSV with --bfv-timing-other-run:'; OMP_NUM_THREADS=1 nice -n 19 python3 -I scripts/figures/generate_c1_tables_v2.py --bfv-timing $T/timing.csv --bfv-timing-other-run --out-dir $T/out3 | tail -1
+# shell: bash -o pipefail
+22c22
+< JPT,4096,1032193,server_eval_per_pair_ms,510,22.602,23.185,22.672,0.278,22.299,24.918
+---
+> JPT,4096,1032193,server_eval_per_pair_ms,510,22.602,23.185,99.999,0.278,22.299,24.918
+--- 1) tampered CSV with the BFV JSON of the same run:
+CHECK FAILED: BFV timing CSV differs from the BFV JSON in 1 of 936 values (first: ('JPT', 4096, 1032193) server_eval_per_pair_ms mean_ms: CSV 99.999 vs JSON 22.672); pass the JSON of the same run with --bfv-json, or --bfv-timing-other-run
+exit code 1
+--- 2) untampered copy from another folder:
+consistency checks: {"bfv_timing_csv_vs_json": "checked: 936 values (n, median_ms, mean_ms) equal, 12 configurations", "bfv_median_formula_vs_json": "checked", "paillier_N_x_mean_vs_v2_report": "checked"}
+--- 3) tampered CSV with --bfv-timing-other-run:
+consistency checks: {"bfv_timing_csv_vs_json": "DIFFERENT in 1 of 936 values; timing CSV used as given (--bfv-timing-other-run)", "bfv_median_formula_vs_json": "skipped (timing CSV from another run)", "paillier_N_x_mean_vs_v2_report": "checked"}

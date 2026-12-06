@@ -1,0 +1,9 @@
+# 2026-12-07 00:31:04 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 python3 -I scripts/figures/generate_c1_tables_v2.py
+# shell: bash -o pipefail
+wrote 4 tables (241 cells) to experiments/results/c1_tables_v2_2026-12-07
+  T1 (table*, est. width [337.2] pt <= 516): Dataset and panel (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+  T2 (table*, est. width [471.9] pt <= 516): Retrieval quality (plaintext, test split) and BFV exactness (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+  T3 (table*, est. width [377.6, 298.5] pt <= 516): Cost and size per operation and per query: single-key BFV vs clinician-key Paillier (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+  T4 (table*, est. width [256.5, 286.5, 279.6] pt <= 516): Query policy: refused queries, Guard 2 and the strict-policy trade-off (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+consistency checks: {"bfv_timing_csv_vs_json": "checked: 936 values (n, median_ms, mean_ms) equal, 12 configurations", "bfv_median_formula_vs_json": "checked", "paillier_N_x_mean_vs_v2_report": "checked"}

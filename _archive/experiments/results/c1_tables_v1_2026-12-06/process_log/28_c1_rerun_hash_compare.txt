@@ -1,0 +1,23 @@
+# 2026-12-06 23:59:34 JST  ·  cwd: <repo root>  ·  exit code 1
+$ OMP_NUM_THREADS=1 nice -n 19 python3 -I scripts/figures/generate_c1_tables_v1.py >/dev/null && OMP_NUM_THREADS=1 nice -n 19 ~/.venvs/doctoral-figures/bin/python -I scripts/figures/generate_c1_figures_v1.py >/dev/null && /tmp/claude-1000/s/913363582417/scratchpad/c1_hash.sh > /tmp/claude-1000/s/913363582417/scratchpad/hash_run2.txt && diff /tmp/claude-1000/s/913363582417/scratchpad/hash_run1_keep.txt /tmp/claude-1000/s/913363582417/scratchpad/hash_run2.txt && echo 'IDENTICAL: '$(wc -l < /tmp/claude-1000/s/913363582417/scratchpad/hash_run2.txt)' output files, same sha256 in run 1 and run 2' && cut -c1-16,65- /tmp/claude-1000/s/913363582417/scratchpad/hash_run2.txt
+# shell: bash -o pipefail
+3c3
+< 28e0df89c25d78c84f13e694228bedb03896173d82b55f70513f0bb61ef4df5a  experiments/results/c1_tables_v1_2026-12-06/c1_figures_numbers.json
+---
+> 400ebf995331ee1bc15793f98d0ba818a3b4969c9c19dd9af3792bfbdd36da21  experiments/results/c1_tables_v1_2026-12-06/c1_figures_numbers.json
+13c13
+< cb3e5d179c3c1fdae6c700a1d72c3daa5ca169e56e1a994b3c283affd6578159  figures/C1_Architecture_Threat_Model_v1_2026-12-06.pdf
+---
+> 765ae474b47a798102135d9523206e747a47a8802d951a83ce3d1ffbf138f912  figures/C1_Architecture_Threat_Model_v1_2026-12-06.pdf
+16c16
+< f96bc3ce8274eaeac014f6c2e4b2b130a73857ff843ab4e7a3b1451bd7b402af  figures/C1_Cost_per_Query_vs_N_v1_2026-12-06.pdf
+---
+> 49fcc4fe8d1eb373fec0f13b9baad73fca062cc5d456846b34033f77bf5de7ce  figures/C1_Cost_per_Query_vs_N_v1_2026-12-06.pdf
+19c19
+< 922348bb7ef82f28cccfaad552e7f26bf112bc706ec3a535bca8586d30f007a3  figures/C1_Keyholder_Leakage_v1_2026-12-06.pdf
+---
+> 7b69d082db041a6480a2be607c57907466241b6c42ebcd188ad4a85e2cc772e1  figures/C1_Keyholder_Leakage_v1_2026-12-06.pdf
+22c22
+< 81899ea7365c52ef7b7fc5187a0ed4532566d29c2aa9982ec9350a88c7b1415c  figures/C1_Retrieval_AUC_Youden_v1_2026-12-06.pdf
+---
+> d0f04b905f3a9cbd24b6b5b09be6b07bdb3a0afa80b3c9f42969f7dd7dc7ac90  figures/C1_Retrieval_AUC_Youden_v1_2026-12-06.pdf

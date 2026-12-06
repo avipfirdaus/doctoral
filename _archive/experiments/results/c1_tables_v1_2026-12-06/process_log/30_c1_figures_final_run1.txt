@@ -1,0 +1,8 @@
+# 2026-12-07 00:02:06 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 ~/.venvs/doctoral-figures/bin/python -I scripts/figures/generate_c1_figures_v1.py
+# shell: bash -o pipefail
+F1: figures/C1_Architecture_Threat_Model_v1_2026-12-06.{svg,pdf,png}  [7.16, 3.792] in, min font 8.0 pt, 28 text boxes checked
+F2: figures/C1_Retrieval_AUC_Youden_v1_2026-12-06.{svg,pdf,png}  [7.16, 3.083] in, min font 8.0 pt, 49 text boxes checked
+F3: figures/C1_Cost_per_Query_vs_N_v1_2026-12-06.{svg,pdf,png}  [7.16, 3.083] in, min font 8.0 pt, 29 text boxes checked
+F4: figures/C1_Keyholder_Leakage_v1_2026-12-06.{svg,pdf,png}  [7.16, 2.861] in, min font 8.0 pt, 43 text boxes checked
+captions + 321 plotted numbers -> experiments/results/c1_tables_v1_2026-12-06/C1_figure_captions.{md,tex}, c1_figures_numbers.json

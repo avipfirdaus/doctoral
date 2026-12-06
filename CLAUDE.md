@@ -545,3 +545,14 @@ Always use these exact verified citations across all manuscripts:
   tidak disebut terpisah); notifikasi **7 Apr 2027** (melewati target notifikasi ≤ akhir Mar); camera-ready 1 Jun; full 10 hlm, **short 6 hlm**
   (termasuk gambar & referensi), letter; simposium **SEPT** (Security, Privacy & Trust in Computing) ada; review **double-blind**; submit ganda dilarang;
   konten buatan AI wajib diungkap di acknowledgments; IEEE Xplore hanya tersirat (teks open access).
+
+### 2026-12-07
+- **WP5a v2 (REV29 TERIMA DENGAN REVISI → PATCH29 → REV29b TERIMA):** generator `scripts/figures/generate_c1_tables_v2.py` (stdlib) dan
+  `scripts/figures/generate_c1_figures_v2.py` (venv `doctoral-figures`, SVG tulisan tangan + cairosvg; matplotlib diizinkan tetapi tidak dipakai);
+  keluaran `figures/C1_*_v2_2026-12-07.{svg,pdf,png}` (F1 arsitektur/model ancaman, F2 AUC + titik Youden, F3 biaya per kueri vs N, F4 kebocoran pemegang kunci)
+  dan `experiments/results/c1_tables_v2_2026-12-07/` (T1–T4 `.tex`/`.md`, JSON angka dengan sumber per sel, keterangan); v1 di `_archive/`.
+  - Satu basis biaya **N × mean** di T3/F3. F2 = AUC per seed + titik Youden (WP4a tidak menyimpan titik ROC per ambang).
+  - Notasi: modulus Paillier = **n_P** (N = jumlah rekam).
+  - Gambar naskah tanpa Author di metadata (double-blind); tanggal PDF dikunci lewat metadata (cairo mengabaikan `SOURCE_DATE_EPOCH`).
+  - CSV timing BFV wajib sama dengan JSON-nya (kecuali `--bfv-timing-other-run`); kalimat kondisi mesin dibaca dari JSON input.
+  - `.tex` belum pernah dikompilasi (tidak ada TeX di mesin Linux); butuh `booktabs`, `amssymb`, `stmaryrd`.

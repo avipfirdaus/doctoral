@@ -1,0 +1,816 @@
+#!/usr/bin/env python3
+"""C1 tables T1-T4 (booktabs .tex + .md) and a per-cell provenance file, read straight from accepted results.
+
+WP5a (brief research_management/task_specs/WP5a_C1_figures_tables.md, plan research_management/reports/C1_WP5_plan_v1_2026-12-06.md).
+Every number in the output is read from the result files below (no number is typed by hand); each cell of
+c1_tables_numbers.json carries the value, the source path and the JSON key / CSV filter + column it came from.
+
+Locked inputs (defaults; override for a re-measured timing run with --bfv-timing / --bfv-json / --paillier-json):
+  WP1b    experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json
+  WP4a v2 experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/  (JSON + auc/tau runs CSV)
+  WP4 v4  experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/…_v4_2026-12-06{.json,_timing.csv}
+          and …_v4_strict_2026-12-06.json (strict-mode release numbers exist only there)
+  WP4b-A  experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_2026-12-06/…_v2_2026-12-06.json
+  LEAK1   experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/…_v2_2026-12-06{.json,_summary.csv}
+
+Cost basis (REV28b N1): one basis for every per-query number, N x mean. Per-query BFV and Paillier costs are rebuilt
+from the per-operation means; the same formulas with medians reproduce the per-query values printed in the WP4 v4 and
+WP4b-A v2 reports (checked at run time, the script stops if they differ).
+
+Labels: REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in (controlled benchmark, not clinical data).
+
+Run (stdlib only; any Python >= 3.8):
+  nice -n 19 python3 -I scripts/figures/generate_c1_tables_v1.py
+"""
+import argparse
+import csv
+import hashlib
+import json
+import os
+import statistics
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATE = "2026-12-06"
+VERSION = "v1"
+R = "experiments/results/"
+WP4_DIR = R + "wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/"
+WP4A_DIR = R + "wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/"
+DEFAULTS = {
+    "wp1b_json": R + "wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+    "wp4a_json": WP4A_DIR + "wp4a_plaintext_SYNTHETIC_spikein_REAL_bg.json",
+    "wp4a_auc_csv": WP4A_DIR + "wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+    "wp4a_tau_csv": WP4A_DIR + "wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+    "bfv_json": WP4_DIR + "wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-06.json",
+    "bfv_timing": WP4_DIR + "wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-06_timing.csv",
+    "bfv_strict_json": WP4_DIR + "wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+    "paillier_json": R + "wp4b_paillier_REAL_bg_SYNTHETIC_spikein_2026-12-06/"
+                         "wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06.json",
+    "leak1_json": R + "leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/"
+                      "leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06.json",
+    "leak1_summary": R + "leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/"
+                         "leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+}
+TIERS = ("JPT", "EAS", "ALL")
+LS = (4096, 8192)
+T_MAIN = 1032193
+CONFIG = "PLA2G6_M4_m2_p100"          # primary WP4a design (CLAUDE.md §7 2026-12-06)
+METRICS = (("jaccard", "Jaccard"), ("neg_hamming", "Hamming"), ("norm_only", "Norm only"))
+LABEL = "REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in"
+
+
+# ---------------------------------------------------------------- helpers
+def rel(p):
+    return os.path.relpath(os.path.join(ROOT, p) if not os.path.isabs(p) else p, ROOT)
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(os.path.join(ROOT, path), "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def load_json(path):
+    with open(os.path.join(ROOT, path)) as f:
+        return json.load(f)
+
+
+def load_csv(path):
+    with open(os.path.join(ROOT, path), newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def quart(xs):
+    """Median and quartiles, linear interpolation (numpy default = statistics 'inclusive')."""
+    xs = sorted(xs)
+    q1, q2, q3 = statistics.quantiles(xs, n=4, method="inclusive")
+    return {"median": q2, "q1": q1, "q3": q3, "min": xs[0], "max": xs[-1], "n": len(xs)}
+
+
+def need(cond, msg):
+    if not cond:
+        sys.exit("CHECK FAILED: " + msg)
+
+
+def f3(x):
+    return f"{x:.3f}"
+
+
+def fpct(x, d=1):
+    return f"{x:.{d}f}"
+
+
+def fint(n):
+    return f"{n:,}"
+
+
+def tex_escape(s):
+    out = s.replace("\\", r"\textbackslash{}")
+    for a, b in (("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("_", r"\_"), ("~", r"\textasciitilde{}")):
+        out = out.replace(a, b)
+    return out
+
+
+class Cells:
+    """Registry: every printed number with its source."""
+
+    def __init__(self):
+        self.items = []
+
+    def add(self, table, row, col, value, display, source, key):
+        self.items.append({"table": table, "row": row, "col": col, "value": value, "display": display,
+                           "source": rel(source), "key": key})
+        return display
+
+
+# ---------------------------------------------------------------- data extraction (shared with the figure script)
+def extract(paths):
+    """Load all inputs once; return a dict with every quantity the tables and figures use."""
+    D = {"paths": {k: rel(v) for k, v in paths.items()}}
+    wp1b = load_json(paths["wp1b_json"])
+    wp4a = load_json(paths["wp4a_json"])
+    auc_rows = load_csv(paths["wp4a_auc_csv"])
+    tau_rows = load_csv(paths["wp4a_tau_csv"])
+    bfv = load_json(paths["bfv_json"])
+    bfv_strict = load_json(paths["bfv_strict_json"])
+    pai = load_json(paths["paillier_json"])
+    leak = load_json(paths["leak1_json"])
+    leak_sum = load_csv(paths["leak1_summary"])
+    timing = load_csv(paths["bfv_timing"])
+
+    need(wp1b.get("label") == "REAL", "WP1b label must be REAL")
+    need(wp4a.get("label") == "SYNTHETIC_spikein_REAL_bg", "WP4a label")
+    need(bfv.get("data_label") == "SYNTHETIC_spikein_REAL_bg" and bfv.get("exit_code") == 0, "WP4 v4 label/exit")
+    need(bfv_strict.get("args", {}).get("strict_policy") is True and bfv_strict.get("exit_code") == 0, "WP4 strict run")
+    need(pai.get("data_label") == "SYNTHETIC_spikein_REAL_bg" and pai.get("exit_code") == 0, "WP4b-A label/exit")
+
+    # ---- WP1b panel (T1)
+    D["wp1b"] = {"params": wp1b["params"], "matrices": wp1b["matrices"], "tier_stats": wp1b["tier_stats"]}
+    D["signature"] = wp4a["signatures"][CONFIG]
+    D["wp4a_params"] = wp4a["params"]
+    D["split_sizes_seed0"] = wp4a["split_sizes_seed0"]
+
+    # ---- WP4a AUC (test split, primary config, 20 seeds)
+    auc = {}
+    for tier in TIERS:
+        for L in LS:
+            for met, _ in METRICS:
+                vals = [float(r["AUC"]) for r in auc_rows if r["config"] == CONFIG and r["tier"] == tier
+                        and int(r["L"]) == L and r["split"] == "test" and r["metric"] == met]
+                need(len(vals) == wp4a["params"]["seeds"], f"AUC seeds {tier} {L} {met}")
+                q = quart(vals)
+                js = wp4a["auc_test_summary"][f"{CONFIG}|{tier}_L{L}|{met}"]["AUC"]
+                need(abs(statistics.mean(vals) - js["mean"]) < 1e-12 and js["n"] == len(vals),
+                     f"AUC CSV vs JSON mean {tier} {L} {met}")
+                q["values"] = vals
+                auc[(tier, L, met)] = q
+    D["auc"] = auc
+
+    # ---- WP4a tau (Youden, t = 1032193): tau, test TPR/FPR per seed
+    tau = {}
+    for tier in TIERS:
+        for L in LS:
+            rows = [r for r in tau_rows if r["config"] == CONFIG and r["tier"] == tier and int(r["L"]) == L
+                    and r["objective"] == "Youden" and int(r["t"]) == T_MAIN]
+            need(len(rows) == wp4a["params"]["seeds"], f"tau seeds {tier} {L}")
+            rows.sort(key=lambda r: int(r["seed"]))
+            tq = quart([float(r["tau"]) for r in rows])
+            js = wp4a["tau_summary"][f"{CONFIG}|{tier}_L{L}|Youden|t={T_MAIN}"]
+            for k_csv, k_js in (("median", "tau_median"), ("q1", "tau_q25"), ("q3", "tau_q75")):
+                need(abs(tq[k_csv] - js[k_js]) < 1e-12, f"tau quartile {k_csv} {tier} {L} vs WP4a JSON")
+            need(abs(tq["min"] - js["tau"]["min"]) < 1e-12 and abs(tq["max"] - js["tau"]["max"]) < 1e-12, "tau range")
+            tau[(tier, L)] = {
+                "tau": tq, "n_distinct": len({(r["a"], r["b"]) for r in rows}),
+                "tpr": quart([float(r["test_TPR"]) for r in rows]),
+                "fpr": quart([float(r["test_FPR"]) for r in rows]),
+                "points": [(float(r["test_FPR"]), float(r["test_TPR"]), int(r["seed"])) for r in rows],
+                "verify_pairs": js["verify_pairs"], "verify_mismatch": js["verify_mismatch"],
+                "n_distinct_js": len(js["tau_counts"]),
+            }
+            need(tau[(tier, L)]["n_distinct"] == tau[(tier, L)]["n_distinct_js"], "distinct tau count")
+    D["tau"] = tau
+
+    # ---- WP4 v4 exactness (both t, every tau) and raw-pairs total
+    exact = {}
+    for c in bfv["configs"]:
+        key = (c["tier"], c["L"])
+        e = exact.setdefault(key, {"evals": 0, "mismatch": 0, "per_t": {}})
+        ev = sum(v["pairs"] for v in c["exactness"].values())
+        mm = sum(v["mismatch_Z"] + v["mismatch_bit_vs_Z"] + v["mismatch_bit_vs_fraction"] for v in c["exactness"].values())
+        need(all(v["retrieval_identical"] for v in c["exactness"].values()), "retrieval identical")
+        e["evals"] += ev
+        e["mismatch"] += mm
+        e["per_t"][c["t"]] = {"evals": ev, "mismatch": mm, "n_tau": len(c["exactness"])}
+    total_evals = sum(v["evals"] for v in exact.values())
+    need(total_evals == bfv["raw_files"]["pairs"]["data_rows"], "sum of pair x tau evaluations == raw_pairs rows")
+    D["bfv_exact"] = exact
+    D["bfv_exact_total"] = {"evals": total_evals, "mismatch": sum(v["mismatch"] for v in exact.values()),
+                            "raw_rows": bfv["raw_files"]["pairs"]["data_rows"]}
+    D["paillier_totals"] = pai["totals"]
+
+    # ---- BFV timing: per-operation stats from the timing CSV (median and mean)
+    T = {}
+    for r in timing:
+        T.setdefault((r["tier"], int(r["L"]), int(r["t"])), {})[r["operation"]] = r
+    D["bfv_timing_csv"] = T
+    D["bfv_cfg"] = {(c["tier"], c["L"], c["t"]): c for c in bfv["configs"]}
+    D["bfv_env"] = bfv["environment"]
+
+    def bfv_query(tier, L, t, N, stat):
+        tm = T[(tier, L, t)]
+        g = lambda op: float(tm[op][stat])
+        fixed = (g("query_encrypt_ms") + g("policy_norm_recompute_ms") + g("policy_binary_check_k_total_ms")
+                 + g("policy_decrypt_norm_and_gamma_ms"))
+        online = fixed + N * g("server_eval_per_pair_ms")
+        return {"online_ms": online, "decrypt_ms": N * g("decrypt_Z_test_only_ms"), "fixed_ms": fixed,
+                "per_record_ms": g("server_eval_per_pair_ms")}
+
+    # check: the median formula reproduces the WP4 v4 per-query values (only when the timing CSV belongs to the JSON;
+    # a re-measured timing CSV passed with --bfv-timing alone is used as given and the check is recorded as skipped)
+    same_run = (os.path.dirname(rel(paths["bfv_timing"])) == os.path.dirname(rel(paths["bfv_json"])) and
+                os.path.basename(paths["bfv_timing"]).startswith(os.path.splitext(os.path.basename(paths["bfv_json"]))[0]))
+    D["checks"] = {"bfv_median_formula_vs_json": "checked" if same_run else "skipped (timing CSV from another run)",
+                   "paillier_N_x_mean_vs_v2_report": "checked" if pai.get("v2_report", {}).get("configs") else
+                   "skipped (no v2_report in the Paillier JSON)"}
+    for (tier, L, t), c in (D["bfv_cfg"].items() if same_run else ()):
+        for v in c["online_per_query_from_medians"].values():
+            q = bfv_query(tier, L, t, v["N"], "median_ms")
+            need(abs(round(q["online_ms"], 1) - v["online_ms_excluding_Z_decrypt"]) <= 0.1 + 1e-9,
+                 f"BFV median formula online {tier} {L} {t} N={v['N']}")
+            need(abs(round(q["decrypt_ms"], 1) - v["plus_key_holder_Z_decrypt_ms"]) <= 0.1 + 1e-9,
+                 f"BFV median formula decrypt {tier} {L} {t} N={v['N']}")
+    D["bfv_query"] = bfv_query
+
+    # ---- Paillier per operation and per query (N x mean)
+    P = {c["tag"]: c for c in pai["configs"]}
+    D["pai_cfg"] = P
+    D["pai_keygen"] = pai["keygen_ms"]
+    D["pai_scope"] = pai.get("scope", "")
+
+    def pai_query(tier, L, N, stat="mean"):
+        tm = P[f"{tier}_L{L}"]["timing_ms"]
+        g = lambda k: tm[k][stat]
+        per_q = (g("clin_query_encrypt_online_ms") + g("rs_norm_sum_ms") + g("rs_gcd_check_ms")
+                 + g("rs_norm_invert_ms") + g("rs_norm_pow_a_primary_ms"))
+        online = per_q + N * g("rs_online_per_pair_ms")
+        dec = N * g("clin_decrypt_Z_ms")
+        off = g("clin_query_encrypt_offline_rN_ms") + N * g("rs_rerand_offline_rN_ms")
+        return {"online_ms": online, "decrypt_ms": dec, "offline_ms": off,
+                "total_excl_ms": online + off, "total_incl_ms": online + off + dec}
+
+    v2 = pai.get("v2_report", {}).get("configs")
+    if v2:                                    # check against the reviewed v2 N x mean values
+        for tag, cv in v2.items():
+            tier, L = tag.split("_L")[0], int(tag.split("_L")[1])
+            for v in cv["per_query_v2"].values():
+                q = pai_query(tier, L, v["N"])
+                for mine, theirs in (("online_ms", "online_ms_excluding_Z_decrypt_N_x_mean"),
+                                     ("decrypt_ms", "plus_clinician_Z_decrypt_ms_N_x_mean"),
+                                     ("offline_ms", "offline_single_use_per_query_ms_N_x_mean"),
+                                     ("total_excl_ms", "no_precomputation_total_excluding_Z_decrypt_ms_N_x_mean"),
+                                     ("total_incl_ms", "no_precomputation_total_including_Z_decrypt_ms_N_x_mean")):
+                    need(abs(round(q[mine], 1) - v[theirs]) <= 0.15, f"Paillier N x mean {tag} N={v['N']} {mine}")
+    D["pai_query"] = pai_query
+    D["pai_machine"] = pai.get("v2_report", {}).get("machine_comparison")
+
+    # N values per tier x L (from the BFV JSON, the same N as WP4b-A v2)
+    D["N_points"] = {}
+    for tier in TIERS:
+        for L in LS:
+            c = D["bfv_cfg"][(tier, L, T_MAIN)]["online_per_query_from_medians"]
+            D["N_points"][(tier, L)] = {"test": c["N_test_records_per_query_median"]["N"],
+                                       "tier": c["N_tier_rows"]["N"]}
+
+    # ---- strict mode
+    D["strict_cfg"] = {(c["tier"], c["L"], c["t"]): c for c in bfv_strict["configs"]}
+    D["guard2_table"] = bfv["guard2_table"]
+    D["selftests"] = bfv["selftests"]
+
+    # ---- LEAK1
+    LK = {}
+    for r in leak_sum:
+        LK[(r["tier"], int(r["L"]), r["db"], r["query_kind"])] = r
+    D["leak"] = LK
+    D["leak_json"] = leak
+    return D
+
+
+# ---------------------------------------------------------------- table builders
+def fmt_q(q, d=3):
+    return f"{q['median']:.{d}f} [{q['q1']:.{d}f}, {q['q3']:.{d}f}]"
+
+
+def build_T1(D, C, P):
+    cols = ["Tier", "MAF filter", "N kept / N", "L (background + reserved)", "|x_i| median [min, max]",
+            "Empty records dropped", "Split calib / test (seed 0)"]
+    rows = []
+    wjson = P["wp1b_json"]
+    for tier in TIERS:
+        rule = D["wp1b"]["params"]["tier_rule"][tier]
+        for L in LS:
+            m = D["wp1b"]["matrices"][f"{tier}_L{L}"]
+            k = f"matrices.{tier}_L{L}"
+            rn = f"{tier}, L={L}"
+            w = m["weight_after"]
+            ss = D["split_sizes_seed0"][f"{tier}_L{L}"]
+            rows.append([
+                C.add("T1", rn, cols[0], tier, tier, wjson, "params.tier_rule (tier name)"),
+                C.add("T1", rn, cols[1], rule, f"{rule[1]} (folded) < 0.01", wjson, f"params.tier_rule.{tier}"),
+                C.add("T1", rn, cols[2], [m["N_after"], m["N_before"]], f"{fint(m['N_after'])} / {fint(m['N_before'])}",
+                      wjson, f"{k}.N_after, {k}.N_before"),
+                C.add("T1", rn, cols[3], [m["L_total"], m["L_background"], m["reserved"]],
+                      f"{fint(m['L_total'])} ({fint(m['L_background'])} + {m['reserved']})",
+                      wjson, f"{k}.L_total, .L_background, .reserved"),
+                C.add("T1", rn, cols[4], [w["median"], w["min"], w["max"]],
+                      f"{w['median']:g} [{w['min']}, {w['max']}]", wjson, f"{k}.weight_after.median/min/max"),
+                C.add("T1", rn, cols[5], m["n_empty_dropped"], str(m["n_empty_dropped"]), wjson, f"{k}.n_empty_dropped"),
+                C.add("T1", rn, cols[6], [ss["calib"], ss["test"]], f"{fint(ss['calib'])} / {fint(ss['test'])}",
+                      P["wp4a_json"], f"split_sizes_seed0.{tier}_L{L}.calib/test"),
+            ])
+    sig = D["signature"]
+    wp = D["wp4a_params"]
+    loci = ", ".join(str(l["POS"]) for l in sig["loci"])
+    C.add("T1", "note", "spike-in", {"gene": sig["gene"], "M": sig["M"], "m": sig["m"], "p": sig["p"]},
+          f"{sig['gene']} M={sig['M']} m={sig['m']} p={sig['p']}", P["wp4a_json"], f"signatures.{CONFIG}.gene/M/m/p")
+    C.add("T1", "note", "loci", [l["POS"] for l in sig["loci"]], loci, P["wp4a_json"], f"signatures.{CONFIG}.loci[].POS")
+    C.add("T1", "note", "seeds / cases", [wp["seeds"], wp["n_cases_per_split"]],
+          f"{wp['seeds']} seeds, {wp['n_cases_per_split']}+{wp['n_cases_per_split']} cases", P["wp4a_json"],
+          "params.seeds, params.n_cases_per_split")
+    carriers = sig["real_carriers"]
+    C.add("T1", "note", "REAL carriers at pool loci", carriers, json.dumps(carriers), P["wp4a_json"],
+          f"signatures.{CONFIG}.real_carriers")
+    stars = sorted({l["stars"] for l in sig["loci"]})
+    notes = [
+        f"Background: {LABEL.split(' + ')[0]} (1000 Genomes Phase 3 chr22 v5b), binary carrier of the minor allele "
+        f"(folded MAF < 0.01 on the tier's INFO field), panel salt {D['wp1b']['params']['salt']}, "
+        f"site policy {D['wp1b']['params']['site_policy']}, w_max = {D['wp1b']['params']['w_max']}.",
+        f"Spike-in (SYNTHETIC): ClinVar P/LP SNVs of {sig['gene']} ({len(sig['loci'])} loci, "
+        f"{'/'.join(str(s) for s in stars)} stars, GRCh37 positions {loci}) placed in the first M of the "
+        f"R = {D['wp1b']['params']['reserved_R']} reserved slots; each case gets a random m = {sig['m']} of the "
+        f"M = {sig['M']} loci with p = {sig['p']}; {wp['n_cases_per_split']} calibration + "
+        f"{wp['n_cases_per_split']} test cases per tier, {wp['seeds']} seeds; ID-level 50/50 split (JPT test samples "
+        f"are test in every tier). REAL carriers at the {sig['M']} loci before planting: "
+        + "; ".join(f"{k} {v}" for k, v in carriers.items() if k.endswith("4096")).replace("_L4096", "") + ".",
+    ]
+    return {"id": "T1", "title": "Dataset and panel (" + LABEL + ").", "cols": cols, "rows": rows, "notes": notes,
+            "colspec": "llrrrrr"}
+
+
+def build_T2(D, C, P):
+    cols = ["Tier, L", "AUC Jaccard", "AUC Hamming", "AUC norm only", "τ Youden median [IQR] (range; distinct)",
+            "Test TPR", "Test FPR", "BFV mismatches / evaluations"]
+    rows = []
+    src_auc, src_tau, src_bfv = P["wp4a_auc_csv"], P["wp4a_tau_csv"], P["bfv_json"]
+    for tier in TIERS:
+        for L in LS:
+            rn = f"{tier}, L={L}"
+            row = [rn]
+            for met, name in METRICS:
+                q = D["auc"][(tier, L, met)]
+                row.append(C.add("T2", rn, f"AUC {name}", {k: q[k] for k in ("median", "q1", "q3", "n")}, fmt_q(q),
+                                 src_auc, f"config={CONFIG}, tier={tier}, L={L}, split=test, metric={met}; column AUC; "
+                                 f"median [Q1, Q3] over {q['n']} seeds"))
+            tq = D["tau"][(tier, L)]
+            t = tq["tau"]
+            row.append(C.add("T2", rn, cols[4], {k: t[k] for k in ("median", "q1", "q3", "min", "max")} | {"distinct": tq["n_distinct"]},
+                             f"{t['median']:.4f} [{t['q1']:.4f}, {t['q3']:.4f}] ({t['min']:.4f}–{t['max']:.4f}; {tq['n_distinct']})",
+                             src_tau, f"config={CONFIG}, tier={tier}, L={L}, objective=Youden, t={T_MAIN}; column tau "
+                             f"(distinct = distinct (a, b)); 20 seeds"))
+            for nm, kk in (("Test TPR", "tpr"), ("Test FPR", "fpr")):
+                q = tq[kk]
+                row.append(C.add("T2", rn, nm, {k: q[k] for k in ("median", "q1", "q3")}, fmt_q(q, 2), src_tau,
+                                 f"same filter; column test_{kk.upper()}; median [Q1, Q3] over 20 seeds"))
+            e = D["bfv_exact"][(tier, L)]
+            row.append(C.add("T2", rn, cols[7], [e["mismatch"], e["evals"]], f"{e['mismatch']} / {fint(e['evals'])}",
+                             src_bfv, f"configs[tier={tier}, L={L}, both t].exactness[*].pairs and mismatch_Z + "
+                             f"mismatch_bit_vs_Z + mismatch_bit_vs_fraction (summed over τ)"))
+            rows.append(row)
+    tot = D["bfv_exact_total"]
+    C.add("T2", "total", cols[7], [tot["mismatch"], tot["evals"]], f"{tot['mismatch']} / {fint(tot['evals'])}",
+          src_bfv, "sum over configs; equals raw_files.pairs.data_rows")
+    pt = D["paillier_totals"]
+    C.add("T2", "note", "Paillier mismatches", [pt["mismatch_plain"], pt["mismatch_bfv"], pt["pair_tau_evaluations"]],
+          f"{pt['mismatch_plain']} / {fint(pt['pair_tau_evaluations'])}", P["paillier_json"],
+          "totals.mismatch_plain, totals.mismatch_bfv, totals.pair_tau_evaluations")
+    rows.append(["All", "", "", "", "", "", "", f"{tot['mismatch']} / {fint(tot['evals'])}"])
+    notes = [
+        f"AUC on the test split of {D['wp4a_params']['seeds']} seeds (median [Q1, Q3]); Hamming = score −d_H; "
+        "norm only = score from |x_i| alone (no genotype overlap). τ = a/b chosen on the calibration split only "
+        f"(objective Youden J, t = {T_MAIN}, Guard 2 with w = 500) and applied to the test split; τ is a "
+        "query parameter, not a clinical standard.",
+        "BFV column: single-key BFV (OpenFHE, n = 8192, depth 1) on the seed-0 test pairs, every locked τ and "
+        "both t (1032193, 65537); a mismatch is any difference between the decrypted Z_i, the BFV bit, the plaintext "
+        "bit I(Z_i ≥ 0) and the exact rational test J ≥ a/b. Paillier (T3) on the same pairs: "
+        f"{pt['mismatch_plain']} / {fint(pt['pair_tau_evaluations'])} vs plaintext, {pt['mismatch_bfv']} vs BFV.",
+        "ROC curves per threshold were not stored by WP4a v2; Fig. 2 therefore shows AUC per seed and the Youden "
+        "operating points.",
+    ]
+    return {"id": "T2", "title": "Retrieval quality (plaintext, test split) and BFV exactness (" + LABEL + ").",
+            "cols": cols, "rows": rows, "notes": notes, "colspec": "lccccccr"}
+
+
+def build_T3(D, C, P):
+    """Part A per operation (mean ms, min–max over tiers); Part B per query at N = tier rows (N x mean)."""
+    bj, pj, tc = P["bfv_json"], P["paillier_json"], P["bfv_timing"]
+    T = D["bfv_timing_csv"]
+    PC = D["pai_cfg"]
+
+    def bfv_op(op, L):
+        vals = [float(T[(tier, L, T_MAIN)][op]["mean_ms"]) for tier in TIERS]
+        return vals
+
+    def pai_op(k, L):
+        return [PC[f"{tier}_L{L}"]["timing_ms"][k]["mean"] for tier in TIERS]
+
+    def rng(vals, d, unit=""):
+        lo, hi = min(vals), max(vals)
+        if f"{lo:.{d}f}" == f"{hi:.{d}f}":
+            return f"{lo:.{d}f}{unit}"
+        return f"{lo:.{d}f}–{hi:.{d}f}{unit}"
+
+    colsA = ["Operation (party)", "BFV L=4096", "BFV L=8192", "Paillier L=4096", "Paillier L=8192"]
+    rowsA = []
+
+    def add_row(name, bfv_spec, pai_spec):
+        row = [name]
+        for L in LS:
+            if bfv_spec is None:
+                row.append(C.add("T3A", name, f"BFV L={L}", None, "—", bj, "not applicable"))
+            else:
+                kind, arg, d, unit = bfv_spec
+                if kind == "op":
+                    v = bfv_op(arg, L)
+                    row.append(C.add("T3A", name, f"BFV L={L}", v, rng(v, d, unit), tc,
+                                     f"tier in JPT/EAS/ALL, L={L}, t={T_MAIN}, operation={arg}; column mean_ms (min–max over tiers)"))
+                elif kind == "keygen":
+                    v = [sum(float(T[(tier, L, T_MAIN)][f"keygen:{o}"]["mean_ms"]) for o in arg) for tier in TIERS]
+                    row.append(C.add("T3A", name, f"BFV L={L}", v, rng(v, d, unit), tc,
+                                     f"sum of mean_ms of keygen:{'+'.join(arg)}, t={T_MAIN} (min–max over tiers)"))
+                elif kind == "size":
+                    v = [D["bfv_cfg"][(tier, L, T_MAIN)]["sizes"][arg] for tier in TIERS]
+                    need(len(set(v)) == 1, "BFV size equal over tiers")
+                    row.append(C.add("T3A", name, f"BFV L={L}", v[0], f"{v[0] / 1024:.1f} KiB", bj,
+                                     f"configs[L={L}, t={T_MAIN}].sizes.{arg} (bytes / 1024)"))
+            pass
+        for L in LS:
+            if pai_spec is None:
+                row.append(C.add("T3A", name, f"Paillier L={L}", None, "—", pj, "not applicable"))
+            else:
+                kind, arg, d, unit = pai_spec
+                if kind == "op":
+                    v = pai_op(arg, L)
+                    if unit == "s":           # unit is given in the row label; value scaled ms -> s
+                        v = [x / 1000 for x in v]
+                    row.append(C.add("T3A", name, f"Paillier L={L}", v, rng(v, d), pj,
+                                     f"configs[tag=<tier>_L{L}].timing_ms.{arg}.mean (min–max over tiers)"
+                                     + (" / 1000" if unit == "s" else "")))
+                elif kind == "keygen":
+                    v = D["pai_keygen"]["mean"]
+                    row.append(C.add("T3A", name, f"Paillier L={L}", v, f"{v:.{d}f}{unit}", pj, "keygen_ms.mean"))
+                elif kind == "size":
+                    v = [PC[f"{tier}_L{L}"]["sizes"][arg] for tier in TIERS]
+                    need(len(set(v)) == 1, "Paillier size equal over tiers")
+                    disp = f"{v[0] / 1024:.1f} KiB" if v[0] >= 4096 else f"{v[0]} B"
+                    row.append(C.add("T3A", name, f"Paillier L={L}", v[0], disp, pj,
+                                     f"configs[tag=<tier>_L{L}].sizes.{arg}"))
+                elif kind == "text":
+                    row.append(C.add("T3A", name, f"Paillier L={L}", None, arg, pj, "descriptive"))
+        rowsA.append(row)
+
+    add_row("Key generation, one-time (key holder / clinician), ms",
+            ("keygen", ("keygen_pk_sk_ms", "relin_key_ms", "rotation_keys_12_ms", "row_swap_key_ms"), 1, ""),
+            ("keygen", None, 0, ""))
+    add_row("Query encryption, online (clinician), ms", ("op", "query_encrypt_ms", 2, ""),
+            ("op", "clin_query_encrypt_online_ms", 2, ""))
+    add_row("Query r^N, offline single-use (clinician), s", None, ("op", "clin_query_encrypt_offline_rN_ms", 1, "s"))
+    add_row("|q| recomputed (cloud / RS), ms", ("op", "policy_norm_recompute_ms", 1, ""), ("op", "rs_norm_sum_ms", 1, ""))
+    add_row("Binary check, k = 3 (cloud), ms", ("op", "policy_binary_check_k_total_ms", 1, ""), ("text", "not available", 0, ""))
+    add_row("Policy decryption of |q|, γ (key holder), ms", ("op", "policy_decrypt_norm_and_gamma_ms", 2, ""),
+            ("text", "—", 0, ""))
+    add_row("Evaluation per record (cloud / RS), ms", ("op", "server_eval_per_pair_ms", 1, ""),
+            ("op", "rs_online_per_pair_ms", 2, ""))
+    add_row("Re-randomisation r^N per record, offline single-use (RS), ms", None,
+            ("op", "rs_rerand_offline_rN_ms", 1, ""))
+    add_row("Decryption of Z_i per record (key holder / clinician), ms", ("op", "decrypt_Z_test_only_ms", 2, ""),
+            ("op", "clin_decrypt_Z_ms", 2, ""))
+    add_row("Query size (clinician →)", ("size", "ct_query_vector_bytes", 0, ""), ("size", "query_bytes", 0, ""))
+    add_row("Reply per record (→ key holder / → clinician)", ("size", "ct_Z_bytes", 0, ""),
+            ("size", "response_bytes_per_record", 0, ""))
+    add_row("Stored per record (cloud / RS)", ("size", "ct_per_patient_bytes", 0, ""), ("text", "plaintext x_i", 0, ""))
+
+    colsB = ["Tier, L", "N", "BFV online", "BFV + decryption", "Paillier online", "Paillier + decryption",
+             "Paillier r^N single-use", "Paillier total, no precomputation"]
+    rowsB = []
+    for tier in TIERS:
+        for L in LS:
+            N = D["N_points"][(tier, L)]["tier"]
+            rn = f"{tier}, L={L}"
+            b = D["bfv_query"](tier, L, T_MAIN, N, "mean_ms")
+            p = D["pai_query"](tier, L, N)
+            kb = (f"timing CSV, tier={tier}, L={L}, t={T_MAIN}: mean_ms of query_encrypt + policy_norm_recompute + "
+                  f"policy_binary_check_k_total + policy_decrypt_norm_and_gamma + N x server_eval_per_pair")
+            kp = (f"configs[{tier}_L{L}].timing_ms means: clin_query_encrypt_online + rs_norm_sum + rs_gcd_check + "
+                  f"rs_norm_invert + rs_norm_pow_a_primary + N x rs_online_per_pair")
+            rowsB.append([
+                rn,
+                C.add("T3B", rn, "N", N, fint(N), bj, f"configs[{tier}_L{L}].online_per_query_from_medians.N_tier_rows.N"),
+                C.add("T3B", rn, "BFV online", b["online_ms"] / 1000, f"{b['online_ms'] / 1000:.2f}", tc, kb + " (s)"),
+                C.add("T3B", rn, "BFV + decryption", (b["online_ms"] + b["decrypt_ms"]) / 1000,
+                      f"{(b['online_ms'] + b['decrypt_ms']) / 1000:.2f}", tc, kb + " + N x decrypt_Z_test_only (s)"),
+                C.add("T3B", rn, "Paillier online", p["online_ms"] / 1000, f"{p['online_ms'] / 1000:.3f}", pj, kp + " (s)"),
+                C.add("T3B", rn, "Paillier + decryption", (p["online_ms"] + p["decrypt_ms"]) / 1000,
+                      f"{(p['online_ms'] + p['decrypt_ms']) / 1000:.2f}", pj, kp + " + N x clin_decrypt_Z (s)"),
+                C.add("T3B", rn, "Paillier r^N single-use", p["offline_ms"] / 1000, f"{p['offline_ms'] / 1000:.1f}", pj,
+                      f"configs[{tier}_L{L}].timing_ms means: clin_query_encrypt_offline_rN + N x rs_rerand_offline_rN (s)"),
+                C.add("T3B", rn, "Paillier total, no precomputation", p["total_incl_ms"] / 1000,
+                      f"{p['total_incl_ms'] / 1000:.1f}", pj, "online + decryption + r^N single-use (s)"),
+            ])
+    mc = D["pai_machine"] or {}
+    pm, bm = mc.get("paillier_wp4b_v1", {}), mc.get("bfv_wp4_v4", {})
+    env = D["bfv_env"]
+    if mc:
+        C.add("T3", "note", "machine", mc, "see notes", pj, "v2_report.machine_comparison")
+    notes = [
+        "Means in ms (Part A; min–max over the three tiers where they differ) and per-query seconds at N = all "
+        "records of the tier (Part B), both on the N × mean basis. BFV: t = 1032193, n = 8192, log2 q = 120, depth 1, "
+        "single key; the cloud's ⟦x_i⟧, ⟦|x_i|⟧ are encrypted once (no per-query precomputation). Paillier: 3072-bit, "
+        "the clinician holds the key and decrypts every Z_i (exact score, no binary check, no Guard 1); the r^N "
+        "factors for the query and for each reply are single-use per query; the per-record RS cost grows with |x_i|; "
+        "protocol-step cost in Python (phe/gmpy2), not an optimised implementation.",
+        (f"Separate runs on the same shared desktop ({env.get('cpu', '')}), one thread, CPU governor "
+         f"{bm.get('governor', env.get('cpu_governor', ''))}; BFV run: swap free {bm.get('swap_free_GiB_start_end')} of "
+         f"{bm.get('swap_total_GiB')} GiB, MemAvailable {bm.get('MemAvailable_GiB_min_max_over_configs')} GiB, loadavg1 "
+         f"{bm.get('loadavg1_min_max_over_configs')}; Paillier run: swap free {pm.get('swap_free_GiB_start_end')} GiB, "
+         f"MemAvailable {pm.get('MemAvailable_GiB_min_max_over_configs')} GiB, loadavg1 "
+         f"{pm.get('loadavg1_min_max_over_configs')}. Not a dedicated idle machine; to be re-measured.") if mc else
+        "Machine state: see the source JSONs.",
+    ]
+    return {"id": "T3", "title": "Cost and size per operation and per query: single-key BFV vs clinician-key Paillier (" + LABEL + ").",
+            "parts": [{"name": "A. Per operation", "cols": colsA, "rows": rowsA, "colspec": "lrrrr"},
+                      {"name": "B. Per query, N = all records of the tier (s, N × mean)", "cols": colsB, "rows": rowsB,
+                       "colspec": "lrrrrrrr"}],
+            "notes": notes}
+
+
+def build_T4(D, C, P):
+    bj, sj = P["bfv_json"], P["bfv_strict_json"]
+    # Part A: invalid / malicious queries
+    agg = {}
+    for (tier, L, t), c in D["bfv_cfg"].items():
+        for m in c["malicious_query_tests_SYNTHETIC"]:
+            a = agg.setdefault(m["kind"], {"refused": 0, "n": 0, "expected": m.get("expected_reason"),
+                                           "ok_reason": 0, "gamma_exact": 0})
+            a["n"] += 1
+            a["refused"] += int(m["refused"])
+            a["ok_reason"] += int((m.get("expected_reason") in m["reasons"]) if m.get("expected_reason") else not m["refused"])
+            a["gamma_exact"] += int(bool(m.get("gamma_exact")))
+    order = ["non_binary_value_2", "negative_value_minus1", "dense_random_Zt", "ones_in_UNUSED_reserved_slots",
+             "ones_in_slots_ge_L", "binary_empty_q_norm_0", "binary_overweight_q_norm_501",
+             "valid_control_with_signature_columns"]
+    names = {"non_binary_value_2": "one q_j = 2", "negative_value_minus1": "one q_j = −1",
+             "dense_random_Zt": "dense random q in Z_t", "ones_in_UNUSED_reserved_slots": "1s in unused reserved slots",
+             "ones_in_slots_ge_L": "1s in slots j ≥ L (L = 4096)", "binary_empty_q_norm_0": "binary, |q| = 0",
+             "binary_overweight_q_norm_501": "binary, |q| = 501",
+             "valid_control_with_signature_columns": "valid control (binary, |q| = 64)"}
+    need(set(order) == set(agg), "malicious kinds")
+    colsA = ["Encrypted test query (SYNTHETIC)", "Expected outcome", "Refused / runs", "Expected reason / runs"]
+    rowsA = []
+    for k in order:
+        a = agg[k]
+        exp = {"binary_check_failed": "refused: binary check", "norm_out_of_range": "refused: 1 ≤ |q| ≤ 500",
+               None: "accepted"}[a["expected"]]
+        rowsA.append([names[k], exp,
+                      C.add("T4A", names[k], "refused", [a["refused"], a["n"]], f"{a['refused']} / {a['n']}", bj,
+                            f"configs[*].malicious_query_tests_SYNTHETIC[kind={k}].refused (all 12 configs)"),
+                      C.add("T4A", names[k], "reason", [a["ok_reason"], a["n"]], f"{a['ok_reason']} / {a['n']}", bj,
+                            f"configs[*].malicious_query_tests_SYNTHETIC[kind={k}]: expected_reason in reasons")])
+    st = D["selftests"]
+    C.add("T4A", "selftests", "rejected", [sum(s["rejected"] for s in st), len(st)],
+          f"{sum(s['rejected'] for s in st)} / {len(st)}", bj, "selftests[*].rejected")
+
+    # Part B: Guard 2
+    g2 = D["guard2_table"]
+    lock = [g for g in g2 if g["expected"].startswith("pass")]
+    neg = [g for g in g2 if g["expected"].startswith("REJECT")]
+    colsB = ["Guard 2 check", "Count", "Result"]
+    lock_t = {}
+    for g in lock:
+        lock_t.setdefault(g["t"], []).append(g)
+    rowsB = []
+    for t in sorted(lock_t, reverse=True):
+        gs = lock_t[t]
+        rowsB.append([f"Locked τ, t = {t}",
+                      C.add("T4B", f"locked t={t}", "count", len(gs), str(len(gs)), bj,
+                            f"guard2_table[t={t}, expected startswith 'pass']"),
+                      C.add("T4B", f"locked t={t}", "accepted", sum(g["ok"] for g in gs),
+                            f"{sum(g['ok'] for g in gs)} accepted", bj, "guard2_table[*].ok")])
+    neg_list = ", ".join(sorted({g["tau"] + (f" (t = {g['t']})") for g in neg}))
+    rowsB.append(["Negative controls (" + neg_list + ")",
+                  C.add("T4B", "negative", "count", len(neg), str(len(neg)), bj, "guard2_table[expected startswith 'REJECT']"),
+                  C.add("T4B", "negative", "rejected", sum(not g["ok"] for g in neg),
+                        f"{sum(not g['ok'] for g in neg)} rejected", bj, "guard2_table[*].ok == false")])
+    ev = {"reps": 0, "Z": 0, "bit": 0}
+    for c in D["bfv_cfg"].values():
+        for b in c["edge_vectors_SYNTHETIC"]["boundary"]:
+            ev["reps"] += b["reps"]
+            ev["Z"] += b["Z_match"]
+            ev["bit"] += b["bit_match"]
+    rowsB.append(["Edge vectors |q| = |x_i| = 500 at the Guard-2 boundary τ",
+                  C.add("T4B", "edge", "reps", ev["reps"], str(ev["reps"]), bj,
+                        "configs[*].edge_vectors_SYNTHETIC.boundary[*].reps (sum)"),
+                  C.add("T4B", "edge", "exact", [ev["Z"], ev["bit"]], f"Z exact {ev['Z']}, bit exact {ev['bit']}", bj,
+                        "…boundary[*].Z_match, bit_match (sum)")])
+
+    # Part C: strict mode a*w_min > b (released TPR)
+    colsC = ["Tier, L", "τ (role)", "TPR default", "Queries refused (strict)", "Released TPR (strict)"]
+    rowsC = []
+    for tier in TIERS:
+        for L in LS:
+            c_def = D["bfv_cfg"][(tier, L, T_MAIN)]
+            c_st = D["strict_cfg"][(tier, L, T_MAIN)]
+            for tinfo in c_def["taus"]:
+                roles = tinfo["roles"]
+                role = ("Youden seed 0" if "operational_Youden_seed0_calibrated" in roles else "") + \
+                       ("; " if ("operational_Youden_seed0_calibrated" in roles and
+                                 "representative_Youden_median_over_seeds" in roles) else "") + \
+                       ("Youden median" if "representative_Youden_median_over_seeds" in roles else "")
+                if not role:
+                    continue
+                tau = tinfo["tau"]
+                ed, es = c_def["exactness"][tau], c_st["exactness"][tau]
+                need(ed["bfv"] == es["bfv"], f"strict and default BFV counts equal {tier} {L} {tau}")
+                pos = ed["bfv"]["TP"] + ed["bfv"]["FN"]
+                tpr = ed["bfv"]["TP"] / pos
+                rel_tp = es["released_refusal_as_no_match"]["TP"]
+                nq = len(c_st["policy_queries"])
+                refused = sum(1 for q in c_st["policy_queries"] if not q["accepted_by_tau"][tau])
+                rn = f"{tier}, L={L}, τ={tau}"
+                rowsC.append([f"{tier}, L={L}", f"{tau} ({role})",
+                              C.add("T4C", rn, "TPR default", tpr, f"{tpr:.2f}", bj,
+                                    f"configs[{tier}_L{L}, t={T_MAIN}].exactness['{tau}'].bfv TP/(TP+FN)"),
+                              C.add("T4C", rn, "refused", [refused, nq], f"{refused} / {nq}", sj,
+                                    f"configs[{tier}_L{L}, t={T_MAIN}].policy_queries[*].accepted_by_tau['{tau}'] == false"),
+                              C.add("T4C", rn, "released TPR", rel_tp / pos, f"{rel_tp / pos:.2f}", sj,
+                                    f"configs[{tier}_L{L}, t={T_MAIN}].exactness['{tau}'].released_refusal_as_no_match.TP / positives")])
+    notes = [
+        "All test queries are SYNTHETIC (malicious and edge vectors) or SYNTHETIC spike-in cases on the REAL background. "
+        "Part A: 12 configurations (3 tiers × 2 L × 2 t); the cloud recomputes ⟦|q|⟧ from ⟦q⟧ and runs k = 3 random "
+        "binary checks; the key holder decrypts only |q| and γ before any ⟦Z_i⟧ is computed. "
+        f"Parameter self-tests (bad t, bad τ, |q| = 0 / 501, L out of range): {sum(s['rejected'] for s in st)} / {len(st)} rejected.",
+        "Part B: Guard 2 requires max(2aw, (b − a)w) ≤ (t − 1)/2 with w = 500 and a/b reduced; negative controls "
+        "include non-reduced and out-of-range τ.",
+        "Part C: optional strict policy a·w_min > b with w_min = ⌊b/a⌋ + 1 (separate run, t = 1032193, seed-0 test "
+        "queries); a refused query gets no answer, so its positives count as missed. Default policy: w_min = 1.",
+    ]
+    return {"id": "T4", "title": "Query policy: refused queries, Guard 2 and the strict-policy trade-off (" + LABEL + ").",
+            "parts": [{"name": "A. Invalid and malicious encrypted queries", "cols": colsA, "rows": rowsA, "colspec": "llrr"},
+                      {"name": "B. Guard 2 (plaintext modulus wrap-around)", "cols": colsB, "rows": rowsB, "colspec": "lrl"},
+                      {"name": "C. Strict policy a·w_min > b: released true-positive rate", "cols": colsC, "rows": rowsC,
+                       "colspec": "llrrr"}],
+            "notes": notes}
+
+
+# ---------------------------------------------------------------- writers
+def md_table(cols, rows):
+    out = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
+    for r in rows:
+        out.append("| " + " | ".join(str(x).replace("|", "\\|") for x in r) + " |")
+    return "\n".join(out)
+
+
+def write_md(t, path, provenance):
+    lines = [f"# {t['id']} — {t['title']}", "", f"Generated by `{provenance['script']}` "
+             f"(sha256 `{provenance['script_sha256'][:16]}…`); numbers and sources in `c1_tables_numbers.json`.", ""]
+    parts = t.get("parts") or [{"name": None, "cols": t["cols"], "rows": t["rows"]}]
+    for p in parts:
+        if p["name"]:
+            lines += [f"**{p['name']}**", ""]
+        lines += [md_table(p["cols"], p["rows"]), ""]
+    lines += ["Notes:", ""] + [f"- {n}" for n in t["notes"]] + [""]
+    with open(path, "w") as f:
+        f.write("\n".join(lines))
+
+
+TEX_MATH = {"τ": r"\tau", "γ": r"\gamma", "⟦": r"\llbracket", "⟧": r"\rrbracket", "≤": r"\le", "≥": r"\ge",
+            "×": r"\times", "−": "-", "→": r"\rightarrow", "·": r"\cdot", "⌊": r"\lfloor", "⌋": r"\rfloor",
+            "|x_i|": "|x_i|", "|q|": "|q|", "q_j": "q_j", "x_i": "x_i", "Z_i": "Z_i", "w_min": r"w_{\min}",
+            "r^N": "r^N", "d_H": "d_H", "Z_t": r"\mathbb{Z}_t", "log2 q": r"\log_2 q"}
+TEX_TEXT = {"–": "--", "—": "---", "…": r"\ldots{}", "★": r"$\star$"}
+
+
+def tex(s):
+    """Plain text -> LaTeX: math tokens become one $...$ span per run, the rest is escaped."""
+    s = str(s)
+    toks = sorted(TEX_MATH, key=len, reverse=True)
+    out, i = [], 0
+    while i < len(s):
+        for tk in toks:
+            if s.startswith(tk, i):
+                out.append(("M", TEX_MATH[tk]))
+                i += len(tk)
+                break
+        else:
+            ch = s[i]
+            out.append(("T", TEX_TEXT.get(ch) or tex_escape(ch)))
+            i += 1
+    res, math = [], []
+    for kind, v in out + [("T", "")]:
+        if kind == "M":
+            math.append(v)
+            continue
+        if math:
+            res.append("$" + " ".join(math) + "$")
+            math = []
+        res.append(v)
+    txt = "".join(res)
+    bad = sorted({c for c in txt if ord(c) > 127})
+    need(not bad, f"non-ASCII characters left in LaTeX output: {bad}")
+    return txt
+
+
+def write_tex(t, path, provenance):
+    parts = t.get("parts") or [{"name": None, "cols": t["cols"], "rows": t["rows"], "colspec": t["colspec"]}]
+    wide = any(len(p["cols"]) > 5 for p in parts)
+    env = "table*" if wide else "table"
+    L = [f"% {t['id']} generated by {provenance['script']} (sha256 {provenance['script_sha256']})",
+         "% numbers and sources: c1_tables_numbers.json; requires \\usepackage{booktabs} (and stmaryrd for \\llbracket)",
+         f"\\begin{{{env}}}[t]", "\\centering", "\\scriptsize" if wide else "\\footnotesize",
+         f"\\caption{{{tex(t['title'])}}}", f"\\label{{tab:c1-{t['id'].lower()}}}"]
+    for p in parts:
+        ncol = len(p["cols"])
+        L.append("\\setlength{\\tabcolsep}{3pt}")
+        L.append(f"\\begin{{tabular}}{{{p['colspec']}}}")
+        L.append("\\toprule")
+        if p["name"]:
+            L.append(f"\\multicolumn{{{ncol}}}{{l}}{{\\textbf{{{tex(p['name'])}}}}} \\\\")
+            L.append("\\midrule")
+        L.append(" & ".join(tex(c) for c in p["cols"]) + " \\\\")
+        L.append("\\midrule")
+        for r in p["rows"]:
+            L.append(" & ".join(tex(x) for x in r) + " \\\\")
+        L.append("\\bottomrule")
+        L.append("\\end{tabular}")
+        L.append("\\par\\smallskip")
+    L.append("\\parbox{\\linewidth}{\\scriptsize " + " ".join(tex(n) for n in t["notes"]) + "}")
+    L.append(f"\\end{{{env}}}")
+    check_tex(L, parts)
+    with open(path, "w") as f:
+        f.write("\n".join(L) + "\n")
+
+
+def check_tex(lines, parts):
+    """Structural check (no LaTeX on this machine): column counts, balanced $ and braces, ASCII only."""
+    for p in parts:
+        need(len(p["colspec"]) == len(p["cols"]), f"colspec/cols mismatch in {p['name']}")
+        for r in p["rows"]:
+            need(len(r) == len(p["cols"]), f"row length {len(r)} != {len(p['cols'])} in {p['name']}: {r[:2]}")
+    for ln in lines:
+        if ln.startswith("%"):
+            continue
+        body = ln.replace("\\$", "")
+        need(body.count("$") % 2 == 0, f"unbalanced $ in: {ln[:80]}")
+        depth = 0
+        for ch in ln.replace("\\{", "").replace("\\}", ""):
+            depth += (ch == "{") - (ch == "}")
+            need(depth >= 0, f"unbalanced braces in: {ln[:80]}")
+        need(depth == 0, f"unbalanced braces in: {ln[:80]}")
+        need(all(ord(c) < 128 for c in ln), f"non-ASCII in: {ln[:80]}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    for k, v in DEFAULTS.items():
+        ap.add_argument("--" + k.replace("_", "-"), default=v)
+    ap.add_argument("--out-dir", default=f"experiments/results/c1_tables_{VERSION}_{DATE}")
+    args = ap.parse_args(argv)
+    paths = {k: getattr(args, k) for k in DEFAULTS}
+    for k, p in paths.items():
+        need(os.path.exists(os.path.join(ROOT, p)), f"input missing: {k} = {p}")
+        need("_archive" not in p, f"input from _archive refused: {p}")
+    out = os.path.join(ROOT, args.out_dir)
+    os.makedirs(out, exist_ok=True)
+
+    me = os.path.relpath(os.path.abspath(__file__), ROOT)
+    prov = {"script": me, "script_sha256": sha256(me), "date_tag": DATE, "label": LABEL,
+            "inputs": {k: {"path": rel(p), "sha256": sha256(p)} for k, p in sorted(paths.items())},
+            "python": sys.version.split()[0]}
+    D = extract(paths)
+    prov["consistency_checks"] = D["checks"]
+    C = Cells()
+    tables = [build_T1(D, C, paths), build_T2(D, C, paths), build_T3(D, C, paths), build_T4(D, C, paths)]
+    for t in tables:
+        write_md(t, os.path.join(out, f"{t['id']}.md"), prov)
+        write_tex(t, os.path.join(out, f"{t['id']}.tex"), prov)
+    with open(os.path.join(out, "c1_tables_numbers.json"), "w") as f:
+        json.dump({"provenance": prov, "cells": C.items}, f, indent=1, sort_keys=True, ensure_ascii=False)
+        f.write("\n")
+    print(f"wrote {len(tables)} tables ({len(C.items)} cells) to {rel(out)}")
+    for t in tables:
+        print(f"  {t['id']}: {t['title']}")
+    return D
+
+
+if __name__ == "__main__":
+    main()

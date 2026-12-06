@@ -1,0 +1,8 @@
+# 2026-12-07 00:02:06 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 python3 -I scripts/figures/generate_c1_tables_v1.py
+# shell: bash -o pipefail
+wrote 4 tables (239 cells) to experiments/results/c1_tables_v1_2026-12-06
+  T1: Dataset and panel (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+  T2: Retrieval quality (plaintext, test split) and BFV exactness (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+  T3: Cost and size per operation and per query: single-key BFV vs clinician-key Paillier (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+  T4: Query policy: refused queries, Guard 2 and the strict-policy trade-off (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).

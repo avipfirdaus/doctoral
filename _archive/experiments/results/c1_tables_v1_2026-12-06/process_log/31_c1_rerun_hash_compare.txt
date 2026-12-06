@@ -1,0 +1,28 @@
+# 2026-12-07 00:02:10 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 python3 -I scripts/figures/generate_c1_tables_v1.py >/dev/null && OMP_NUM_THREADS=1 nice -n 19 ~/.venvs/doctoral-figures/bin/python -I scripts/figures/generate_c1_figures_v1.py >/dev/null && /tmp/claude-1000/s/913363582417/scratchpad/c1_hash.sh > /tmp/claude-1000/s/913363582417/scratchpad/hash_final_run2.txt && diff /tmp/claude-1000/s/913363582417/scratchpad/hash_final_run1.txt /tmp/claude-1000/s/913363582417/scratchpad/hash_final_run2.txt && echo IDENTICAL: $(wc -l < /tmp/claude-1000/s/913363582417/scratchpad/hash_final_run2.txt) output files have the same sha256 in run 1 and run 2 && cut -c1-16,65- /tmp/claude-1000/s/913363582417/scratchpad/hash_final_run2.txt
+# shell: bash -o pipefail
+IDENTICAL: 24 output files have the same sha256 in run 1 and run 2
+878e70dbc5e02145  experiments/results/c1_tables_v1_2026-12-06/C1_figure_captions.md
+ca318e304f7107ea  experiments/results/c1_tables_v1_2026-12-06/C1_figure_captions.tex
+a5b302dce1866951  experiments/results/c1_tables_v1_2026-12-06/c1_figures_numbers.json
+141708a393f9ecd6  experiments/results/c1_tables_v1_2026-12-06/c1_tables_numbers.json
+d69dd727599c949d  experiments/results/c1_tables_v1_2026-12-06/T1.md
+48a30a3fbf3e8c82  experiments/results/c1_tables_v1_2026-12-06/T1.tex
+a242c7000ac317e0  experiments/results/c1_tables_v1_2026-12-06/T2.md
+0da8c165a5f051ab  experiments/results/c1_tables_v1_2026-12-06/T2.tex
+5fe0bbfb0d9c38b7  experiments/results/c1_tables_v1_2026-12-06/T3.md
+974a7fc7550e0d53  experiments/results/c1_tables_v1_2026-12-06/T3.tex
+6c866841bd0bd567  experiments/results/c1_tables_v1_2026-12-06/T4.md
+4bddba80039fdd68  experiments/results/c1_tables_v1_2026-12-06/T4.tex
+f8a75df54c879c0d  figures/C1_Architecture_Threat_Model_v1_2026-12-06.pdf
+4adcba4f7ecaff70  figures/C1_Architecture_Threat_Model_v1_2026-12-06.png
+e1f3d77e34a47343  figures/C1_Architecture_Threat_Model_v1_2026-12-06.svg
+00727307955823d2  figures/C1_Cost_per_Query_vs_N_v1_2026-12-06.pdf
+b5a8b314b619e27f  figures/C1_Cost_per_Query_vs_N_v1_2026-12-06.png
+a6ada248b8e05ce6  figures/C1_Cost_per_Query_vs_N_v1_2026-12-06.svg
+fa3601b749d6d95d  figures/C1_Keyholder_Leakage_v1_2026-12-06.pdf
+b8cd877f19718757  figures/C1_Keyholder_Leakage_v1_2026-12-06.png
+ed95541b9f4e43f1  figures/C1_Keyholder_Leakage_v1_2026-12-06.svg
+bf46f87325e1cbad  figures/C1_Retrieval_AUC_Youden_v1_2026-12-06.pdf
+b00edefca408a8f6  figures/C1_Retrieval_AUC_Youden_v1_2026-12-06.png
+022dabef53b38241  figures/C1_Retrieval_AUC_Youden_v1_2026-12-06.svg

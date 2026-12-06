@@ -1,0 +1,14 @@
+# 2026-12-07 00:31:07 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 python3 -I scripts/figures/generate_c1_tables_v2.py && OMP_NUM_THREADS=1 nice -n 19 ~/.venvs/doctoral-figures/bin/python -I scripts/figures/generate_c1_figures_v2.py
+# shell: bash -o pipefail
+wrote 4 tables (241 cells) to experiments/results/c1_tables_v2_2026-12-07
+  T1 (table*, est. width [337.2] pt <= 516): Dataset and panel (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+  T2 (table*, est. width [471.9] pt <= 516): Retrieval quality (plaintext, test split) and BFV exactness (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+  T3 (table*, est. width [377.6, 298.5] pt <= 516): Cost and size per operation and per query: single-key BFV vs clinician-key Paillier (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+  T4 (table*, est. width [256.5, 286.5, 279.6] pt <= 516): Query policy: refused queries, Guard 2 and the strict-policy trade-off (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+consistency checks: {"bfv_timing_csv_vs_json": "checked: 936 values (n, median_ms, mean_ms) equal, 12 configurations", "bfv_median_formula_vs_json": "checked", "paillier_N_x_mean_vs_v2_report": "checked"}
+F1: figures/C1_Architecture_Threat_Model_v2_2026-12-07.{svg,pdf,png}  [7.16, 4.972] in, min font 8.0 pt, 38 text boxes checked
+F2: figures/C1_Retrieval_AUC_Youden_v2_2026-12-07.{svg,pdf,png}  [7.16, 3.083] in, min font 8.0 pt, 49 text boxes checked
+F3: figures/C1_Cost_per_Query_vs_N_v2_2026-12-07.{svg,pdf,png}  [7.16, 3.278] in, min font 8.0 pt, 36 text boxes checked
+F4: figures/C1_Keyholder_Leakage_v2_2026-12-07.{svg,pdf,png}  [7.16, 2.861] in, min font 8.0 pt, 43 text boxes checked
+captions + 321 plotted numbers -> experiments/results/c1_tables_v2_2026-12-07/C1_figure_captions.{md,tex}, c1_figures_numbers.json
