@@ -1,0 +1,97 @@
+# 2026-12-06 17:44:36 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 ~/.venvs/doctoral-paillier/bin/python -I experiments/scripts/wp4b_paillier_final.py --data-label SYNTHETIC_spikein_REAL_bg --tiers JPT EAS ALL
+# shell: bash -o pipefail
+WP4b-A Paillier | phe 1.5.0 | gmpy2 2.3.2 | OMP=1 | governor powersave | load ['0.73', '0.78', '1.11'] | swap free 6961124 KiB | MemAvailable 21251848 KiB
+inputs loaded; BFV v4 rows in scope: 292440
+controls: {'split_encrypt_equals_phe_raw_encrypt': True, 'rerandomise_keeps_plaintext_changes_ciphertext': True, 'dropped_shared_position_changes_Z': True, 'attack_without_rerandomisation_recovers_supp_x': True, 'attack_with_rerandomisation_fails': True, 'attack_demo': {'L': 200, 'q_weight': 30, 'x_weight': 20, 'tau': '2/5', 'Z_plain': -44, 'Z_without_rr': -44, 'Z_with_rr': -44, 'recovered_without_rr': '20/20 (exact: True)', 'recovered_with_rr_exact': False}, 'edge_vectors_exact_at_bfv_wrapping_taus': True}
+JPT L=4096: 510 pairs, taus [(1, 124), (1, 125), (1, 110), (1, 157), (516, 1547), (1, 1033), (1, 64), (32, 97), (1, 66)], primary (1, 124)
+   JPT_L4096 query 1/10 (row 9, |q| = 55): encrypt 4096 ct 105.8 s (offline 105.8 s), 51 pairs, load 1.83
+   JPT_L4096 query 2/10 (row 10, |q| = 66): encrypt 4096 ct 105.0 s (offline 105.0 s), 51 pairs, load 1.71
+   JPT_L4096 query 3/10 (row 11, |q| = 76): encrypt 4096 ct 104.4 s (offline 104.3 s), 51 pairs, load 1.54
+   JPT_L4096 query 4/10 (row 40, |q| = 74): encrypt 4096 ct 104.4 s (offline 104.4 s), 51 pairs, load 2.15
+   JPT_L4096 query 5/10 (row 45, |q| = 73): encrypt 4096 ct 105.9 s (offline 105.9 s), 51 pairs, load 1.68
+   JPT_L4096 query 6/10 (row 50, |q| = 78): encrypt 4096 ct 104.3 s (offline 104.3 s), 51 pairs, load 1.54
+   JPT_L4096 query 7/10 (row 62, |q| = 74): encrypt 4096 ct 104.5 s (offline 104.5 s), 51 pairs, load 2.01
+   JPT_L4096 query 8/10 (row 66, |q| = 50): encrypt 4096 ct 104.4 s (offline 104.4 s), 51 pairs, load 1.62
+   JPT_L4096 query 9/10 (row 79, |q| = 82): encrypt 4096 ct 104.4 s (offline 104.4 s), 51 pairs, load 1.37
+   JPT_L4096 query 10/10 (row 89, |q| = 73): encrypt 4096 ct 104.5 s (offline 104.5 s), 51 pairs, load 1.81
+JPT L=4096: pairs 510/510 | mismatch plain/BFV 1/124:0/0,1/125:0/0,1/110:0/0,1/157:0/0,516/1547:0/0,1/1033:0/0,1/64:0/0,32/97:0/0,1/66:0/0 | q_enc 104.4 s, eval/pair 0.6212 ms, rerand off/on 25.4712/0.0119 ms, decrypt 7.231 ms | wall 1102.0 s
+JPT L=8192: 510 pairs, taus [(1, 219), (1, 143), (1, 138), (2, 297), (516, 1547), (1, 1033), (1, 56), (32, 97), (1, 66)], primary (1, 219)
+   JPT_L8192 query 1/10 (row 9, |q| = 124): encrypt 8192 ct 208.7 s (offline 208.6 s), 51 pairs, load 1.61
+   JPT_L8192 query 2/10 (row 10, |q| = 121): encrypt 8192 ct 208.3 s (offline 208.3 s), 51 pairs, load 1.52
+   JPT_L8192 query 3/10 (row 11, |q| = 160): encrypt 8192 ct 208.5 s (offline 208.5 s), 51 pairs, load 1.50
+   JPT_L8192 query 4/10 (row 40, |q| = 154): encrypt 8192 ct 208.7 s (offline 208.7 s), 51 pairs, load 1.88
+   JPT_L8192 query 5/10 (row 45, |q| = 131): encrypt 8192 ct 208.7 s (offline 208.7 s), 51 pairs, load 1.65
+   JPT_L8192 query 6/10 (row 50, |q| = 160): encrypt 8192 ct 210.2 s (offline 210.2 s), 51 pairs, load 1.62
+   JPT_L8192 query 7/10 (row 62, |q| = 150): encrypt 8192 ct 208.5 s (offline 208.5 s), 51 pairs, load 1.57
+   JPT_L8192 query 8/10 (row 66, |q| = 111): encrypt 8192 ct 208.6 s (offline 208.6 s), 51 pairs, load 1.63
+   JPT_L8192 query 9/10 (row 79, |q| = 155): encrypt 8192 ct 208.3 s (offline 208.3 s), 51 pairs, load 1.58
+   JPT_L8192 query 10/10 (row 89, |q| = 141): encrypt 8192 ct 208.5 s (offline 208.4 s), 51 pairs, load 1.84
+JPT L=8192: pairs 510/510 | mismatch plain/BFV 1/219:0/0,1/143:0/0,1/138:0/0,2/297:0/0,516/1547:0/0,1/1033:0/0,1/56:0/0,32/97:0/0,1/66:0/0 | q_enc 208.5 s, eval/pair 1.1188 ms, rerand off/on 25.4267/0.012 ms, decrypt 7.2746 ms | wall 2142.5 s
+EAS L=4096: 2530 pairs, taus [(1, 45), (1, 47), (1, 40), (1, 60), (516, 1547), (1, 1033), (32, 97), (1, 66)], primary (1, 45)
+   EAS_L4096 query 1/10 (row 18, |q| = 17): encrypt 4096 ct 104.3 s (offline 104.3 s), 253 pairs, load 1.81
+   EAS_L4096 query 2/10 (row 134, |q| = 22): encrypt 4096 ct 104.3 s (offline 104.3 s), 253 pairs, load 1.67
+   EAS_L4096 query 3/10 (row 151, |q| = 15): encrypt 4096 ct 104.2 s (offline 104.2 s), 253 pairs, load 1.86
+   EAS_L4096 query 4/10 (row 204, |q| = 31): encrypt 4096 ct 104.2 s (offline 104.2 s), 253 pairs, load 1.54
+   EAS_L4096 query 5/10 (row 205, |q| = 28): encrypt 4096 ct 104.3 s (offline 104.3 s), 253 pairs, load 1.88
+   EAS_L4096 query 6/10 (row 291, |q| = 14): encrypt 4096 ct 104.2 s (offline 104.2 s), 253 pairs, load 1.65
+   EAS_L4096 query 7/10 (row 340, |q| = 17): encrypt 4096 ct 104.2 s (offline 104.2 s), 253 pairs, load 1.65
+   EAS_L4096 query 8/10 (row 382, |q| = 14): encrypt 4096 ct 104.3 s (offline 104.3 s), 253 pairs, load 1.60
+   EAS_L4096 query 9/10 (row 388, |q| = 16): encrypt 4096 ct 104.3 s (offline 104.3 s), 253 pairs, load 1.44
+   EAS_L4096 query 10/10 (row 434, |q| = 10): encrypt 4096 ct 105.8 s (offline 105.8 s), 253 pairs, load 1.39
+EAS L=4096: pairs 2530/2530 | mismatch plain/BFV 1/45:0/0,1/47:0/0,1/40:0/0,1/60:0/0,516/1547:0/0,1/1033:0/0,32/97:0/0,1/66:0/0 | q_enc 104.3 s, eval/pair 0.2239 ms, rerand off/on 25.4307/0.0117 ms, decrypt 7.2419 ms | wall 1267.0 s
+EAS L=8192: 2530 pairs, taus [(1, 85), (1, 87), (2, 81), (1, 64), (1, 110), (516, 1547), (1, 1033), (1, 66), (32, 97)], primary (1, 85)
+   EAS_L8192 query 1/10 (row 18, |q| = 35): encrypt 8192 ct 208.7 s (offline 208.7 s), 253 pairs, load 1.46
+   EAS_L8192 query 2/10 (row 134, |q| = 34): encrypt 8192 ct 208.7 s (offline 208.7 s), 253 pairs, load 1.40
+   EAS_L8192 query 3/10 (row 151, |q| = 23): encrypt 8192 ct 208.6 s (offline 208.6 s), 253 pairs, load 1.37
+   EAS_L8192 query 4/10 (row 204, |q| = 60): encrypt 8192 ct 208.6 s (offline 208.5 s), 253 pairs, load 1.80
+   EAS_L8192 query 5/10 (row 205, |q| = 56): encrypt 8192 ct 208.7 s (offline 208.7 s), 253 pairs, load 2.41
+   EAS_L8192 query 6/10 (row 291, |q| = 28): encrypt 8192 ct 208.5 s (offline 208.5 s), 253 pairs, load 1.62
+   EAS_L8192 query 7/10 (row 340, |q| = 33): encrypt 8192 ct 208.9 s (offline 208.9 s), 253 pairs, load 1.70
+   EAS_L8192 query 8/10 (row 382, |q| = 26): encrypt 8192 ct 211.8 s (offline 211.8 s), 253 pairs, load 1.46
+   EAS_L8192 query 9/10 (row 388, |q| = 30): encrypt 8192 ct 208.7 s (offline 208.7 s), 253 pairs, load 1.73
+   EAS_L8192 query 10/10 (row 434, |q| = 17): encrypt 8192 ct 208.6 s (offline 208.6 s), 253 pairs, load 1.80
+EAS L=8192: pairs 2530/2530 | mismatch plain/BFV 1/85:0/0,1/87:0/0,2/81:0/0,1/64:0/0,1/110:0/0,516/1547:0/0,1/1033:0/0,1/66:0/0,32/97:0/0 | q_enc 208.7 s, eval/pair 0.3563 ms, rerand off/on 25.4358/0.0118 ms, decrypt 7.2685 ms | wall 2332.7 s
+ALL L=4096: 12450 pairs, taus [(1, 33), (1, 32), (1, 29), (1, 16), (1, 45), (516, 1547), (1, 1033), (32, 97), (1, 66)], primary (1, 33)
+   ALL_L4096 query 1/10 (row 33, |q| = 6): encrypt 4096 ct 104.3 s (offline 104.3 s), 1245 pairs, load 1.54
+   ALL_L4096 query 2/10 (row 786, |q| = 10): encrypt 4096 ct 104.3 s (offline 104.3 s), 1245 pairs, load 1.62
+   ALL_L4096 query 3/10 (row 1000, |q| = 20): encrypt 4096 ct 104.4 s (offline 104.4 s), 1245 pairs, load 1.71
+   ALL_L4096 query 4/10 (row 1174, |q| = 27): encrypt 4096 ct 105.8 s (offline 105.8 s), 1245 pairs, load 1.67
+   ALL_L4096 query 5/10 (row 1418, |q| = 10): encrypt 4096 ct 104.3 s (offline 104.3 s), 1245 pairs, load 1.64
+   ALL_L4096 query 6/10 (row 1723, |q| = 7): encrypt 4096 ct 104.3 s (offline 104.3 s), 1245 pairs, load 1.43
+   ALL_L4096 query 7/10 (row 2024, |q| = 15): encrypt 4096 ct 104.3 s (offline 104.3 s), 1245 pairs, load 1.71
+   ALL_L4096 query 8/10 (row 2254, |q| = 17): encrypt 4096 ct 104.3 s (offline 104.3 s), 1245 pairs, load 1.49
+   ALL_L4096 query 9/10 (row 2296, |q| = 6): encrypt 4096 ct 104.2 s (offline 104.2 s), 1245 pairs, load 1.54
+   ALL_L4096 query 10/10 (row 2426, |q| = 5): encrypt 4096 ct 104.5 s (offline 104.5 s), 1245 pairs, load 1.66
+ALL L=4096: pairs 12450/12450 | mismatch plain/BFV 1/33:0/0,1/32:0/0,1/29:0/0,1/16:0/0,1/45:0/0,516/1547:0/0,1/1033:0/0,32/97:0/0,1/66:0/0 | q_enc 104.3 s, eval/pair 0.1328 ms, rerand off/on 25.4451/0.0119 ms, decrypt 7.226 ms | wall 2201.8 s
+ALL L=8192: 12580 pairs, taus [(1, 59), (1, 17), (2, 45), (1, 80), (516, 1547), (1, 1033), (32, 97), (1, 66)], primary (1, 59)
+   ALL_L8192 query 1/10 (row 33, |q| = 10): encrypt 8192 ct 209.7 s (offline 209.7 s), 1258 pairs, load 1.68
+   ALL_L8192 query 2/10 (row 795, |q| = 15): encrypt 8192 ct 208.3 s (offline 208.3 s), 1258 pairs, load 1.58
+   ALL_L8192 query 3/10 (row 1014, |q| = 39): encrypt 8192 ct 208.3 s (offline 208.3 s), 1258 pairs, load 1.60
+   ALL_L8192 query 4/10 (row 1189, |q| = 43): encrypt 8192 ct 208.3 s (offline 208.3 s), 1258 pairs, load 1.89
+   ALL_L8192 query 5/10 (row 1434, |q| = 15): encrypt 8192 ct 208.6 s (offline 208.6 s), 1258 pairs, load 1.39
+   ALL_L8192 query 6/10 (row 1746, |q| = 13): encrypt 8192 ct 208.4 s (offline 208.4 s), 1258 pairs, load 1.69
+   ALL_L8192 query 7/10 (row 2047, |q| = 30): encrypt 8192 ct 208.5 s (offline 208.5 s), 1258 pairs, load 1.46
+   ALL_L8192 query 8/10 (row 2278, |q| = 39): encrypt 8192 ct 208.4 s (offline 208.4 s), 1258 pairs, load 1.64
+   ALL_L8192 query 9/10 (row 2320, |q| = 10): encrypt 8192 ct 208.5 s (offline 208.5 s), 1258 pairs, load 1.61
+   ALL_L8192 query 10/10 (row 2450, |q| = 7): encrypt 8192 ct 208.3 s (offline 208.3 s), 1258 pairs, load 1.78
+ALL L=8192: pairs 12580/12580 | mismatch plain/BFV 1/59:0/0,1/17:0/0,2/45:0/0,1/80:0/0,516/1547:0/0,1/1033:0/0,32/97:0/0,1/66:0/0 | q_enc 208.4 s, eval/pair 0.1947 ms, rerand off/on 25.4015/0.0118 ms, decrypt 7.2712 ms | wall 3167.5 s
+   PASS  inputs_unchanged
+   PASS  zero_mismatch_vs_plaintext_all_taus
+   PASS  zero_mismatch_vs_bfv_v4_all_taus
+   PASS  every_evaluated_pair_has_bfv_rows
+   PASS  every_bfv_v4_row_matched_exactly_once
+   PASS  all_pairs_evaluated
+   PASS  tsv_reference_consistent
+   PASS  gcd_Cj_N_all_1
+   PASS  key_validity_gcd_N_phiN
+   PASS  raw_pairs_rows_equal_pair_tau_evaluations
+   PASS  raw_timing_one_eval_sample_per_pair
+   PASS  micro_crt_equals_standard
+   PASS  control_split_encrypt_equals_phe_raw_encrypt
+   PASS  control_rerandomise_keeps_plaintext_changes_ciphertext
+   PASS  control_dropped_shared_position_changes_Z
+   PASS  control_attack_without_rerandomisation_recovers_supp_x
+   PASS  control_attack_with_rerandomisation_fails
+   PASS  control_edge_vectors_exact_at_bfv_wrapping_taus
+wrote experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v1_2026-12-06.json (+ .md, _timing.csv, _exactness.csv, _resources.csv, _raw_*.csv.gz); wall 12262.8 s; exit code 0

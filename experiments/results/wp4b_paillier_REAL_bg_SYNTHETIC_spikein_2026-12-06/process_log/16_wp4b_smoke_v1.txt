@@ -1,0 +1,31 @@
+# 2026-12-06 17:18:00 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 ~/.venvs/doctoral-paillier/bin/python -I experiments/scripts/wp4b_paillier_final.py --data-label SYNTHETIC_spikein_REAL_bg --smoke --tiers JPT --L 4096 8192 --max-queries 1 --max-pairs-per-query 20 --micro-reps 50 --keygen-reps 3
+# shell: bash -o pipefail
+WP4b-A Paillier | phe 1.5.0 | gmpy2 2.3.2 | OMP=1 | governor powersave | load ['2.00', '2.29', '2.04'] | swap free 6959172 KiB | MemAvailable 20930572 KiB
+inputs loaded; BFV v4 rows in scope: 9180
+controls: {'split_encrypt_equals_phe_raw_encrypt': True, 'rerandomise_keeps_plaintext_changes_ciphertext': True, 'dropped_shared_position_changes_Z': True, 'attack_without_rerandomisation_recovers_supp_x': True, 'attack_with_rerandomisation_fails': True, 'attack_demo': {'L': 200, 'q_weight': 30, 'x_weight': 20, 'tau': '2/9', 'Z_plain': -12, 'Z_without_rr': -12, 'Z_with_rr': -12, 'recovered_without_rr': '20/20 (exact: True)', 'recovered_with_rr_exact': False}, 'edge_vectors_exact_at_bfv_wrapping_taus': True}
+JPT L=4096: 510 pairs, taus [(1, 124), (1, 125), (1, 110), (1, 157), (516, 1547), (1, 1033), (1, 64), (32, 97), (1, 66)], primary (1, 124)
+   JPT_L4096 query 1/1 (row 9, |q| = 55): encrypt 4096 ct 104.3 s (offline 104.3 s), 20 pairs, load 2.56
+JPT L=4096: pairs 20/510 | mismatch plain/BFV 1/124:0/0,1/125:0/0,1/110:0/0,1/157:0/0,516/1547:0/0,1/1033:0/0,1/64:0/0,32/97:0/0,1/66:0/0 | q_enc 104.3 s, eval/pair 0.6232 ms, rerand off/on 25.3821/0.0119 ms, decrypt 7.1715 ms | wall 113.0 s
+JPT L=8192: 510 pairs, taus [(1, 219), (1, 143), (1, 138), (2, 297), (516, 1547), (1, 1033), (1, 56), (32, 97), (1, 66)], primary (1, 219)
+   JPT_L8192 query 1/1 (row 9, |q| = 124): encrypt 8192 ct 208.7 s (offline 208.7 s), 20 pairs, load 1.80
+JPT L=8192: pairs 20/510 | mismatch plain/BFV 1/219:0/0,1/143:0/0,1/138:0/0,2/297:0/0,516/1547:0/0,1/1033:0/0,1/56:0/0,32/97:0/0,1/66:0/0 | q_enc 208.7 s, eval/pair 1.1187 ms, rerand off/on 25.6956/0.012 ms, decrypt 7.1737 ms | wall 217.6 s
+   PASS  inputs_unchanged
+   PASS  zero_mismatch_vs_plaintext_all_taus
+   PASS  zero_mismatch_vs_bfv_v4_all_taus
+   PASS  every_evaluated_pair_has_bfv_rows
+   SKIPPED (smoke subset)  every_bfv_v4_row_matched_exactly_once
+   SKIPPED (smoke subset)  all_pairs_evaluated
+   PASS  tsv_reference_consistent
+   PASS  gcd_Cj_N_all_1
+   PASS  key_validity_gcd_N_phiN
+   PASS  raw_pairs_rows_equal_pair_tau_evaluations
+   PASS  raw_timing_one_eval_sample_per_pair
+   PASS  micro_crt_equals_standard
+   PASS  control_split_encrypt_equals_phe_raw_encrypt
+   PASS  control_rerandomise_keeps_plaintext_changes_ciphertext
+   PASS  control_dropped_shared_position_changes_Z
+   PASS  control_attack_without_rerandomisation_recovers_supp_x
+   PASS  control_attack_with_rerandomisation_fails
+   PASS  control_edge_vectors_exact_at_bfv_wrapping_taus
+wrote experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_2026-12-06/smoke_subset/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_SMOKE_v1_2026-12-06.json (+ .md, _timing.csv, _exactness.csv, _resources.csv, _raw_*.csv.gz); wall 372.7 s; exit code 0

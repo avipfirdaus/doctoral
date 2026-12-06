@@ -1,0 +1,7 @@
+# 2026-12-06 21:38:45 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 ~/.venvs/doctoral-paillier/bin/python -I experiments/scripts/wp4b_paillier_final_v2_selftest_m3.py
+# shell: bash -o pipefail
+phi div 5,7,11,13 -> (1, 16)
+v1 candidate list would give None
+raises RuntimeError: no tau with gcd(a+b, phi(N)) = 1 found for the REV16b attack control
+controls in 38 s: {'split_encrypt_equals_phe_raw_encrypt': True, 'rerandomise_keeps_plaintext_changes_ciphertext': True, 'dropped_shared_position_changes_Z': True, 'attack_without_rerandomisation_recovers_supp_x': True, 'attack_with_rerandomisation_fails': True, 'attack_demo': {'L': 200, 'q_weight': 30, 'x_weight': 20, 'tau': '1/4', 'Z_plain': -10, 'Z_without_rr': -10, 'Z_with_rr': -10, 'recovered_without_rr': '20/20 (exact: True)', 'recovered_with_rr_exact': False}, 'edge_vectors_exact_at_bfv_wrapping_taus': True}

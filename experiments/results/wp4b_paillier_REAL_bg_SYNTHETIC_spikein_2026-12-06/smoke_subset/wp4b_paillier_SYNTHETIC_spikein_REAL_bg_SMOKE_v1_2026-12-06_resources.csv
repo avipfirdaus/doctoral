@@ -1,0 +1,3 @@
+tier,L,wall_s,process_cpu_s,peak_rss_kib,loadavg1_start,loadavg1_end,MemAvailable_kib_start,MemAvailable_kib_end,SwapFree_kib_start,SwapFree_kib_end,governor
+JPT,4096,113.0,112.9,42396,2.43,2.56,20709208,21221700,6959172,6959176,powersave
+JPT,8192,217.6,217.6,49116,2.56,1.80,21221700,21175844,6959176,6959184,powersave

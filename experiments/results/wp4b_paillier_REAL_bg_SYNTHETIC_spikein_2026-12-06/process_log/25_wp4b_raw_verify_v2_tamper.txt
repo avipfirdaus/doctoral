@@ -1,0 +1,18 @@
+# 2026-12-06 21:39:23 JST  ·  cwd: <repo root>  ·  exit code 0
+$ S=/tmp/claude-1000/s/724444544209/scratchpad/tamper2; for t in T7 T8 T9; do echo == $t; OMP_NUM_THREADS=1 nice -n 19 python3 -I experiments/scripts/wp4b_paillier_raw_verify_v2.py $S/$t.json | grep -E '^FAIL|^VERIFY' | cut -c1-150; done; echo '== v1 verifier on T7'; python3 -I experiments/scripts/wp4b_paillier_raw_verify_v1.py $S/T7.json | grep -E '^FAIL|^VERIFY'; true
+# shell: bash -o pipefail
+== T7
+FAIL  every per_query field recomputed (7 Paillier fields + BFV v4 values against the v4 JSON)  132 values; [('JPT_L4096', 'N_tier_rows', 'offline_cli
+FAIL  v2 JSON equals the v1 JSON except version, scope and v2_report  ['configs']
+FAIL  v2 per-query numbers (N x median, N x mean, incl./excl. decrypt, traffic) and measured scans recomputed  234 values; [('JPT_L4096', 'N_tier_rows
+VERIFY FAIL
+== T8
+FAIL  keygen_ms summary recomputed from raw rows without tier  n = 5
+FAIL  v2 JSON equals the v1 JSON except version, scope and v2_report  ['raw_files']
+VERIFY FAIL
+== T9
+FAIL  v2 per-query numbers (N x median, N x mean, incl./excl. decrypt, traffic) and measured scans recomputed  234 values; [('ALL_L8192', 'N_tier_rows
+FAIL  v2 report MD exists and shows every N x mean online value  wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06.md; missing ['583.8']
+VERIFY FAIL
+== v1 verifier on T7
+VERIFY PASS

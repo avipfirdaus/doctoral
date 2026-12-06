@@ -1,0 +1,37 @@
+# 2026-12-06 17:24:17 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 -I experiments/scripts/wp4b_paillier_raw_verify_v1.py experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_2026-12-06/smoke_subset/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_SMOKE_v1_2026-12-06.json
+# shell: bash -o pipefail
+PASS  sha256 raw_timing equals JSON  14c411abf0be49bb
+PASS  sha256 raw_pairs equals JSON  5ad57ef9b28d4c38
+PASS  sha256 raw_synthetic equals JSON  26af5562438c3074
+PASS  inputs SHA-256 now == JSON before == JSON after  9 files
+PASS  raw_pairs row count equals JSON  360
+PASS  raw_pairs Z_plain_recomputed: 0  0
+PASS  raw_pairs union_recomputed: 0  0
+PASS  raw_pairs Z_paillier_vs_plain: 0  0
+PASS  raw_pairs bit_paillier_vs_Z: 0  0
+PASS  raw_pairs bit_paillier_vs_fraction: 0  0
+PASS  raw_pairs bit_plain_fraction_column: 0  0
+PASS  raw_pairs tau_in_config_list: 0  0
+PASS  raw_pairs rerandomised_iff_primary: 0  0
+PASS  raw_pairs is_primary_column: 0  0
+PASS  raw_pairs pair_without_bfv_row: 0  0
+PASS  raw_pairs bfv_query_record_differs: 0  0
+PASS  raw_pairs bfv_Z_differs: 0  0
+PASS  raw_pairs bfv_bit_differs: 0  0
+PASS  raw_pairs bfv_columns_differ: 0  0
+PASS  raw_pairs pair_tau_duplicate: 0  0
+PASS  every evaluated pair carries every tau of its tier x L  40 pairs
+SKIP  every BFV v4 row in scope matched exactly once (smoke subset: 360/9180)
+PASS  rows and Paillier TP/FP/FN/TN per tier x L x tau equal JSON
+PASS  raw_pairs inter, |q|, |x_i| equal the input .npy matrices (every row)  360 rows
+PASS  raw_timing row count equals JSON  1116
+PASS  timing summaries recomputed from raw equal JSON (warm-up excluded)  30 series; []
+PASS  per pair: eval = inner + affine; online = eval + rerand online  40 pairs
+PASS  per query: RS total = norm sum + gcd + invert + pow a  2 queries
+PASS  one eval sample per evaluated pair
+PASS  one query-encryption sample per query
+PASS  per-query online/offline formula recomputed from JSON medians
+PASS  raw_synthetic: every control ok, edge Z recomputed  23 rows
+
+VERIFY PASS

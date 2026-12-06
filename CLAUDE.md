@@ -521,3 +521,11 @@ Always use these exact verified citations across all manuscripts:
   - Mode ketat a·w_min > b (`--w-min auto`): hampir semua kueri EAS/ALL ditolak pada τ Youden (TPR yang dirilis 0–0,07) → hanya opsi (Q47).
   - Kondisi ukur: swap penuh, governor powersave; angka latensi final diukur ulang di mesin idle.
   - Alat baru: `experiments/scripts/terminal_capture_v2.py`, `experiments/scripts/wp4_raw_data_verify_v2.py`.
+- **WP4b-A Paillier (SYNTHETIC spike-in di latar REAL; REV28 TERIMA DENGAN REVISI → PATCH28 → REV28b TERIMA):** laporan
+  `experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_2026-12-06/…_v2_*` (v1 di `_archive/`), skrip run `experiments/scripts/wp4b_paillier_final.py`
+  (kanonik), verifier `experiments/scripts/wp4b_paillier_raw_verify_v2.py`.
+  - Paillier 3072-bit, kunci di klinisi; ⟦|q|⟧ dijumlah RS; r^N per rekam wajib (tanpa r^N supp(x_i) pulih 20/20).
+  - 0 selisih pada 264.880 evaluasi; 292.440/292.440 baris BFV v4 cocok.
+  - Per kueri: r^N offline **sekali pakai** 104/208 s (klinisi, L = 4096/8192); RS online 0,13–1,12 ms/rekam; dekripsi Z 7,2 ms/rekam; kueri 3/6 MiB vs BFV 257 KiB.
+  - Kutip `N × mean` (bukan median) dengan satu basis per baris, selalu bersama dekripsi, prakomputasi sekali pakai, dan batas privasi (klinisi melihat Z_i,
+    tanpa cek biner). Batas bawah langkah protokol; run BFV v4 dan Paillier terpisah dengan kondisi mesin berbeda.
