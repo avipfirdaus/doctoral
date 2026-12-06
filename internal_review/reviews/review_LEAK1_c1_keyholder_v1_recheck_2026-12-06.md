@@ -1,0 +1,78 @@
+# REV27b — Cek Ulang Independen LEAK1 v2 (Pasca-PATCH27)
+
+- **Tanggal:** 2026-12-06
+- **Reviewer:** Thread review independen Antigravity (`Gemini 4 Neon (XHigh)`, read-only kecuali berkas ini; bukan penulis LEAK1/PATCH27)
+- **Acuan review awal:** `internal_review/reviews/review_LEAK1_c1_keyholder_v1_2026-12-06.md` (REV27: TERIMA DENGAN REVISI — 2 Kritis, 2 Mayor, 4 Minor)
+- **Brief tambalan:** `research_management/task_specs/PATCH27_apply_REV27_fixes.md`
+- **Objek yang dicek ulang:**
+  - Skrip v2: `experiments/scripts/leak1_c1_keyholder_leakage_v2.py` (`sha256: 8206956901048793...2fd8eb69`), `experiments/scripts/leak1_integrity_check_v2.py` (`sha256: 5ad231b90c61fb14...ac76d131`)
+  - Hasil v2: `experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06.{md,json}`, `_summary.csv`, `_per_query.csv.gz`, `_per_query_loci.jsonl.gz`, `process_log/20–22_*.txt`
+  - Arsip v1: `_archive/experiments/scripts/leak1_{c1_keyholder_leakage,integrity_check}.py` dan `_archive/experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/*_v1_*`
+  - PNG proses: `experiments/figures/process_log_2026-12-06/{20_leak1_v2_selftest_SYNTHETIC,21_leak1_v2_run_REAL_bg_SYNTHETIC_spikein,22_leak1_v2_integrity}_v2_2026-12-06.png`
+- **Batas CPU:** Seluruh cek independen dijalankan read-only dengan `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nice -n 19` (total waktu CPU < 15 s). Tidak ada berkas lain yang diubah; tidak ada commit/push.
+
+---
+
+## Putusan
+
+**Putusan keseluruhan (REV27b): TERIMA** *(8/8 temuan REV27 tertutup: 0 Kritis, 0 Mayor terbuka; 3 catatan minor editorial n1–n3 yang tidak mengubah angka maupun menghalangi kutipan di C1; tidak perlu run ulang)*
+
+**Ringkasan verifikasi independen:**
+1. **Integritas & arsip:** Skrip dan hasil v1 telah dipindahkan ke `_archive/` dan bersih dari folder aktif. SHA-256 skrip v2, 27 berkas input manifest, dan `wp4_raw_pairs` (`a35feb5b...`) cocok 100%; `leak1_integrity_check_v2.py` dijalankan ulang secara independen dan keluar `0` (`ALL CHECKS PASSED`). Ketiga PNG 20–22 terbaca jelas dan cocok 100% dengan transkrip `.txt`.
+2. **Konsistensi tabel penuh (rekomputasi independen):** Rekomputasi seluruh kolom `_summary.csv` & `.json` dari 1.500 baris `_per_query.csv.gz` menghasilkan **0 mismatch**; pencocokan sel demi sel Tabel §2b (30×18), Tabel §2d (30×8), Tabel §3 `v1 → v2` (30 baris vs arsip v1), dan rincian per-kueri (10 perubahan non-ALL-full + 35 + 29 = 64 perubahan ALL-full) menghasilkan **0 selisih**.
+3. **K1 & independensi verifikasi 159.764 lokus:** `presolve=False` aktif di `run_milp()` dan `verify()`; seluruh **16.455/16.455 MILP** selesai ke `status = 0` (0 timeout, 0 infeasible). `verify()` membangun matriks terdisagregasi per kolom biner secara terpisah dari model agregasi kelas di `ilp()`, menguji `159.764` lokus tambahan ILP lewat `52.009` MILP (`159.764 - 52.009 = 107.755` tepat sama dengan dedup lokus `free` yang saling bertukar per kueri). **Uji kontrol negatif (tamper):** menyuntikkan kembali klaim palsu v1 (`EAS L=4096 full qrow=266 col 519 = 1` dan `EAS L=8192 full qrow=35 col 8054 = 1`) langsung ditangkap `verify()` (`verify_failures = 1` pada keduanya). **Pembanding tanpa HiGHS sama sekali:** solver *backtracking* Python murni cocok **bit-for-bit pada 20/20** submasalah residual nyata ($n_{\text{poly}} \le 24$).
+4. **K2 & cek contoh tandingan:** **`ones_d0_proven == 0`** di seluruh 1.500 serangan × 3 metode. Contoh tandingan REV27 (`EAS L=4096 full noncase_REAL qrow=266, col=519`) tidak lagi diklaim di v2 (`vc[519] = -1`, `c_ilp_ones_proven = []`, `zeros_proven_count = 3.721`).
+
+---
+
+## Tabel Status Temuan REV27 (K1–K2, M1–M2, m1–m4)
+
+| ID | Ringkasan Temuan REV27 | Status | Bukti Verifikasi di v2 |
+|---|---|---|---|
+| **K1** | Bug MIP presolve HiGHS (10 "timeout" sebenarnya `status=2` Infeasible palsu; klaim "terbukti" palsu diam-diam pada `qrow=266 col 519`) | **TERTUTUP** | `MILP_OPTS = {"presolve": False, "mip_rel_gap": 0.0, "disp": False}` (`leak1_c1_keyholder_leakage_v2.py:57,81,305`; terkonfirmasi di `.json`). `run_milp()` (`:78-97`) memisahkan `status 0/1`, memicu `SolverError` pada `status == 2` atau lainnya, dan memeriksa kelayakan incumbent (`integral`, `A @ x == b`, `bounds`). Hasil run penuh: `ilp_status_counts = {'0': 16455}`, `0` timeout, `0` kelas belum diputuskan. Verifikasi per lokus (`verify()`, `:254-315`) benar-benar independen dalam formulasi (biner per kolom terdisagregasi, nilai dibalik → harus infeasible): `159.764` lokus tepat sama dengan total lokus tambahan ILP atas metode `(b)`, `52.009` MILP tepat sama dengan `159.764 - 107.755` dedup lokus `free`, `0` gagal, `0` belum diputuskan. Uji ulang contoh tandingan `EAS L=4096 full qrow=266 col 519`: v2 memberi `vc[519] = -1` (`c_ilp_ones_proven = []`, nol turun `3725 → 3721`), dan `EAS L=8192 full qrow=35 col 8054`: `vc[8054] = -1` (`c_ilp_ones_proven = []`, nol turun −88). Uji tamper pada keduanya langsung memicu `verify_failures = 1`. Solver *backtracking* Python murni (tanpa HiGHS/SciPy) cocok 20/20 submasalah residual nyata. Keterbatasan mesin solver tunggal (tidak ada solver MIP kedua terpasang di lingkungan — diverifikasi) ditulis jujur di §1 baris 34 & §6 baris 229. |
+| **K2** | Kebocoran konstruksi panel (`MAC >= 1` atas kohort penuh) di `DB = penuh` yang "membuktikan" alel pribadi `d = 0` melebihi plafon (`97,6% > 92,7%`, dsb.) | **TERTUTUP** | Default `--free-policy external` (`:104, 154, 172-177, 216, 470`) memodelkan lokus tak teramati (`d = 0`) berkapasitas `R`, mematikan aturan global "semua-satu" di `propagate()`, dan melarang variabel `free` masuk `co` di `ilp()`. Verifikasi seluruh 1.500 serangan × 3 metode: **`ones_d0_proven == 0`** (0/1.500), juga dijaga `assert s["ones_d0_proven"] == 0` (`:613`) dan dicek ulang `leak1_integrity_check_v2.py:61`. Pada `ALL full`, `q_j = 1` turun tepat ke angka polimorfik (`90,2% / 85,2%` di L=4096, `86,9% / 80,2%` di L=8192; `full_active` turun `70/82% → 30/34%` dan `40/36% → 0/14%`). `1 RS` dan `split uji WP4` ditetapkan sebagai angka utama C1; `DB penuh` diberi label eksplisit `(batas atas)` beserta penjelasan artefak panel (§1 baris 35–36, §5 butir 5). |
+| **M1** | `Attack.ilp()` menerima dan memakai `q_true` untuk inisialisasi `cz`/`co` tanpa dokumentasi | **TERTUTUP** | Parameter `q_true` dihapus dari `Attack.ilp(self, c, w, val_b, time_limit)` (`:196`). Kandidat `cz`/`co` dibentuk dari solusi layak awal `k0` milik penyerang sendiri lewat `run_milp(np.zeros(nv), ...)` (`:211`). Pengecekan bahwa `q` asli layak dipindahkan keluar kelas `Attack` ke `check_truth_feasible()` (`:319-327`, dipanggil di `:603`) dan didokumentasikan di docstring (`:20-21`) serta §0 baris 21. |
+| **M2** | Tabel §4 Paillier kurang lengkap (klinisi jahat / `O(L)` NIZK, asumsi non-kolusi `Cloud ⟂ RS` & batas `< M` J1, Mode A vs B, daftar parameter publik) | **TERTUTUP** | Tabel §4 (`v2.md:204-215`) kini memuat baris eksplisit: `Cloud melihat` (lengkap dengan `⟦\|x_i\|⟧`, `⟦\|q\|⟧`, `⟦γ⟧`, `a, b, L, n, t, N, m_j`, kunci rotasi), `RS melihat` (termasuk `τ`, `L`, `x_i`, identitas klinisi), `Klinisi jahat` (`k = 3` BFV ±77 ms WP4 v4, EdalatNejad 2023 vs tidak ditahan tanpa `O(L)` NIZK Shimizu 2015 / *superincreasing* REV16 K1 vs koin publik komite + MPC J1), `Asumsi non-kolusi` (`Cloud ⟂ RS`, `pemilih r ⟂ klinisi`, Salem 2019 + NIZK di Paillier, semi-honest `M − 1 = 2` dari 3 RS di J1), dan `Mode keluaran` (Mode A/B vs Mode B saja). Semua sitasi terverifikasi di `CLAUDE.md` §4 #10; tidak ada klaim baru atau sitasi tak bertanda. |
+| **m1** | Penjelasan selisih ALL 1 RS vs EAS L=4096 terhadap REV16 + nama metode (b) "peeling + irisan" | **TERTUTUP** | Metode (b) diganti nama ke `b_unit_propagation` / *"propagasi unit berulang"* (`:58, 131`, `v2.md:32`). §2c (`v2.md:98-102`) membedakan secara kuantitatif ALL 1 RS (`70,9%` `d >= 2`, hanya `1,4%` [persis `1,39%`] kelas LD identik, `92,9%` `d >= 2` pulih) vs EAS L=4096 (`64,7%` kolom aktif `d = 1` di DB penuh, `8,6%` [persis `8,58%`] alel `d >= 2` di kelas LD identik; di 1 RS `53,9%` adalah `d = 0` dan hanya `23,8%` `d >= 2`). Seluruh angka terverifikasi langsung dari `_summary.csv`. |
+| **m2** | Salah ketik median `\|q\|` EAS (`15–36` → `15–32,5`), ketiadaan median [IQR] per kueri, dan kejelasan `full_poly` vs `full_active` | **TERTUTUP** | Median `\|q\|` EAS dikoreksi ke `15,0–32,5` (`v2.md:24, 103`, mengakui kesalahan v1 secara transparan). Tabel §2b menambahkan kolom `Per kueri q_j=1 (c): median [IQR]` (0 selisih terhadap `_summary.csv`). `full_poly` dan `full_active` didefinisikan dan dilaporkan berdampingan di Tabel §2b. |
+| **m3** | Syarat kegagalan `max_i(-Z_i/a - \|x_i\|)` belum lengkap, `a = 1` di semua uji, floating-point `w_hat`, dan hanya `t1032193` di agregat | **TERTUTUP** | `recover_from_Z()` (`:353-368`) memakai aritmetika integer eksak Python (`-Zd - a * wD`), memisahkan `c_policy` dari `c_max` (`c_exact_from_max_*`), dan diuji pada 3 ambang termasuk `a = 2` (`2/(2b_0+1)`, Guard 2 di-assert di `:529`) pada seluruh 1.500 serangan (`1.500/1.500` eksak di ketiganya). `selftest()` (`:372-428`) menguji `150` instans `a > 1` dan `81` instans tanpa rekam disjoin (`c_min >= 1`). §2a (`v2.md:43-49`) merinci keempat syarat kegagalan rumus `max_i`. |
+| **m4** | Campuran split `calib`/`test` pada `noncase_REAL`, cakupan `leak1_integrity_check.py`, dan PNG proses | **TERTUTUP** | §2a (`v2.md:50`) mencatat campuran split `calib`/`test` per tier (`JPT 24/26`, `EAS 27/23`, `ALL 21/29`; kasus `10/10` uji). `leak1_integrity_check_v2.py` memeriksa 27/27 SHA-256 manifest, SHA-256 `wp4_raw_pairs`, `free_policy=external`, `presolve=False`, ketiga `tau`, anti-K1, anti-K2, monotonisitas, batas, dan rekomputasi `summary.csv` (lulus penuh). PNG 20–22 diverifikasi visual, cocok 100% dengan transkrip `process_log/20–22_*.txt`. |
+
+---
+
+## Temuan Baru (Catatan Minor Editorial — Tidak Menghalangi Putusan TERIMA)
+
+Tidak ditemukan temuan Kritis maupun Mayor baru. Tiga catatan editorial ringan berikut dicatat agar naskah C1 tetap persis akurat saat mengutip teks laporan v2:
+
+1. **n1 — [Minor, redaksi §1 baris 32]:** `leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06.md:32` menulis *"Di kebijakan `external` aturan global `|q|` hanya dipakai bila tidak ada kolom tak teramati."* Secara eksak di kode (`leak1_c1_keyholder_leakage_v2.py:151-157`), aturan global `R == 0 -> val[U] = 0` **selalu dipakai** (termasuk saat ada kolom tak teramati), sedangkan aturan global "semua-satu" (`R == U.size -> val[U] = 1`) **selalu dimatikan** (bahkan bila `free.size == 0`, karena kapasitas lokus eksternal tak teramati tidak dibatasi). Kalimat di §0 baris 20 sudah tepat; gunakan rumusan §0 tersebut di naskah C1.
+2. **n2 — [Minor, ringkasan algoritme §1 baris 33 & daftar baris di §3 baris 194]:**
+   - Baris 33 menulis *"Untuk tiap kelas dicari nilai minimum dan maksimum yang layak; kelas 'terbukti' bila min = maks."* Ini ekuivalen secara matematis dengan keluaran `ilp()`, namun implementasi aktual lebih efisien: mencari 1 solusi layak awal `k0` lalu memangkas kandidat `cz`/`co` secara iteratif (`16.455` MILP total, bukan `2 × #kelas`).
+   - Baris 194 menyebut 3 dari 4 baris klaim tidak terbukti v1 (`266`, `EAS 8192 baris 35`, `ALL 8192 H2 baris 1645`), melewatkan `EAS 8192 baris 355` (−1 nol) yang sudah tercantum di tabel baris 189 tepat di atasnya.
+3. **n3 — [Minor, redaksi definisi `full_poly` / `full_active` di §2b baris 57]:** Frasa *"semua alelnya di lokus polimorfik DB (`d ≥ 1`) terbukti"* secara kode (`:348-349`) berarti **semua lokus aktif** (`q_j = 0` dan `q_j = 1`) telah terbukti (`val != -1`). Di naskah C1, tulis eksplisit *"seluruh lokus (0 dan 1)"* agar tidak ditafsirkan hanya `q_j = 1`.
+
+---
+
+## Daftar Angka yang Aman Dikutip di C1 (Terverifikasi 100% dari LEAK1 v2)
+
+Semua angka berikut telah dicocokkan langsung dengan `_per_query.csv.gz` dan `_summary.csv` v2 (0 mismatch, `presolve=False`, `external` free policy, `0` alel `d = 0` terbukti 1, `159.764` lokus tambahan ILP terverifikasi dengan `0` gagal). Label wajib: **latar REAL (1000G chr22) + spike-in kasus SYNTHETIC (PLA2G6, seed 0); kueri non-kasus REAL (50 per tier), kasus SYNTHETIC (10 per tier)**.
+
+1. **Kebocoran eksak tak bergantung data (semua tier, `t = 1032193`, `t = 65537`, dan `a = 2`):**
+   - `c_i = ⟨q, x_i⟩` pulih eksak: **100% (1.500/1.500 serangan × 3 ambang)**, termasuk **31.110/31.110 pasangan** menggunakan `Z_i` hasil dekripsi BFV OpenFHE dari WP4 v4 ($Z_{\text{dec}} = Z_{\text{plain}}$ pada semua pasangan).
+   - `|q|` pulih eksak dari $\max_i(-Z_i - a|x_i|)/a$ tanpa mendekripsi $\llbracket |q| \rrbracket$: **100% (1.500/1.500 serangan × 3 ambang)**; `c_i` dari rumus ini saja juga eksak **1.500/1.500** (minimum rekam disjoin `c_i = 0`: `2` di JPT L=8192 1 RS, `119` di EAS, `627` di ALL).
+2. **Skenario utama C1 — DB 1 RS dari 3 (`H1–H3`, bebas artefak panel):**
+   - **Alel `q_j = 1` terbukti (metode c / ILP):**
+     - `JPT` ($N_{DB} \approx 34,3$): **0,0%** (L=4096 & L=8192, kasus & non-kasus).
+     - `EAS` ($N_{DB} \approx 167,7$): **0,0%** (non-kasus REAL, L=4096 & L=8192); **1,4%** (L=4096) / **0,0%** (L=8192) untuk kasus SYNTHETIC (`d >= 2`: **4,6% / 0,0%**, signature **5,0% / 0,0%**).
+     - `ALL` ($N_{DB} \approx 825,7$ / `834,0`): **68,2%** (L=4096, per-kueri median **66,7% [IQR 50,0–83,3%]**, `d >= 2`: **92,9%**) dan **57,5%** (L=8192, median **53,4% [IQR 33,9–74,8%]**, `d >= 2`: **78,7%**) pada non-kasus REAL; **76,7%** (L=4096, signature **63,3%**) dan **58,8%** (L=8192, signature **30,0%**) pada kasus SYNTHETIC.
+   - **Lokus nol polimorfik DB terbukti (metode c / ILP):** `JPT` **22,9–54,6%**; `EAS` **86,7–94,2%**; `ALL` **98,8–99,9%**.
+   - **Kueri pulih penuh (metode c, seluruh panel aktif `full_active` / polimorfik DB `full_poly`):** `JPT` & `EAS` **0,0% / 0,0%**; `ALL L=4096` non-kasus **16,7% / 48,0%** (kasus **10,0% / 26,7%**); `ALL L=8192` non-kasus **4,0% / 11,3%** (kasus **0,0% / 3,3%**).
+3. **Skenario jalur BFV — Split uji WP4 (`wp4_test_bfv`, memakai `Z_i` dekripsi BFV WP4 v4; 10 kueri kasus SYNTHETIC per sel, catat ukuran sampel kecil):**
+   - `JPT` ($N_{DB} = 51$): `q_j = 1` **0,0% / 0,0%**; nol polimorfik **42,3% / 19,7%** (L=4096 / L=8192).
+   - `EAS` ($N_{DB} = 253$): `q_j = 1` **10,3% / 1,2%** (`d >= 2`: **23,5% / 2,7%**, signature **65,0% / 10,0%**); nol polimorfik **94,2% / 86,9%**.
+   - `ALL` ($N_{DB} = 1.245$ / `1.258`): `q_j = 1` **88,6% / 74,7%** (`d >= 2`: **99,1% / 87,7%**, signature **100,0% / 65,0%**); nol polimorfik **100,0% / 99,5%**; `full_active / full_poly` **30,0% / 60,0%** (L=4096) dan **0,0% / 10,0%** (L=8192).
+4. **DB penuh (hanya boleh dikutip sebagai *batas atas* dengan catatan artefak panel WP1b & tanpa pemulihan `d = 0`):**
+   - `JPT` ($N_{DB} = 103$): `q_j = 1` **0,0%**; nol polimorfik **27,2–59,3%**.
+   - `EAS` ($N_{DB} = 503$): non-kasus REAL `q_j = 1` **16,1%** (L=4096, `d >= 2`: **29,5%**) / **1,7%** (L=8192, `d >= 2`: **3,1%**); kasus SYNTHETIC **21,7%** (L=4096, signature **80,0%**) / **7,0%** (L=8192, signature **35,0%**).
+   - `ALL` ($N_{DB} = 2.477$ / `2.502`): non-kasus REAL `q_j = 1` **85,2%** (L=4096, `d >= 2`: **100,0%**) / **80,2%** (L=8192, `d >= 2`: **96,1%**); kasus SYNTHETIC **90,2%** / **86,9%** (signature **100,0%**).
+5. **Rank atas $\mathbb{R}$ (Tabel §2d):** `JPT full` `2,5% / 1,3%`; `EAS 1 RS` `4,1% / 2,1%`, `EAS full` `12,3% / 6,2%`; `ALL 1 RS` `20,1–20,2% / 10,2%`, `ALL full` `59,3% / 30,6%`.
+6. **Yang tetap tidak boleh dikutip di C1:** seluruh angka v1 (di `_archive/`), angka reviewer SYNTHETIC REV16 (`53–62%` EAS, `98%` ALL 1 RS) sebagai hasil data 1000G REAL, serta DB penuh tanpa keterangan batas atas.

@@ -1,0 +1,32 @@
+# 2026-12-06 17:24:07 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 -I experiments/scripts/leak1_integrity_check.py experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06
+# shell: bash -o pipefail
+OK  d791e4c4cd185bef  data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_ALL_L4096_REAL.npy
+OK  548ffe1251f6d1ae  data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_ALL_L8192_REAL.npy
+OK  efc7ed641185ee4f  data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_EAS_L4096_REAL.npy
+OK  1b170ec5371c58ea  data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_EAS_L8192_REAL.npy
+OK  af7bd819858b245d  data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_JPT_L4096_REAL.npy
+OK  58a880979aa78fcc  data/processed/wp1b_carrier_REAL_2026-12-01/carrier_bg_JPT_L8192_REAL.npy
+OK  98535c1a9ab351de  data/processed/wp1b_carrier_REAL_2026-12-01/clinvar_plp_in1000G_ALL_REAL.npy
+OK  e8228958540e9769  data/processed/wp1b_carrier_REAL_2026-12-01/clinvar_plp_in1000G_EAS_REAL.npy
+OK  ab54c20f28f35fa2  data/processed/wp1b_carrier_REAL_2026-12-01/clinvar_plp_in1000G_JPT_REAL.npy
+OK  bdc05c438385634f  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_ALL_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+OK  1060e786f652ab94  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_ALL_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+OK  eede55c237ba0bf9  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_EAS_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+OK  920fcbd54d04b7a2  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_EAS_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+OK  e137d88c1e191ec1  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_JPT_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+OK  c77ea01ef14888e7  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/X_JPT_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.npy
+OK  b0d4b907c679a22a  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_ALL_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  9030fc635bd1f1b1  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_ALL_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  b0d4b907c679a22a  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_EAS_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  9030fc635bd1f1b1  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_EAS_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  b0d4b907c679a22a  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_JPT_L4096_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  9030fc635bd1f1b1  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/reserved_cols_JPT_L8192_PLA2G6_M4_m2_p100_SYNTHETIC_spikein_REAL_bg.tsv
+OK  0b4d85e49784d980  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_ALL_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv
+OK  8f5e946cb489f42c  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_ALL_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv
+OK  165a016396613ab1  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_EAS_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv
+OK  e36c8d1a4329c57f  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_EAS_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv
+OK  c094e46d5bef85f7  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_JPT_L4096_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv
+OK  f8133880da0ff10d  data/processed/wp4a_spikein_SYNTHETIC_2026-12-06/rows_JPT_L8192_PLA2G6_M4_m2_p100_seed0_SYNTHETIC_spikein_REAL_bg.tsv
+27/27 input files == manifest SHA-256 (REAL + SYNTHETIC exports unchanged)
+per-query raw rows: 1500; c_i exact for all rows (both t): True; |q| from max_i: 1500/1500

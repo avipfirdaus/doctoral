@@ -1,0 +1,4 @@
+# 2026-12-06 21:15:42 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nice -n 19 python3 -I experiments/scripts/leak1_c1_keyholder_leakage_v2.py --selftest
+# shell: bash -o pipefail
+SELFTEST (SYNTHETIC) OK: 240/240 tiny instances x 2 free policies: ILP-determined set == brute force, verifier 0 rejections; a > 1 in 150 instances; no disjoint record (max-formula under-estimate, policy |q| fallback) in 81 instances

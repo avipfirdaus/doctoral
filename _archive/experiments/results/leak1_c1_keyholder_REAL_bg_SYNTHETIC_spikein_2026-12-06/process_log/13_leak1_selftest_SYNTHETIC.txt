@@ -1,0 +1,4 @@
+# 2026-12-06 17:12:42 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 python3 -I experiments/scripts/leak1_c1_keyholder_leakage.py --selftest
+# shell: bash -o pipefail
+SELFTEST (SYNTHETIC) OK: 200/200 tiny instances, ILP-determined set == brute force; large instance N=400 L=2048 |q|=20: ones proven a/b/c = 15/17/17 of 20; zeros proven a/b/c = 1889/1950/2025 of 2028; MILPs 1

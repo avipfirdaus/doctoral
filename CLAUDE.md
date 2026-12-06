@@ -529,3 +529,10 @@ Always use these exact verified citations across all manuscripts:
   - Per kueri: r^N offline **sekali pakai** 104/208 s (klinisi, L = 4096/8192); RS online 0,13–1,12 ms/rekam; dekripsi Z 7,2 ms/rekam; kueri 3/6 MiB vs BFV 257 KiB.
   - Kutip `N × mean` (bukan median) dengan satu basis per baris, selalu bersama dekripsi, prakomputasi sekali pakai, dan batas privasi (klinisi melihat Z_i,
     tanpa cek biner). Batas bawah langkah protokol; run BFV v4 dan Paillier terpisah dengan kondisi mesin berbeda.
+- **LEAK1 v2 (kebocoran C1 ke RS pemegang kunci; latar REAL + spike-in SYNTHETIC; REV27 TERIMA DENGAN REVISI → PATCH27 → REV27b TERIMA):** skrip
+  `experiments/scripts/leak1_c1_keyholder_leakage_v2.py`, `leak1_integrity_check_v2.py`; hasil `experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/…_v2_*` (v1 di `_archive/`).
+  - `scipy.optimize.milp` (HiGHS, scipy 1.11.4) wajib `presolve=False` (presolve memberi klaim palsu dan infeasible palsu).
+  - Lokus d = 0 tidak pernah dihitung terbukti 1; angka utama C1 = DB 1 RS dari 3 dan split uji WP4; DB penuh hanya batas atas.
+  - Aman dikutip: c_i dan |q| bocor 100% (1.500/1.500); alel q_j = 1 terbukti di DB 1 RS: JPT 0%, EAS 0–1,4%, ALL 57,5–76,7%. Inferensi LD belum diukur, jadi angka ini
+    batas bawah. Bukan klaim serangan baru; ditulis sebagai keterbatasan C1 yang ditutup di J1.
+  - Angka SYNTHETIC reviewer lama (EAS 53–62%) tidak boleh dikutip sebagai hasil 1000G.

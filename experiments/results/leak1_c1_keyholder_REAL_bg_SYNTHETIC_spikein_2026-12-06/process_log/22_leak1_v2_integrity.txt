@@ -1,0 +1,17 @@
+# 2026-12-06 21:31:36 JST  ·  cwd: <repo root>  ·  exit code 0
+$ python3 -I experiments/scripts/leak1_integrity_check_v2.py experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06
+# shell: bash -o pipefail
+OK   27/27 input files == manifest SHA-256 (REAL + SYNTHETIC exports unchanged)
+OK   WP4 v4 raw pairs SHA-256 == run record (a35feb5b57c56369)
+OK   free policy = external (K2 fix)
+OK   MILP presolve = False (K1 fix)
+OK   c_i exact on 1500 rows x 3 taus
+INFO |q| from max_i (measurement, not an integrity condition): {'t1032193': 1500, 't65537': 1500, 't1032193_a2': 1500} of 1500 rows
+INFO c_i exact from the max_i formula alone (measurement): {'t1032193': 1500, 't65537': 1500, 't1032193_a2': 1500} of 1500 rows
+OK   anti-K1: solver statuses only 0/1 (16455 MILPs; time-limit hits 0)
+OK   anti-K1: 0 verification failures over 159764 ILP-added loci (52009 MILPs, undecided 0)
+OK   anti-K2: 0 d = 0 alleles proven 1 (all methods)
+OK   monotone: proven(a) <= proven(b) <= proven(c) on every row
+OK   proven <= total for every count
+OK   summary.csv recomputed from raw rows: 30 rows x 3 methods x 4 ratios, 0 mismatches
+ALL CHECKS PASSED

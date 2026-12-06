@@ -1,0 +1,19 @@
+# 2026-12-06 17:12:48 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nice -n 19 python3 -I experiments/scripts/leak1_c1_keyholder_leakage.py --tiers JPT EAS ALL --L 4096 8192 --n-real 50
+# shell: bash -o pipefail
+inputs: 27 files, SHA-256 == manifest (before run)
+[JPT_L4096] N=104 queries: 10 case_SYNTHETIC + 50 noncase_REAL; tau(t=1032193)=1/124 tau(t=65537)=1/64; DB sizes full=104, H1=35, H2=35, H3=34, wp4_test_bfv=52
+[JPT_L4096] done (16 s elapsed)
+[JPT_L8192] N=104 queries: 10 case_SYNTHETIC + 50 noncase_REAL; tau(t=1032193)=1/219 tau(t=65537)=1/56; DB sizes full=104, H1=35, H2=35, H3=34, wp4_test_bfv=52
+[JPT_L8192] done (149 s elapsed)
+[EAS_L4096] N=504 queries: 10 case_SYNTHETIC + 50 noncase_REAL; tau(t=1032193)=1/45 tau(t=65537)=1/45; DB sizes full=504, H1=168, H2=168, H3=168, wp4_test_bfv=254
+[EAS_L4096] done (152 s elapsed)
+[EAS_L8192] N=504 queries: 10 case_SYNTHETIC + 50 noncase_REAL; tau(t=1032193)=1/85 tau(t=65537)=1/66; DB sizes full=504, H1=168, H2=168, H3=168, wp4_test_bfv=254
+[EAS_L8192] done (173 s elapsed)
+[ALL_L4096] N=2478 queries: 10 case_SYNTHETIC + 50 noncase_REAL; tau(t=1032193)=1/33 tau(t=65537)=1/33; DB sizes full=2478, H1=824, H2=828, H3=826, wp4_test_bfv=1246
+[ALL_L4096] done (222 s elapsed)
+[ALL_L8192] N=2503 queries: 10 case_SYNTHETIC + 50 noncase_REAL; tau(t=1032193)=1/59 tau(t=65537)=1/59; DB sizes full=2503, H1=835, H2=834, H3=834, wp4_test_bfv=1259
+[ALL_L8192] done (445 s elapsed)
+wrote 1500 attack rows; summary rows 30; out experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06
+inputs SHA-256 unchanged after run: True; WP4 BFV-decrypted Z == plaintext Z on 31110 pairs: True
+wall 445.9 s
