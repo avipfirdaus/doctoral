@@ -1,0 +1,31 @@
+# 2026-12-07 09:55:47 JST  ·  cwd: <repo root>  ·  exit code 0
+$ T=$(mktemp -d) && OMP_NUM_THREADS=1 nice -n 19 python3 -I scripts/figures/generate_c1_tables_v4.py --out-dir $T/tables >/dev/null && OMP_NUM_THREADS=1 nice -n 19 ~/.venvs/doctoral-figures/bin/python -I scripts/figures/generate_c1_figures_v4.py --tables-dir $T/tables --fig-dir $T/fig >/dev/null && echo "run 2 -> temp dir" && for f in experiments/results/c1_tables_v4_2026-12-07/*.* figures/C1_*_v4_2026-12-07.*; do b=$(basename $f); g=$( [ -e $T/tables/$b ] && echo $T/tables/$b || echo $T/fig/$b ); if cmp -s $f $g; then echo "same  $(sha256sum < $f | cut -c1-16)  $b"; else echo "DIFF  $b"; fi; done; echo; echo "c1_figures_numbers.json after replacing the output dirs of run 2 by the default ones:"; python3 -I -c "import json,sys; a=json.load(open(\"experiments/results/c1_tables_v4_2026-12-07/c1_figures_numbers.json\")); b=json.loads(open(sys.argv[1]+\"/tables/c1_figures_numbers.json\").read().replace(sys.argv[1]+\"/fig/\",\"figures/\").replace(sys.argv[1]+\"/tables\",\"experiments/results/c1_tables_v4_2026-12-07\")); print(\"identical\" if a==b else \"DIFFERENT\")" $T
+# shell: bash -o pipefail
+run 2 -> temp dir
+same  e721d389c3f46328  C1_figure_captions.md
+same  75fa6aeacaa75ede  C1_figure_captions.tex
+DIFF  c1_figures_numbers.json
+same  cfdc4eb4f7013caf  c1_tables_numbers.json
+same  22c814e4bad6b1a5  T1.md
+same  754257748520581a  T1.tex
+same  6a596250e8bbe8ee  T2.md
+same  5e5dd03355b7a8c5  T2.tex
+same  5adce57959d62267  T3.md
+same  dc14c55fb5d00896  T3.tex
+same  838181194f1260b3  T4.md
+same  37b307a51bd6827b  T4.tex
+same  256042bebf7bd474  C1_Architecture_Threat_Model_v4_2026-12-07.pdf
+same  5aa742f96fb6a378  C1_Architecture_Threat_Model_v4_2026-12-07.png
+same  1a1d1c9967b604d0  C1_Architecture_Threat_Model_v4_2026-12-07.svg
+same  54c78b93d5e9bdb9  C1_Cost_per_Query_vs_N_v4_2026-12-07.pdf
+same  2c2c50ef6841c9c6  C1_Cost_per_Query_vs_N_v4_2026-12-07.png
+same  9a66eb7be8eab6e4  C1_Cost_per_Query_vs_N_v4_2026-12-07.svg
+same  9f690d1977d9694b  C1_Keyholder_Leakage_v4_2026-12-07.pdf
+same  424204e7a147482e  C1_Keyholder_Leakage_v4_2026-12-07.png
+same  05aa3396b828b4eb  C1_Keyholder_Leakage_v4_2026-12-07.svg
+same  9662b3fc3f12fc7f  C1_Retrieval_AUC_Youden_v4_2026-12-07.pdf
+same  36ebe008cdf18c7c  C1_Retrieval_AUC_Youden_v4_2026-12-07.png
+same  4ad003fbba8107a6  C1_Retrieval_AUC_Youden_v4_2026-12-07.svg
+
+c1_figures_numbers.json after replacing the output dirs of run 2 by the default ones:
+identical

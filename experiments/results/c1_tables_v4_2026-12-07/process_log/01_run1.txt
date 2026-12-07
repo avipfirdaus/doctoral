@@ -1,0 +1,38 @@
+# 2026-12-07 09:55:34 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 python3 -I scripts/figures/generate_c1_tables_v4.py && OMP_NUM_THREADS=1 nice -n 19 ~/.venvs/doctoral-figures/bin/python -I scripts/figures/generate_c1_figures_v4.py && sha256sum experiments/results/c1_tables_v4_2026-12-07/*.* figures/C1_*_v4_2026-12-07.*
+# shell: bash -o pipefail
+wrote 4 tables (312 cells) to experiments/results/c1_tables_v4_2026-12-07
+  T1 (table*, est. width [337.2] pt <= 516): Dataset and panel (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+  T2 (table*, est. width [508.7] pt <= 516): Retrieval quality (plaintext, test split) and BFV exactness (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+  T3 (table*, est. width [391.2, 298.5] pt <= 516): Cost and size per operation and per query: single-key BFV vs clinician-key Paillier (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+  T4 (table*, est. width [256.5, 286.5, 279.6] pt <= 516): Query policy: refused queries, Guard 2 and the strict-policy trade-off (REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in).
+consistency checks: {"bfv_timing_csv_vs_json": "checked: 936 values (n, median_ms, mean_ms) equal, 12 configurations", "bfv_median_formula_vs_json": "checked", "paillier_N_x_mean_vs_v2_report": "checked"}
+F1: figures/C1_Architecture_Threat_Model_v4_2026-12-07.{svg,pdf,png}  [7.16, 4.972] in, min font 8.0 pt, 38 text boxes checked
+F2: figures/C1_Retrieval_AUC_Youden_v4_2026-12-07.{svg,pdf,png}  [7.16, 3.083] in, min font 8.0 pt, 49 text boxes checked
+F3: figures/C1_Cost_per_Query_vs_N_v4_2026-12-07.{svg,pdf,png}  [7.16, 3.278] in, min font 8.0 pt, 36 text boxes checked
+F4: figures/C1_Keyholder_Leakage_v4_2026-12-07.{svg,pdf,png}  [7.16, 2.861] in, min font 8.0 pt, 43 text boxes checked
+captions + 321 plotted numbers -> experiments/results/c1_tables_v4_2026-12-07/C1_figure_captions.{md,tex}, c1_figures_numbers.json
+e721d389c3f4632897f629d8758be01fedda15ae63e4f89fc65f0459927e5325  experiments/results/c1_tables_v4_2026-12-07/C1_figure_captions.md
+75fa6aeacaa75ede425bde213a289411c180c00ecb533cd13c28954c83f0a268  experiments/results/c1_tables_v4_2026-12-07/C1_figure_captions.tex
+3ae370b72114173be69614d69928bcfce1d218da24cd23fd855a11921f7ec010  experiments/results/c1_tables_v4_2026-12-07/c1_figures_numbers.json
+cfdc4eb4f7013caf115bd8a339df952ac86717878b3ad986682b36c5da615a46  experiments/results/c1_tables_v4_2026-12-07/c1_tables_numbers.json
+22c814e4bad6b1a561ab5be0047c767c57d449cc204ef1032a06df40b32e0355  experiments/results/c1_tables_v4_2026-12-07/T1.md
+754257748520581a2fc7d2fc5f1d22990461ea5639f4ebb707fedff55aaa6138  experiments/results/c1_tables_v4_2026-12-07/T1.tex
+6a596250e8bbe8eefd69a2e45385b41347939f589047a65511e81f52f319fef5  experiments/results/c1_tables_v4_2026-12-07/T2.md
+5e5dd03355b7a8c5e41b4d4407e67c0ce3c72d2bd9d2181b871a9eb1ffa47e43  experiments/results/c1_tables_v4_2026-12-07/T2.tex
+5adce57959d622673296ab3caa8fdb01c828ad1424879293cb588e0d3efdfe2d  experiments/results/c1_tables_v4_2026-12-07/T3.md
+dc14c55fb5d00896733a3e1fa93c36a169ec30f62c54f41f99b03727ce734630  experiments/results/c1_tables_v4_2026-12-07/T3.tex
+838181194f1260b3fa04378fe4f6688c8381a8860789cf164c218b062b4ebf9f  experiments/results/c1_tables_v4_2026-12-07/T4.md
+37b307a51bd6827b61f660cbaebac6a2eb373eea3d670e49beb87358f61bee5b  experiments/results/c1_tables_v4_2026-12-07/T4.tex
+256042bebf7bd474abb9a960ecb3a1fd384c3799bdd9281865d4f5af8860a059  figures/C1_Architecture_Threat_Model_v4_2026-12-07.pdf
+5aa742f96fb6a37846add30d7066448e38a6eb85a6ab01ee86663bfba39a8b64  figures/C1_Architecture_Threat_Model_v4_2026-12-07.png
+1a1d1c9967b604d09d14a930248b5aeadaa005ae15afa1c4d1c402f67126b186  figures/C1_Architecture_Threat_Model_v4_2026-12-07.svg
+54c78b93d5e9bdb911629626f46126e5648ca708aa8536bde84120e5ecfa8df0  figures/C1_Cost_per_Query_vs_N_v4_2026-12-07.pdf
+2c2c50ef6841c9c63c25dbe0d785b024fc51dd159dd5bd2c071b113b7110ade0  figures/C1_Cost_per_Query_vs_N_v4_2026-12-07.png
+9a66eb7be8eab6e4ddd82288cdb3c074f0dae9f19c8b082ddfcb8c13292a1976  figures/C1_Cost_per_Query_vs_N_v4_2026-12-07.svg
+9f690d1977d9694b0a6805e82d2cbd5363032ffac9ef7268e1f4d3983c9a31f1  figures/C1_Keyholder_Leakage_v4_2026-12-07.pdf
+424204e7a147482e250058caa059b96ab3e6bda80d357cf9fe31c6b68e52c682  figures/C1_Keyholder_Leakage_v4_2026-12-07.png
+05aa3396b828b4ebbd69bf10f844e82952ae28b422a1aa7f106f435bed683fd8  figures/C1_Keyholder_Leakage_v4_2026-12-07.svg
+9662b3fc3f12fc7f8ec0d6a431d0cbbefb428b2e0a99cec4eabdecf09b204101  figures/C1_Retrieval_AUC_Youden_v4_2026-12-07.pdf
+36ebe008cdf18c7c10560c10df6590f24e53bcfe06f1df750e7c8be63aedff72  figures/C1_Retrieval_AUC_Youden_v4_2026-12-07.png
+4ad003fbba8107a66ae94f6244b6d4bf20d8e050cf9e96728abf5120da4756c0  figures/C1_Retrieval_AUC_Youden_v4_2026-12-07.svg

@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="515.52pt" height="222.00pt" viewBox="0 0 515.52 222.00">
+<title>Retrieval quality: AUC and Youden operating points</title>
+
+<rect width="100%" height="100%" fill="white"/>
+<line x1="40.00" y1="162.00" x2="290.00" y2="162.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="37.50" y1="162.00" x2="40.00" y2="162.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="24.88" y="164.40" font-family="Liberation Sans" font-size="8.00">0.3</tspan></text>
+<line x1="40.00" y1="142.00" x2="290.00" y2="142.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="37.50" y1="142.00" x2="40.00" y2="142.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="24.88" y="144.40" font-family="Liberation Sans" font-size="8.00">0.4</tspan></text>
+<line x1="40.00" y1="122.00" x2="290.00" y2="122.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="37.50" y1="122.00" x2="40.00" y2="122.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="24.88" y="124.40" font-family="Liberation Sans" font-size="8.00">0.5</tspan></text>
+<line x1="40.00" y1="102.00" x2="290.00" y2="102.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="37.50" y1="102.00" x2="40.00" y2="102.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="24.88" y="104.40" font-family="Liberation Sans" font-size="8.00">0.6</tspan></text>
+<line x1="40.00" y1="82.00" x2="290.00" y2="82.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="37.50" y1="82.00" x2="40.00" y2="82.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="24.88" y="84.40" font-family="Liberation Sans" font-size="8.00">0.7</tspan></text>
+<line x1="40.00" y1="62.00" x2="290.00" y2="62.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="37.50" y1="62.00" x2="40.00" y2="62.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="24.88" y="64.40" font-family="Liberation Sans" font-size="8.00">0.8</tspan></text>
+<line x1="40.00" y1="42.00" x2="290.00" y2="42.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="37.50" y1="42.00" x2="40.00" y2="42.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="24.88" y="44.40" font-family="Liberation Sans" font-size="8.00">0.9</tspan></text>
+<line x1="40.00" y1="22.00" x2="290.00" y2="22.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="37.50" y1="22.00" x2="40.00" y2="22.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="24.88" y="24.40" font-family="Liberation Sans" font-size="8.00">1.0</tspan></text>
+<rect x="40.00" y="22.00" width="250.00" height="140.00" rx="0" fill="none" stroke="#000000" stroke-width="0.7"/>
+<g transform="rotate(-90 19.28 92.00)"><text fill="#000000" xml:space="preserve"><tspan x="-26.07" y="92.00" font-family="Liberation Sans" font-size="8.00">AUC (test split, 20 seeds)</tspan></text></g>
+<line x1="40.00" y1="122.00" x2="290.00" y2="122.00" stroke="#5E5E5E" stroke-width="0.6" stroke-dasharray="3,2"/>
+<line x1="50.42" y1="82.78" x2="50.42" y2="58.75" stroke="#000000" stroke-width="0.5"/>
+<rect x="47.22" y="69.78" width="6.40" height="7.75" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<circle cx="50.42" cy="72.02" r="2.20" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<line x1="60.83" y1="156.72" x2="60.83" y2="101.88" stroke="#000000" stroke-width="0.5"/>
+<rect x="57.63" y="117.43" width="6.40" height="19.43" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<rect x="58.85" y="125.27" width="3.96" height="3.96" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<line x1="71.25" y1="139.86" x2="71.25" y2="70.33" stroke="#000000" stroke-width="0.5"/>
+<rect x="68.05" y="88.90" width="6.40" height="27.32" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<polygon points="71.25,100.42 69.05,104.60 73.45,104.60" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="53.72" y="173.00" font-family="Liberation Sans" font-size="8.00">JPT</tspan></text>
+<text fill="#000000" xml:space="preserve"><tspan x="47.38" y="183.00" font-family="Liberation Sans" font-size="8.00">L=4096</tspan></text>
+<line x1="92.08" y1="97.68" x2="92.08" y2="71.04" stroke="#000000" stroke-width="0.5"/>
+<rect x="88.88" y="81.47" width="6.40" height="9.32" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<circle cx="92.08" cy="87.05" r="2.20" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<line x1="102.50" y1="156.10" x2="102.50" y2="100.82" stroke="#000000" stroke-width="0.5"/>
+<rect x="99.30" y="114.66" width="6.40" height="21.65" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<rect x="100.52" y="123.13" width="3.96" height="3.96" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<line x1="112.92" y1="147.95" x2="112.92" y2="73.67" stroke="#000000" stroke-width="0.5"/>
+<rect x="109.72" y="95.63" width="6.40" height="35.24" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<polygon points="112.92,109.47 110.72,113.65 115.12,113.65" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="95.39" y="173.00" font-family="Liberation Sans" font-size="8.00">JPT</tspan></text>
+<text fill="#000000" xml:space="preserve"><tspan x="89.04" y="183.00" font-family="Liberation Sans" font-size="8.00">L=8192</tspan></text>
+<line x1="123.33" y1="22.00" x2="123.33" y2="162.00" stroke="#9A9A9A" stroke-width="0.5"/>
+<line x1="133.75" y1="52.98" x2="133.75" y2="32.65" stroke="#000000" stroke-width="0.5"/>
+<rect x="130.55" y="44.14" width="6.40" height="6.72" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<circle cx="133.75" cy="47.35" r="2.20" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<line x1="144.17" y1="152.68" x2="144.17" y2="96.53" stroke="#000000" stroke-width="0.5"/>
+<rect x="140.97" y="119.30" width="6.40" height="17.96" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<rect x="142.19" y="124.26" width="3.96" height="3.96" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<line x1="154.58" y1="131.92" x2="154.58" y2="60.89" stroke="#000000" stroke-width="0.5"/>
+<rect x="151.38" y="83.28" width="6.40" height="20.03" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<polygon points="154.58,91.09 152.38,95.27 156.78,95.27" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="136.16" y="173.00" font-family="Liberation Sans" font-size="8.00">EAS</tspan></text>
+<text fill="#000000" xml:space="preserve"><tspan x="130.71" y="183.00" font-family="Liberation Sans" font-size="8.00">L=4096</tspan></text>
+<line x1="175.42" y1="58.48" x2="175.42" y2="37.24" stroke="#000000" stroke-width="0.5"/>
+<rect x="172.22" y="48.61" width="6.40" height="6.16" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<circle cx="175.42" cy="50.60" r="2.20" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<line x1="185.83" y1="151.81" x2="185.83" y2="106.69" stroke="#000000" stroke-width="0.5"/>
+<rect x="182.63" y="117.56" width="6.40" height="18.28" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<rect x="183.85" y="125.96" width="3.96" height="3.96" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<line x1="196.25" y1="134.17" x2="196.25" y2="67.20" stroke="#000000" stroke-width="0.5"/>
+<rect x="193.05" y="91.40" width="6.40" height="24.42" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<polygon points="196.25,98.14 194.05,102.32 198.45,102.32" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="177.83" y="173.00" font-family="Liberation Sans" font-size="8.00">EAS</tspan></text>
+<text fill="#000000" xml:space="preserve"><tspan x="172.38" y="183.00" font-family="Liberation Sans" font-size="8.00">L=8192</tspan></text>
+<line x1="206.67" y1="22.00" x2="206.67" y2="162.00" stroke="#9A9A9A" stroke-width="0.5"/>
+<line x1="217.08" y1="46.99" x2="217.08" y2="28.78" stroke="#000000" stroke-width="0.5"/>
+<rect x="213.88" y="38.84" width="6.40" height="5.97" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<circle cx="217.08" cy="42.74" r="2.20" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<line x1="227.50" y1="146.03" x2="227.50" y2="98.48" stroke="#000000" stroke-width="0.5"/>
+<rect x="224.30" y="110.30" width="6.40" height="21.41" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<rect x="225.52" y="121.22" width="3.96" height="3.96" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<line x1="237.92" y1="116.88" x2="237.92" y2="70.44" stroke="#000000" stroke-width="0.5"/>
+<rect x="234.72" y="86.04" width="6.40" height="22.42" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<polygon points="237.92,93.18 235.72,97.36 240.12,97.36" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="220.38" y="173.00" font-family="Liberation Sans" font-size="8.00">ALL</tspan></text>
+<text fill="#000000" xml:space="preserve"><tspan x="214.04" y="183.00" font-family="Liberation Sans" font-size="8.00">L=4096</tspan></text>
+<line x1="258.75" y1="49.06" x2="258.75" y2="32.06" stroke="#000000" stroke-width="0.5"/>
+<rect x="255.55" y="41.04" width="6.40" height="5.94" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<circle cx="258.75" cy="44.99" r="2.20" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<line x1="269.17" y1="147.89" x2="269.17" y2="102.68" stroke="#000000" stroke-width="0.5"/>
+<rect x="265.97" y="113.02" width="6.40" height="16.00" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<rect x="267.19" y="121.37" width="3.96" height="3.96" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<line x1="279.58" y1="129.00" x2="279.58" y2="74.27" stroke="#000000" stroke-width="0.5"/>
+<rect x="276.38" y="96.72" width="6.40" height="19.45" rx="0" fill="#EAEAEA" stroke="#000000" stroke-width="0.6"/>
+<polygon points="279.58,102.56 277.38,106.74 281.78,106.74" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="262.05" y="173.00" font-family="Liberation Sans" font-size="8.00">ALL</tspan></text>
+<text fill="#000000" xml:space="preserve"><tspan x="255.71" y="183.00" font-family="Liberation Sans" font-size="8.00">L=8192</tspan></text>
+<text fill="#000000" xml:space="preserve"><tspan x="40.00" y="12.00" font-family="Liberation Sans" font-size="8.00" font-weight="bold">(a) AUC: median (marker), IQR (grey box), range (whisker)</tspan></text>
+<circle cx="45.00" cy="195.40" r="2.50" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="51.00" y="198.00" font-family="Liberation Sans" font-size="8.00">Jaccard</tspan></text>
+<rect x="93.76" y="193.15" width="4.50" height="4.50" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="102.01" y="198.00" font-family="Liberation Sans" font-size="8.00">Hamming (score −d</tspan><tspan y="199.92" font-family="Liberation Sans" font-size="5.76">H</tspan><tspan y="198.00" font-family="Liberation Sans" font-size="8.00">)</tspan></text>
+<polygon points="195.85,192.53 193.35,197.28 198.35,197.28" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="201.85" y="198.00" font-family="Liberation Sans" font-size="8.00">Norm only</tspan></text>
+<line x1="42.00" y1="207.00" x2="60.00" y2="207.00" stroke="#5E5E5E" stroke-width="0.6" stroke-dasharray="3,2"/>
+<text fill="#000000" xml:space="preserve"><tspan x="65.00" y="210.00" font-family="Liberation Sans" font-size="8.00">AUC = 0.5 (chance)</tspan></text>
+<line x1="334.00" y1="162.00" x2="458.00" y2="162.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="331.50" y1="162.00" x2="334.00" y2="162.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="318.88" y="164.40" font-family="Liberation Sans" font-size="8.00">0.0</tspan></text>
+<line x1="334.00" y1="134.00" x2="458.00" y2="134.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="331.50" y1="134.00" x2="334.00" y2="134.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="318.88" y="136.40" font-family="Liberation Sans" font-size="8.00">0.2</tspan></text>
+<line x1="334.00" y1="106.00" x2="458.00" y2="106.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="331.50" y1="106.00" x2="334.00" y2="106.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="318.88" y="108.40" font-family="Liberation Sans" font-size="8.00">0.4</tspan></text>
+<line x1="334.00" y1="78.00" x2="458.00" y2="78.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="331.50" y1="78.00" x2="334.00" y2="78.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="318.88" y="80.40" font-family="Liberation Sans" font-size="8.00">0.6</tspan></text>
+<line x1="334.00" y1="50.00" x2="458.00" y2="50.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="331.50" y1="50.00" x2="334.00" y2="50.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="318.88" y="52.40" font-family="Liberation Sans" font-size="8.00">0.8</tspan></text>
+<line x1="334.00" y1="22.00" x2="458.00" y2="22.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="331.50" y1="22.00" x2="334.00" y2="22.00" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="318.88" y="24.40" font-family="Liberation Sans" font-size="8.00">1.0</tspan></text>
+<line x1="334.00" y1="22.00" x2="334.00" y2="162.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="334.00" y1="162.00" x2="334.00" y2="164.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="328.44" y="173.00" font-family="Liberation Sans" font-size="8.00">0.0</tspan></text>
+<line x1="358.80" y1="22.00" x2="358.80" y2="162.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="358.80" y1="162.00" x2="358.80" y2="164.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="353.24" y="173.00" font-family="Liberation Sans" font-size="8.00">0.2</tspan></text>
+<line x1="383.60" y1="22.00" x2="383.60" y2="162.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="383.60" y1="162.00" x2="383.60" y2="164.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="378.04" y="173.00" font-family="Liberation Sans" font-size="8.00">0.4</tspan></text>
+<line x1="408.40" y1="22.00" x2="408.40" y2="162.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="408.40" y1="162.00" x2="408.40" y2="164.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="402.84" y="173.00" font-family="Liberation Sans" font-size="8.00">0.6</tspan></text>
+<line x1="433.20" y1="22.00" x2="433.20" y2="162.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="433.20" y1="162.00" x2="433.20" y2="164.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="427.64" y="173.00" font-family="Liberation Sans" font-size="8.00">0.8</tspan></text>
+<line x1="458.00" y1="22.00" x2="458.00" y2="162.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="458.00" y1="162.00" x2="458.00" y2="164.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="452.44" y="173.00" font-family="Liberation Sans" font-size="8.00">1.0</tspan></text>
+<rect x="334.00" y="22.00" width="124.00" height="140.00" rx="0" fill="none" stroke="#000000" stroke-width="0.7"/>
+<text fill="#000000" xml:space="preserve"><tspan x="380.44" y="184.00" font-family="Liberation Sans" font-size="8.00">test FPR</tspan></text>
+<g transform="rotate(-90 313.28 92.00)"><text fill="#000000" xml:space="preserve"><tspan x="297.79" y="92.00" font-family="Liberation Sans" font-size="8.00">test TPR</tspan></text></g>
+<line x1="334.00" y1="162.00" x2="458.00" y2="22.00" stroke="#5E5E5E" stroke-width="0.6" stroke-dasharray="3,2"/>
+<circle cx="372.38" cy="65.56" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="361.75" cy="102.89" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="385.37" cy="56.22" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="397.18" cy="31.33" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="378.58" cy="62.44" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="377.40" cy="56.22" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="370.90" cy="56.22" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="394.82" cy="37.56" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="353.78" cy="87.33" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="382.12" cy="40.67" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="358.21" cy="81.11" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="392.46" cy="37.56" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="356.44" cy="93.56" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="394.82" cy="50.00" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="391.87" cy="31.33" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="393.34" cy="28.22" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="358.21" cy="81.11" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="394.23" cy="28.22" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="396.59" cy="37.56" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="366.48" cy="87.33" r="1.60" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="402.50" cy="43.78" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="395.11" cy="62.44" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="383.01" cy="78.00" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="387.44" cy="65.56" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="378.88" cy="81.11" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="406.04" cy="40.67" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="395.70" cy="68.67" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="383.60" cy="46.89" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="391.57" cy="56.22" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="376.81" cy="56.22" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="380.65" cy="74.89" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="386.55" cy="65.56" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="385.37" cy="65.56" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="382.71" cy="68.67" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="381.53" cy="78.00" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="376.51" cy="74.89" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="362.34" cy="99.78" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="411.35" cy="34.44" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="381.24" cy="71.78" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<circle cx="406.33" cy="37.56" r="1.60" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="341.71" y="36.12" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="339.17" y="51.67" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="341.66" y="54.78" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="342.77" y="51.67" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="341.56" y="89.00" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="342.72" y="54.78" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="343.28" y="45.45" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="342.22" y="61.00" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="342.47" y="73.45" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="341.20" y="54.78" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="342.67" y="39.23" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="341.91" y="54.78" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="340.44" y="79.67" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="341.66" y="48.56" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="341.00" y="33.00" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="338.86" y="54.78" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="342.11" y="45.45" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="341.61" y="67.23" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="341.91" y="42.34" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="341.76" y="51.67" width="2.88" height="2.88" rx="0" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<rect x="348.67" y="36.12" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="347.45" y="48.56" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="349.53" y="51.67" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="351.46" y="45.45" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="350.75" y="67.23" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="350.35" y="54.78" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="349.74" y="42.34" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="349.18" y="67.23" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="348.21" y="64.12" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="348.52" y="54.78" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="349.84" y="42.34" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="348.42" y="48.56" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="342.32" y="101.45" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="349.89" y="48.56" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="347.81" y="45.45" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="345.62" y="57.89" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="348.97" y="42.34" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="345.52" y="76.56" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="351.01" y="39.23" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="348.11" y="48.56" width="2.88" height="2.88" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="340.56,57.49 338.96,60.53 342.16,60.53" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="336.03,57.49 334.43,60.53 337.63,60.53" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="338.18,63.72 336.58,66.76 339.78,66.76" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="340.16,48.16 338.56,51.20 341.76,51.20" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="339.41,35.72 337.81,38.76 341.01,38.76" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="337.23,57.49 335.63,60.53 338.83,60.53" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="338.27,54.38 336.67,57.42 339.87,57.42" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="338.12,51.27 336.52,54.31 339.72,54.31" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="337.59,51.27 335.99,54.31 339.19,54.31" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="338.70,26.38 337.10,29.42 340.30,29.42" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="340.75,32.60 339.15,35.64 342.35,35.64" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="341.29,38.83 339.69,41.87 342.89,41.87" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="337.62,48.16 336.02,51.20 339.22,51.20" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="341.29,38.83 339.69,41.87 342.89,41.87" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="338.83,38.83 337.23,41.87 340.43,41.87" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="337.99,48.16 336.39,51.20 339.59,51.20" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="336.81,38.83 335.21,41.87 338.41,41.87" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="338.36,48.16 336.76,51.20 339.96,51.20" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="340.09,45.05 338.49,48.09 341.69,48.09" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="337.44,45.05 335.84,48.09 339.04,48.09" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="343.35,51.27 341.75,54.31 344.95,54.31" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="338.59,69.94 336.99,72.98 340.19,72.98" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="341.29,60.60 339.69,63.64 342.89,63.64" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="344.30,45.05 342.70,48.09 345.90,48.09" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="342.03,63.72 340.43,66.76 343.63,66.76" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="341.88,54.38 340.28,57.42 343.48,57.42" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="341.83,48.16 340.23,51.20 343.43,51.20" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="344.88,41.94 343.28,44.98 346.48,44.98" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="341.23,51.27 339.63,54.31 342.83,54.31" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="342.66,29.49 341.06,32.53 344.26,32.53" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="345.79,32.60 344.19,35.64 347.39,35.64" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="344.31,38.83 342.71,41.87 345.91,41.87" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="340.24,63.72 338.64,66.76 341.84,66.76" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="345.47,54.38 343.87,57.42 347.07,57.42" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="341.78,51.27 340.18,54.31 343.38,54.31" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="341.24,45.05 339.64,48.09 342.84,48.09" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="341.27,35.72 339.67,38.76 342.87,38.76" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="342.55,48.16 340.95,51.20 344.15,51.20" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="344.09,45.05 342.49,48.09 345.69,48.09" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polygon points="341.05,41.94 339.45,44.98 342.65,44.98" fill="white" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="304.00" y="12.00" font-family="Liberation Sans" font-size="8.00" font-weight="bold">(b) Youden points per seed (Jaccard)</tspan></text>
+<circle cx="469.00" cy="27.40" r="2.30" fill="white" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="476.00" y="30.00" font-family="Liberation Sans" font-size="8.00">JPT</tspan></text>
+<rect x="466.93" y="37.33" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="476.00" y="42.00" font-family="Liberation Sans" font-size="8.00">EAS</tspan></text>
+<polygon points="469.00,48.75 466.70,53.12 471.30,53.12" fill="white" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="476.00" y="54.00" font-family="Liberation Sans" font-size="8.00">ALL</tspan></text>
+<circle cx="469.00" cy="69.40" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="476.00" y="72.00" font-family="Liberation Sans" font-size="8.00">L=4096</tspan></text>
+<circle cx="469.00" cy="81.40" r="2.30" fill="white" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="476.00" y="84.00" font-family="Liberation Sans" font-size="8.00">L=8192</tspan></text>
+<text fill="#404040" xml:space="preserve"><tspan x="466.00" y="114.00" font-family="Liberation Sans" font-size="8.00">τ chosen on</tspan></text>
+<text fill="#404040" xml:space="preserve"><tspan x="466.00" y="124.00" font-family="Liberation Sans" font-size="8.00">calibration</tspan></text>
+<text fill="#404040" xml:space="preserve"><tspan x="466.00" y="134.00" font-family="Liberation Sans" font-size="8.00">split only</tspan></text>
+</svg>

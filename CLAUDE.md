@@ -572,3 +572,12 @@ Always use these exact verified citations across all manuscripts:
   - Kriteria idle: tanpa swapping aktif (si/so ≈ 0), swap tidak penuh, MemAvailable ≥ 8 GiB, tanpa major page fault, CPU/wall ≥ 99%.
   - Teks naskah/tabel bebas kode internal (WP/REV/PATCH/LEAK1/C1); dicek oleh generator v3.
   - Temuan minor REV30 (m1–m5, "Paillier (T3)" → "Table 3", docstring v3 masih menyebut `_v2`) digabung ke revisi setelah WP6.
+- **WP6 mock review naskah C1 v2** (`internal_review/reviews/review_WP6_C1_mock_review_v1_2026-12-07.md`): weak reject / revisi teks mayor (M1–M8).
+  Singkatan pemegang kunci BFV = **KH** (*key-holder hospital*), bukan "RS"; di sisi Paillier pemegang rekam ditulis "hospital".
+- **WP6a baseline "berbagi ≥ 1 varian langka" (c_i ≥ 1)** (SYNTHETIC spike-in di latar REAL; REV31 TERIMA,
+  `experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/`, skrip `experiments/scripts/wp6a_shared_variant_baseline_v1.py`):
+  pada EAS/ALL hampir setara Jaccard pada τ Youden (ketidaksesuaian pasangan uji 0,8–1,9%, |ΔAUC| ≤ 0,010, semua ketidaksesuaian c ≥ 1 dengan Z < 0);
+  JPT 14,5–28%. Wajib dibahas jujur di Discussion C1 (review WP6c Mayor A: aturan c_i ≥ k* terkalibrasi memberi titik operasi yang sama).
+- **Generator C1 v4** (`scripts/figures/generate_c1_{tables,figures}_v4.py`, keluaran `experiments/results/c1_tables_v4_2026-12-07/`, `figures/C1_*_v4_2026-12-07.*`):
+  KH/"hospital", `Table~\ref`, vektor tebal, headroom dari run idle di JSON (edge 8–12 bit, spike-in 13–16 bit), kolom c ≥ 1 di T2,
+  uji tamper v2 keluar 1 bila gagal. v3 diarsipkan setelah REV31 TERIMA.

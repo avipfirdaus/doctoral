@@ -1,0 +1,27 @@
+# 2026-12-07 09:56:05 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 python3 -I experiments/scripts/wp6a_c1_numbers_diff_v3_v4_v1.py | grep -v '^added    T2-baseline\|^added    BFV-headroom\|^renamed'; echo exit=${PIPESTATUS[0]}; echo; echo 'renamed rows (cells):'; python3 -I experiments/scripts/wp6a_c1_numbers_diff_v3_v4_v1.py | grep '^renamed' | sort | uniq -c
+# shell: bash -o pipefail
+text     ('T3', 'note', 'machine conditions'): 'BFV and Paillier were timed in separate runs (2026-12-07, 2058 s and 2026-12-07, 12274 s) '
+         -> 'BFV and Paillier were timed in separate runs (2026-12-07, 2058 s and 2026-12-07, 12274 s) '
+added    T2 | JPT, L=4096 | 'c_i ≥ 1: TPR / FPR': 0.90 / 0.50
+added    T2 | JPT, L=8192 | 'c_i ≥ 1: TPR / FPR': 0.96 / 0.72
+added    T2 | EAS, L=4096 | 'c_i ≥ 1: TPR / FPR': 0.82 / 0.08
+added    T2 | EAS, L=8192 | 'c_i ≥ 1: TPR / FPR': 0.83 / 0.14
+added    T2 | ALL, L=4096 | 'c_i ≥ 1: TPR / FPR': 0.82 / 0.05
+added    T2 | ALL, L=8192 | 'c_i ≥ 1: TPR / FPR': 0.84 / 0.09
+added    T2 | note | 'baseline summary': AUC c_i 0.669–0.888; |ΔAUC| ≤ 0.010; disagree 0.8–1.9% (EAS, ALL), 14.5–28.0% (J
+
+tables: v3 241 cells, v4 312 cells; unchanged 208, renamed row (same value) 32, source path only (same sha256) 0, added 71, text 1
+figures: 321 / 321 plotted numbers identical (v4 has 321)
+RESULT: only intended changes
+exit=0
+
+renamed rows (cells):
+      4 renamed  T3A: 'Decryption of Z_i per record (key holder / clinician), ms' -> 'Decryption of Z_i per record (KH / clinician), ms'
+      4 renamed  T3A: 'Evaluation per record (cloud / RS), ms' -> 'Evaluation per record (cloud / hospital), ms'
+      4 renamed  T3A: 'Key generation, one-time (key holder / clinician), ms' -> 'Key generation, one-time (KH / clinician), ms'
+      4 renamed  T3A: 'Policy decryption of |q|, γ (key holder), ms' -> 'Policy decryption of |q|, γ (KH), ms'
+      4 renamed  T3A: '|q| recomputed (cloud / RS), ms' -> '|q| recomputed (cloud / hospital), ms'
+      4 renamed  T3A: 'Reply per record (→ key holder / → clinician)' -> 'Reply per record (→ KH / → clinician)'
+      4 renamed  T3A: 'Re-randomisation r^{n_P} per record, offline single-use (RS), ms' -> 'Re-randomisation r^{n_P} per record, offline single-use (hospital), ms'
+      4 renamed  T3A: 'Stored per record (cloud / RS)' -> 'Stored per record (cloud / hospital)'

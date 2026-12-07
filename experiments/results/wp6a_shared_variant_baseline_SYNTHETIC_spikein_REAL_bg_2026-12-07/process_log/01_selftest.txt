@@ -1,0 +1,4 @@
+# 2026-12-07 09:43:49 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 python3 experiments/scripts/wp6a_shared_variant_baseline_v1.py --selftest
+# shell: bash -o pipefail
+SELFTEST OK: confusion totals, calibrate_k vs brute force (Youden, F1), Z>=0 => c>=1 on 20,000 random pairs, disagreement counts.
