@@ -1,0 +1,4 @@
+# 2026-12-07 17:42:12 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 python3 experiments/scripts/leak2_c1_keyholder_other_hospitals_v1.py --crosscheck
+# shell: bash -o pipefail
+crosscheck OK: seed 0, DB = test, 60 queries / 21136 other-hospital pairs; brute force from the exported pairs_test TSVs == main-run unique counts for w_max in {500, tier max, KH max}; tau and priors equal

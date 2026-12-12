@@ -1,0 +1,4515 @@
+{
+ "cells": [
+  {
+   "col": "Tier",
+   "display": "JPT",
+   "key": "params.tier_rule (tier name)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": "JPT"
+  },
+  {
+   "col": "MAF filter",
+   "display": "EAS_AF (folded) < 0.01",
+   "key": "params.tier_rule.JPT",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    "A1",
+    "EAS_AF"
+   ]
+  },
+  {
+   "col": "N kept / N",
+   "display": "104 / 104",
+   "key": "matrices.JPT_L4096.N_after, matrices.JPT_L4096.N_before",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    104,
+    104
+   ]
+  },
+  {
+   "col": "L (background + reserved)",
+   "display": "4,096 (4,032 + 64)",
+   "key": "matrices.JPT_L4096.L_total, .L_background, .reserved",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    4096,
+    4032,
+    64
+   ]
+  },
+  {
+   "col": "|x_i| median [min, max]",
+   "display": "61 [36, 93]",
+   "key": "matrices.JPT_L4096.weight_after.median/min/max",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    61.0,
+    36,
+    93
+   ]
+  },
+  {
+   "col": "Empty records dropped",
+   "display": "0",
+   "key": "matrices.JPT_L4096.n_empty_dropped",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": 0
+  },
+  {
+   "col": "Split calib / test (seed 0)",
+   "display": "52 / 52",
+   "key": "split_sizes_seed0.JPT_L4096.calib/test",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T1",
+   "value": [
+    52,
+    52
+   ]
+  },
+  {
+   "col": "Tier",
+   "display": "JPT",
+   "key": "params.tier_rule (tier name)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": "JPT"
+  },
+  {
+   "col": "MAF filter",
+   "display": "EAS_AF (folded) < 0.01",
+   "key": "params.tier_rule.JPT",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    "A1",
+    "EAS_AF"
+   ]
+  },
+  {
+   "col": "N kept / N",
+   "display": "104 / 104",
+   "key": "matrices.JPT_L8192.N_after, matrices.JPT_L8192.N_before",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    104,
+    104
+   ]
+  },
+  {
+   "col": "L (background + reserved)",
+   "display": "8,192 (8,128 + 64)",
+   "key": "matrices.JPT_L8192.L_total, .L_background, .reserved",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    8192,
+    8128,
+    64
+   ]
+  },
+  {
+   "col": "|x_i| median [min, max]",
+   "display": "125 [76, 168]",
+   "key": "matrices.JPT_L8192.weight_after.median/min/max",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    125.0,
+    76,
+    168
+   ]
+  },
+  {
+   "col": "Empty records dropped",
+   "display": "0",
+   "key": "matrices.JPT_L8192.n_empty_dropped",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": 0
+  },
+  {
+   "col": "Split calib / test (seed 0)",
+   "display": "52 / 52",
+   "key": "split_sizes_seed0.JPT_L8192.calib/test",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T1",
+   "value": [
+    52,
+    52
+   ]
+  },
+  {
+   "col": "Tier",
+   "display": "EAS",
+   "key": "params.tier_rule (tier name)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": "EAS"
+  },
+  {
+   "col": "MAF filter",
+   "display": "EAS_AF (folded) < 0.01",
+   "key": "params.tier_rule.EAS",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    "A1",
+    "EAS_AF"
+   ]
+  },
+  {
+   "col": "N kept / N",
+   "display": "504 / 504",
+   "key": "matrices.EAS_L4096.N_after, matrices.EAS_L4096.N_before",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    504,
+    504
+   ]
+  },
+  {
+   "col": "L (background + reserved)",
+   "display": "4,096 (4,032 + 64)",
+   "key": "matrices.EAS_L4096.L_total, .L_background, .reserved",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    4096,
+    4032,
+    64
+   ]
+  },
+  {
+   "col": "|x_i| median [min, max]",
+   "display": "15 [5, 36]",
+   "key": "matrices.EAS_L4096.weight_after.median/min/max",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    15.0,
+    5,
+    36
+   ]
+  },
+  {
+   "col": "Empty records dropped",
+   "display": "0",
+   "key": "matrices.EAS_L4096.n_empty_dropped",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": 0
+  },
+  {
+   "col": "Split calib / test (seed 0)",
+   "display": "250 / 254",
+   "key": "split_sizes_seed0.EAS_L4096.calib/test",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T1",
+   "value": [
+    250,
+    254
+   ]
+  },
+  {
+   "col": "Tier",
+   "display": "EAS",
+   "key": "params.tier_rule (tier name)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": "EAS"
+  },
+  {
+   "col": "MAF filter",
+   "display": "EAS_AF (folded) < 0.01",
+   "key": "params.tier_rule.EAS",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    "A1",
+    "EAS_AF"
+   ]
+  },
+  {
+   "col": "N kept / N",
+   "display": "504 / 504",
+   "key": "matrices.EAS_L8192.N_after, matrices.EAS_L8192.N_before",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    504,
+    504
+   ]
+  },
+  {
+   "col": "L (background + reserved)",
+   "display": "8,192 (8,128 + 64)",
+   "key": "matrices.EAS_L8192.L_total, .L_background, .reserved",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    8192,
+    8128,
+    64
+   ]
+  },
+  {
+   "col": "|x_i| median [min, max]",
+   "display": "31 [10, 73]",
+   "key": "matrices.EAS_L8192.weight_after.median/min/max",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    31.0,
+    10,
+    73
+   ]
+  },
+  {
+   "col": "Empty records dropped",
+   "display": "0",
+   "key": "matrices.EAS_L8192.n_empty_dropped",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": 0
+  },
+  {
+   "col": "Split calib / test (seed 0)",
+   "display": "250 / 254",
+   "key": "split_sizes_seed0.EAS_L8192.calib/test",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T1",
+   "value": [
+    250,
+    254
+   ]
+  },
+  {
+   "col": "Tier",
+   "display": "ALL",
+   "key": "params.tier_rule (tier name)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": "ALL"
+  },
+  {
+   "col": "MAF filter",
+   "display": "AF (folded) < 0.01",
+   "key": "params.tier_rule.ALL",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    "A2",
+    "AF"
+   ]
+  },
+  {
+   "col": "N kept / N",
+   "display": "2,478 / 2,504",
+   "key": "matrices.ALL_L4096.N_after, matrices.ALL_L4096.N_before",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    2478,
+    2504
+   ]
+  },
+  {
+   "col": "L (background + reserved)",
+   "display": "4,096 (4,032 + 64)",
+   "key": "matrices.ALL_L4096.L_total, .L_background, .reserved",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    4096,
+    4032,
+    64
+   ]
+  },
+  {
+   "col": "|x_i| median [min, max]",
+   "display": "6 [1, 32]",
+   "key": "matrices.ALL_L4096.weight_after.median/min/max",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    6.0,
+    1,
+    32
+   ]
+  },
+  {
+   "col": "Empty records dropped",
+   "display": "26",
+   "key": "matrices.ALL_L4096.n_empty_dropped",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": 26
+  },
+  {
+   "col": "Split calib / test (seed 0)",
+   "display": "1,232 / 1,246",
+   "key": "split_sizes_seed0.ALL_L4096.calib/test",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T1",
+   "value": [
+    1232,
+    1246
+   ]
+  },
+  {
+   "col": "Tier",
+   "display": "ALL",
+   "key": "params.tier_rule (tier name)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": "ALL"
+  },
+  {
+   "col": "MAF filter",
+   "display": "AF (folded) < 0.01",
+   "key": "params.tier_rule.ALL",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    "A2",
+    "AF"
+   ]
+  },
+  {
+   "col": "N kept / N",
+   "display": "2,503 / 2,504",
+   "key": "matrices.ALL_L8192.N_after, matrices.ALL_L8192.N_before",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    2503,
+    2504
+   ]
+  },
+  {
+   "col": "L (background + reserved)",
+   "display": "8,192 (8,128 + 64)",
+   "key": "matrices.ALL_L8192.L_total, .L_background, .reserved",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    8192,
+    8128,
+    64
+   ]
+  },
+  {
+   "col": "|x_i| median [min, max]",
+   "display": "12 [1, 53]",
+   "key": "matrices.ALL_L8192.weight_after.median/min/max",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": [
+    12.0,
+    1,
+    53
+   ]
+  },
+  {
+   "col": "Empty records dropped",
+   "display": "1",
+   "key": "matrices.ALL_L8192.n_empty_dropped",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+   "table": "T1",
+   "value": 1
+  },
+  {
+   "col": "Split calib / test (seed 0)",
+   "display": "1,244 / 1,259",
+   "key": "split_sizes_seed0.ALL_L8192.calib/test",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T1",
+   "value": [
+    1244,
+    1259
+   ]
+  },
+  {
+   "col": "spike-in",
+   "display": "PLA2G6 M=4 m=2 p=1.0",
+   "key": "signatures.PLA2G6_M4_m2_p100.gene/M/m/p",
+   "row": "note",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T1",
+   "value": {
+    "M": 4,
+    "gene": "PLA2G6",
+    "m": 2,
+    "p": 1.0
+   }
+  },
+  {
+   "col": "loci",
+   "display": "38508566, 38516895, 38528924, 38541632",
+   "key": "signatures.PLA2G6_M4_m2_p100.loci[].POS",
+   "row": "note",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T1",
+   "value": [
+    38508566,
+    38516895,
+    38528924,
+    38541632
+   ]
+  },
+  {
+   "col": "seeds / cases",
+   "display": "20 seeds, 10+10 cases",
+   "key": "params.seeds, params.n_cases_per_split",
+   "row": "note",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T1",
+   "value": [
+    20,
+    10
+   ]
+  },
+  {
+   "col": "REAL carriers at pool loci",
+   "display": "{\"JPT_L4096\": [0, 0, 0, 0], \"JPT_L8192\": [0, 0, 0, 0], \"EAS_L4096\": [1, 0, 1, 1], \"EAS_L8192\": [1, 0, 1, 1], \"ALL_L4096\": [1, 1, 1, 1], \"ALL_L8192\": [1, 1, 1, 1]}",
+   "key": "signatures.PLA2G6_M4_m2_p100.real_carriers",
+   "row": "note",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T1",
+   "value": {
+    "ALL_L4096": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "ALL_L8192": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "EAS_L4096": [
+     1,
+     0,
+     1,
+     1
+    ],
+    "EAS_L8192": [
+     1,
+     0,
+     1,
+     1
+    ],
+    "JPT_L4096": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "JPT_L8192": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "col": "AUC Jaccard",
+   "display": "0.750 [0.722, 0.761]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=jaccard; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.7499206349206349,
+    "n": 20,
+    "q1": 0.7223412698412699,
+    "q3": 0.7610978835978837
+   }
+  },
+  {
+   "col": "AUC Hamming",
+   "display": "0.474 [0.426, 0.523]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=neg_hamming; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.47374338624338624,
+    "n": 20,
+    "q1": 0.42568783068783067,
+    "q3": 0.5228306878306878
+   }
+  },
+  {
+   "col": "AUC Norm only",
+   "display": "0.595 [0.529, 0.665]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=norm_only; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.5952380952380952,
+    "n": 20,
+    "q1": 0.5288690476190476,
+    "q3": 0.6654761904761906
+   }
+  },
+  {
+   "col": "τ (Youden) median [IQR] (range; distinct τ)",
+   "display": "0.0078 [0.0067, 0.0092] (0.0064–0.0144; 18)",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193; column tau (distinct = distinct (a, b)); 20 seeds",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "distinct": 18,
+    "max": 0.014388489208633094,
+    "median": 0.007787878787878788,
+    "min": 0.006369426751592357,
+    "q1": 0.006723196706640415,
+    "q3": 0.00919642857142857
+   }
+  },
+  {
+   "col": "Test TPR",
+   "display": "0.76 [0.58, 0.89]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193; column test_TPR; median [Q1, Q3] over 20 seeds",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.7555555555555555,
+    "q1": 0.5777777777777777,
+    "q3": 0.8888888888888888
+   }
+  },
+  {
+   "col": "Test FPR",
+   "display": "0.37 [0.25, 0.48]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193; column test_FPR; median [Q1, Q3] over 20 seeds",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.3738095238095238,
+    "q1": 0.25238095238095243,
+    "q3": 0.48035714285714287
+   }
+  },
+  {
+   "col": "c_i ≥ 1: TPR / FPR",
+   "display": "0.90 / 0.50",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L4096'].c_ge1_TPR.median / .c_ge1_FPR.median (test split, 20 seeds)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2",
+   "value": {
+    "FPR": 0.49523809523809526,
+    "TPR": 0.8999999999999999
+   }
+  },
+  {
+   "col": "AUC_c",
+   "display": "0.749 [0.722, 0.768]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L4096'].AUC_c (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.8097089947089947,
+    "median": 0.7494708994708994,
+    "min": 0.7015343915343916,
+    "n": 20,
+    "q1": 0.7216798941798942,
+    "q3": 0.7675198412698413
+   }
+  },
+  {
+   "col": "c_ge1_TPR",
+   "display": "0.900 [0.889, 0.939]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L4096'].c_ge1_TPR (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9777777777777777,
+    "median": 0.8999999999999999,
+    "min": 0.8444444444444444,
+    "n": 20,
+    "q1": 0.8888888888888888,
+    "q3": 0.9388888888888889
+   }
+  },
+  {
+   "col": "c_ge1_FPR",
+   "display": "0.495 [0.481, 0.514]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L4096'].c_ge1_FPR (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.5619047619047619,
+    "median": 0.49523809523809526,
+    "min": 0.4714285714285714,
+    "n": 20,
+    "q1": 0.48095238095238096,
+    "q3": 0.5142857142857142
+   }
+  },
+  {
+   "col": "c_ge2_TPR",
+   "display": "0.533 [0.506, 0.606]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L4096'].c_ge2_TPR (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.6666666666666666,
+    "median": 0.5333333333333333,
+    "min": 0.4222222222222222,
+    "n": 20,
+    "q1": 0.5055555555555555,
+    "q3": 0.6055555555555555
+   }
+  },
+  {
+   "col": "c_ge2_FPR",
+   "display": "0.204 [0.187, 0.219]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L4096'].c_ge2_FPR (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.2523809523809524,
+    "median": 0.20357142857142857,
+    "min": 0.1619047619047619,
+    "n": 20,
+    "q1": 0.1869047619047619,
+    "q3": 0.21904761904761905
+   }
+  },
+  {
+   "col": "c_cal_Youden_TPR",
+   "display": "0.889 [0.594, 0.933]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L4096'].c_cal_Youden_TPR (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9777777777777777,
+    "median": 0.8888888888888888,
+    "min": 0.4222222222222222,
+    "n": 20,
+    "q1": 0.5944444444444443,
+    "q3": 0.9333333333333333
+   }
+  },
+  {
+   "col": "c_cal_Youden_FPR",
+   "display": "0.487 [0.214, 0.506]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L4096'].c_cal_Youden_FPR (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.5619047619047619,
+    "median": 0.4869047619047619,
+    "min": 0.16428571428571428,
+    "n": 20,
+    "q1": 0.21369047619047618,
+    "q3": 0.5059523809523809
+   }
+  },
+  {
+   "col": "disagreement I(Z_i >= 0) vs I(c_i >= 1), pooled %",
+   "display": "14.50%",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L4096'].dis_Youden_t1032193_c1",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "n_Z1_c0": 0,
+    "n_disagree": 1479,
+    "n_pairs": 10200,
+    "pct": 14.5,
+    "pct_neg": 14.035714285714286,
+    "pct_pos": 16.666666666666668
+   }
+  },
+  {
+   "col": "calibrated k* counts (Youden)",
+   "display": "{\"1\": 14, \"2\": 6}",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L4096'].c_cal_Youden_k_counts",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "1": 14,
+    "2": 6
+   }
+  },
+  {
+   "col": "BFV mismatches / evaluations",
+   "display": "0 / 4,590",
+   "key": "configs[tier=JPT, L=4096, both t].exactness[*].pairs and mismatch_Z + mismatch_bit_vs_Z + mismatch_bit_vs_fraction (summed over τ)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T2",
+   "value": [
+    0,
+    4590
+   ]
+  },
+  {
+   "col": "AUC Jaccard",
+   "display": "0.675 [0.656, 0.703]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=jaccard; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.6747486772486773,
+    "n": 20,
+    "q1": 0.6560714285714286,
+    "q3": 0.7026653439153439
+   }
+  },
+  {
+   "col": "AUC Hamming",
+   "display": "0.484 [0.428, 0.537]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=neg_hamming; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.48444444444444446,
+    "n": 20,
+    "q1": 0.42847222222222225,
+    "q3": 0.536712962962963
+   }
+  },
+  {
+   "col": "AUC Norm only",
+   "display": "0.550 [0.456, 0.632]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=norm_only; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.55,
+    "n": 20,
+    "q1": 0.4556547619047619,
+    "q3": 0.6318452380952381
+   }
+  },
+  {
+   "col": "τ (Youden) median [IQR] (range; distinct τ)",
+   "display": "0.0069 [0.0046, 0.0074] (0.0040–0.0094; 20)",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193; column tau (distinct = distinct (a, b)); 20 seeds",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "distinct": 20,
+    "max": 0.009433962264150943,
+    "median": 0.006886334004978073,
+    "min": 0.004,
+    "q1": 0.004550783660372701,
+    "q3": 0.00740072699234455
+   }
+  },
+  {
+   "col": "Test TPR",
+   "display": "0.69 [0.62, 0.77]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193; column test_TPR; median [Q1, Q3] over 20 seeds",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.6888888888888889,
+    "q1": 0.6222222222222222,
+    "q3": 0.7722222222222221
+   }
+  },
+  {
+   "col": "Test FPR",
+   "display": "0.41 [0.38, 0.49]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193; column test_FPR; median [Q1, Q3] over 20 seeds",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.40714285714285714,
+    "q1": 0.37976190476190474,
+    "q3": 0.49404761904761907
+   }
+  },
+  {
+   "col": "c_i ≥ 1: TPR / FPR",
+   "display": "0.96 / 0.72",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L8192'].c_ge1_TPR.median / .c_ge1_FPR.median (test split, 20 seeds)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2",
+   "value": {
+    "FPR": 0.7178571428571429,
+    "TPR": 0.9555555555555556
+   }
+  },
+  {
+   "col": "AUC_c",
+   "display": "0.669 [0.646, 0.710]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L8192'].AUC_c (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.7673544973544973,
+    "median": 0.6685185185185185,
+    "min": 0.6278042328042328,
+    "n": 20,
+    "q1": 0.646170634920635,
+    "q3": 0.7102182539682539
+   }
+  },
+  {
+   "col": "c_ge1_TPR",
+   "display": "0.956 [0.933, 0.978]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L8192'].c_ge1_TPR (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 1.0,
+    "median": 0.9555555555555556,
+    "min": 0.8888888888888888,
+    "n": 20,
+    "q1": 0.9333333333333333,
+    "q3": 0.9777777777777777
+   }
+  },
+  {
+   "col": "c_ge1_FPR",
+   "display": "0.718 [0.694, 0.731]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L8192'].c_ge1_FPR (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.7952380952380952,
+    "median": 0.7178571428571429,
+    "min": 0.6785714285714286,
+    "n": 20,
+    "q1": 0.694047619047619,
+    "q3": 0.7309523809523809
+   }
+  },
+  {
+   "col": "c_ge2_TPR",
+   "display": "0.711 [0.667, 0.778]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L8192'].c_ge2_TPR (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.8444444444444444,
+    "median": 0.7111111111111111,
+    "min": 0.5777777777777777,
+    "n": 20,
+    "q1": 0.6666666666666666,
+    "q3": 0.7777777777777778
+   }
+  },
+  {
+   "col": "c_ge2_FPR",
+   "display": "0.429 [0.414, 0.443]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L8192'].c_ge2_FPR (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.5261904761904762,
+    "median": 0.42857142857142855,
+    "min": 0.3880952380952381,
+    "n": 20,
+    "q1": 0.41369047619047616,
+    "q3": 0.44345238095238093
+   }
+  },
+  {
+   "col": "c_cal_Youden_TPR",
+   "display": "0.711 [0.667, 0.778]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L8192'].c_cal_Youden_TPR (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9777777777777777,
+    "median": 0.7111111111111111,
+    "min": 0.4,
+    "n": 20,
+    "q1": 0.6666666666666666,
+    "q3": 0.7777777777777778
+   }
+  },
+  {
+   "col": "c_cal_Youden_FPR",
+   "display": "0.429 [0.414, 0.444]",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L8192'].c_cal_Youden_FPR (median [Q1, Q3] over seeds)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.7714285714285715,
+    "median": 0.42857142857142855,
+    "min": 0.20952380952380953,
+    "n": 20,
+    "q1": 0.41369047619047616,
+    "q3": 0.444047619047619
+   }
+  },
+  {
+   "col": "disagreement I(Z_i >= 0) vs I(c_i >= 1), pooled %",
+   "display": "28.00%",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L8192'].dis_Youden_t1032193_c1",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "n_Z1_c0": 0,
+    "n_disagree": 2856,
+    "n_pairs": 10200,
+    "pct": 28.0,
+    "pct_neg": 28.666666666666668,
+    "pct_pos": 24.88888888888889
+   }
+  },
+  {
+   "col": "calibrated k* counts (Youden)",
+   "display": "{\"1\": 2, \"2\": 16, \"3\": 2}",
+   "key": "summary['PLA2G6_M4_m2_p100|JPT|L8192'].c_cal_Youden_k_counts",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "1": 2,
+    "2": 16,
+    "3": 2
+   }
+  },
+  {
+   "col": "BFV mismatches / evaluations",
+   "display": "0 / 4,590",
+   "key": "configs[tier=JPT, L=8192, both t].exactness[*].pairs and mismatch_Z + mismatch_bit_vs_Z + mismatch_bit_vs_fraction (summed over τ)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T2",
+   "value": [
+    0,
+    4590
+   ]
+  },
+  {
+   "col": "AUC Jaccard",
+   "display": "0.873 [0.856, 0.889]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=jaccard; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.8732377049180328,
+    "n": 20,
+    "q1": 0.855726320582878,
+    "q3": 0.8893123861566484
+   }
+  },
+  {
+   "col": "AUC Hamming",
+   "display": "0.479 [0.424, 0.514]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=neg_hamming; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.47878870673952645,
+    "n": 20,
+    "q1": 0.42371357012750455,
+    "q3": 0.5135063752276867
+   }
+  },
+  {
+   "col": "AUC Norm only",
+   "display": "0.642 [0.593, 0.694]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=norm_only; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.641905737704918,
+    "n": 20,
+    "q1": 0.5934426229508196,
+    "q3": 0.6935963114754098
+   }
+  },
+  {
+   "col": "τ (Youden) median [IQR] (range; distinct τ)",
+   "display": "0.0211 [0.0196, 0.0227] (0.0167–0.0270; 14)",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193; column tau (distinct = distinct (a, b)); 20 seeds",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "distinct": 14,
+    "max": 0.02702702702702703,
+    "median": 0.02105496453900709,
+    "min": 0.016666666666666666,
+    "q1": 0.0196078431372549,
+    "q3": 0.022727272727272728
+   }
+  },
+  {
+   "col": "Test TPR",
+   "display": "0.77 [0.74, 0.82]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193; column test_TPR; median [Q1, Q3] over 20 seeds",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.7666666666666666,
+    "q1": 0.7444444444444445,
+    "q3": 0.8222222222222222
+   }
+  },
+  {
+   "col": "Test FPR",
+   "display": "0.07 [0.07, 0.08]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193; column test_FPR; median [Q1, Q3] over 20 seeds",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.07397540983606557,
+    "q1": 0.07182377049180327,
+    "q3": 0.0783811475409836
+   }
+  },
+  {
+   "col": "c_i ≥ 1: TPR / FPR",
+   "display": "0.82 / 0.08",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L4096'].c_ge1_TPR.median / .c_ge1_FPR.median (test split, 20 seeds)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2",
+   "value": {
+    "FPR": 0.07868852459016393,
+    "TPR": 0.8222222222222222
+   }
+  },
+  {
+   "col": "AUC_c",
+   "display": "0.875 [0.856, 0.895]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L4096'].AUC_c (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9452868852459017,
+    "median": 0.8753574681238616,
+    "min": 0.8437477231329691,
+    "n": 20,
+    "q1": 0.8564628870673953,
+    "q3": 0.8951024590163934
+   }
+  },
+  {
+   "col": "c_ge1_TPR",
+   "display": "0.822 [0.778, 0.867]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L4096'].c_ge1_TPR (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9555555555555556,
+    "median": 0.8222222222222222,
+    "min": 0.7555555555555555,
+    "n": 20,
+    "q1": 0.7777777777777778,
+    "q3": 0.8666666666666667
+   }
+  },
+  {
+   "col": "c_ge1_FPR",
+   "display": "0.079 [0.073, 0.085]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L4096'].c_ge1_FPR (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.10901639344262296,
+    "median": 0.07868852459016393,
+    "min": 0.05368852459016393,
+    "n": 20,
+    "q1": 0.07325819672131148,
+    "q3": 0.08504098360655737
+   }
+  },
+  {
+   "col": "c_ge2_TPR",
+   "display": "0.233 [0.178, 0.267]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L4096'].c_ge2_TPR (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.4,
+    "median": 0.23333333333333334,
+    "min": 0.13333333333333333,
+    "n": 20,
+    "q1": 0.17777777777777778,
+    "q3": 0.26666666666666666
+   }
+  },
+  {
+   "col": "c_ge2_FPR",
+   "display": "0.010 [0.007, 0.014]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L4096'].c_ge2_FPR (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.02418032786885246,
+    "median": 0.010040983606557377,
+    "min": 0.0036885245901639345,
+    "n": 20,
+    "q1": 0.007274590163934427,
+    "q3": 0.01444672131147541
+   }
+  },
+  {
+   "col": "c_cal_Youden_TPR",
+   "display": "0.822 [0.778, 0.867]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L4096'].c_cal_Youden_TPR (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9555555555555556,
+    "median": 0.8222222222222222,
+    "min": 0.7555555555555555,
+    "n": 20,
+    "q1": 0.7777777777777778,
+    "q3": 0.8666666666666667
+   }
+  },
+  {
+   "col": "c_cal_Youden_FPR",
+   "display": "0.079 [0.073, 0.085]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L4096'].c_cal_Youden_FPR (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.10901639344262296,
+    "median": 0.07868852459016393,
+    "min": 0.05368852459016393,
+    "n": 20,
+    "q1": 0.07325819672131148,
+    "q3": 0.08504098360655737
+   }
+  },
+  {
+   "col": "disagreement I(Z_i >= 0) vs I(c_i >= 1), pooled %",
+   "display": "0.84%",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L4096'].dis_Youden_t1032193_c1",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "n_Z1_c0": 0,
+    "n_disagree": 426,
+    "n_pairs": 50600,
+    "pct": 0.841897233201581,
+    "pct_neg": 0.6188524590163934,
+    "pct_pos": 6.888888888888889
+   }
+  },
+  {
+   "col": "calibrated k* counts (Youden)",
+   "display": "{\"1\": 20}",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L4096'].c_cal_Youden_k_counts",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "1": 20
+   }
+  },
+  {
+   "col": "BFV mismatches / evaluations",
+   "display": "0 / 22,770",
+   "key": "configs[tier=EAS, L=4096, both t].exactness[*].pairs and mismatch_Z + mismatch_bit_vs_Z + mismatch_bit_vs_fraction (summed over τ)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T2",
+   "value": [
+    0,
+    22770
+   ]
+  },
+  {
+   "col": "AUC Jaccard",
+   "display": "0.857 [0.836, 0.867]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=jaccard; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.8570036429872496,
+    "n": 20,
+    "q1": 0.8361748633879781,
+    "q3": 0.866969489981785
+   }
+  },
+  {
+   "col": "AUC Hamming",
+   "display": "0.470 [0.431, 0.522]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=neg_hamming; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.4703028233151184,
+    "n": 20,
+    "q1": 0.43077755009107466,
+    "q3": 0.5221857923497267
+   }
+  },
+  {
+   "col": "AUC Norm only",
+   "display": "0.607 [0.531, 0.653]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=norm_only; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.6066598360655737,
+    "n": 20,
+    "q1": 0.5309426229508197,
+    "q3": 0.6530225409836066
+   }
+  },
+  {
+   "col": "τ (Youden) median [IQR] (range; distinct τ)",
+   "display": "0.0115 [0.0099, 0.0122] (0.0091–0.0152; 15)",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193; column tau (distinct = distinct (a, b)); 20 seeds",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "distinct": 15,
+    "max": 0.015151515151515152,
+    "median": 0.011494252873563218,
+    "min": 0.00909090909090909,
+    "q1": 0.009876722966414288,
+    "q3": 0.012195121951219513
+   }
+  },
+  {
+   "col": "Test TPR",
+   "display": "0.80 [0.72, 0.83]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193; column test_TPR; median [Q1, Q3] over 20 seeds",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.8,
+    "q1": 0.7222222222222221,
+    "q3": 0.8277777777777778
+   }
+  },
+  {
+   "col": "Test FPR",
+   "display": "0.13 [0.12, 0.14]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193; column test_FPR; median [Q1, Q3] over 20 seeds",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.13114754098360654,
+    "q1": 0.12479508196721312,
+    "q3": 0.1394467213114754
+   }
+  },
+  {
+   "col": "c_i ≥ 1: TPR / FPR",
+   "display": "0.83 / 0.14",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L8192'].c_ge1_TPR.median / .c_ge1_FPR.median (test split, 20 seeds)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2",
+   "value": {
+    "FPR": 0.13995901639344263,
+    "TPR": 0.8333333333333333
+   }
+  },
+  {
+   "col": "AUC_c",
+   "display": "0.857 [0.835, 0.870]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L8192'].AUC_c (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9196220400728597,
+    "median": 0.8571152094717669,
+    "min": 0.8210291438979963,
+    "n": 20,
+    "q1": 0.8348212659380693,
+    "q3": 0.8695002276867032
+   }
+  },
+  {
+   "col": "c_ge1_TPR",
+   "display": "0.833 [0.800, 0.867]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L8192'].c_ge1_TPR (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9555555555555556,
+    "median": 0.8333333333333333,
+    "min": 0.7555555555555555,
+    "n": 20,
+    "q1": 0.8,
+    "q3": 0.8666666666666667
+   }
+  },
+  {
+   "col": "c_ge1_FPR",
+   "display": "0.140 [0.135, 0.151]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L8192'].c_ge1_FPR (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.1831967213114754,
+    "median": 0.13995901639344263,
+    "min": 0.12008196721311476,
+    "n": 20,
+    "q1": 0.13493852459016395,
+    "q3": 0.15102459016393444
+   }
+  },
+  {
+   "col": "c_ge2_TPR",
+   "display": "0.278 [0.239, 0.311]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L8192'].c_ge2_TPR (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.4444444444444444,
+    "median": 0.2777777777777778,
+    "min": 0.15555555555555556,
+    "n": 20,
+    "q1": 0.23888888888888887,
+    "q3": 0.3111111111111111
+   }
+  },
+  {
+   "col": "c_ge2_FPR",
+   "display": "0.026 [0.022, 0.030]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L8192'].c_ge2_FPR (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.04180327868852459,
+    "median": 0.026434426229508194,
+    "min": 0.015163934426229509,
+    "n": 20,
+    "q1": 0.02151639344262295,
+    "q3": 0.029918032786885245
+   }
+  },
+  {
+   "col": "c_cal_Youden_TPR",
+   "display": "0.833 [0.800, 0.867]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L8192'].c_cal_Youden_TPR (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9555555555555556,
+    "median": 0.8333333333333333,
+    "min": 0.7555555555555555,
+    "n": 20,
+    "q1": 0.8,
+    "q3": 0.8666666666666667
+   }
+  },
+  {
+   "col": "c_cal_Youden_FPR",
+   "display": "0.140 [0.135, 0.151]",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L8192'].c_cal_Youden_FPR (median [Q1, Q3] over seeds)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.1831967213114754,
+    "median": 0.13995901639344263,
+    "min": 0.12008196721311476,
+    "n": 20,
+    "q1": 0.13493852459016395,
+    "q3": 0.15102459016393444
+   }
+  },
+  {
+   "col": "disagreement I(Z_i >= 0) vs I(c_i >= 1), pooled %",
+   "display": "1.60%",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L8192'].dis_Youden_t1032193_c1",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "n_Z1_c0": 0,
+    "n_disagree": 809,
+    "n_pairs": 50600,
+    "pct": 1.598814229249012,
+    "pct_neg": 1.3627049180327868,
+    "pct_pos": 8.0
+   }
+  },
+  {
+   "col": "calibrated k* counts (Youden)",
+   "display": "{\"1\": 20}",
+   "key": "summary['PLA2G6_M4_m2_p100|EAS|L8192'].c_cal_Youden_k_counts",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "1": 20
+   }
+  },
+  {
+   "col": "BFV mismatches / evaluations",
+   "display": "0 / 22,770",
+   "key": "configs[tier=EAS, L=8192, both t].exactness[*].pairs and mismatch_Z + mismatch_bit_vs_Z + mismatch_bit_vs_fraction (summed over τ)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T2",
+   "value": [
+    0,
+    22770
+   ]
+  },
+  {
+   "col": "AUC Jaccard",
+   "display": "0.896 [0.886, 0.916]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=jaccard; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.8963134819619005,
+    "n": 20,
+    "q1": 0.8859235934965203,
+    "q3": 0.9157871667149855
+   }
+  },
+  {
+   "col": "AUC Hamming",
+   "display": "0.494 [0.451, 0.559]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=neg_hamming; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.49398800056168424,
+    "n": 20,
+    "q1": 0.45147238559560265,
+    "q3": 0.558518243431775
+   }
+  },
+  {
+   "col": "AUC Norm only",
+   "display": "0.631 [0.568, 0.680]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=norm_only; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.6314613697745652,
+    "n": 20,
+    "q1": 0.567706820839645,
+    "q3": 0.6797956351970049
+   }
+  },
+  {
+   "col": "τ (Youden) median [IQR] (range; distinct τ)",
+   "display": "0.0308 [0.0274, 0.0328] (0.0222–0.0556; 13)",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193; column tau (distinct = distinct (a, b)); 20 seeds",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "distinct": 13,
+    "max": 0.05555555555555555,
+    "median": 0.030776515151515152,
+    "min": 0.022222222222222223,
+    "q1": 0.027412280701754384,
+    "q3": 0.032814238042269184
+   }
+  },
+  {
+   "col": "Test TPR",
+   "display": "0.80 [0.77, 0.87]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193; column test_TPR; median [Q1, Q3] over 20 seeds",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.8,
+    "q1": 0.7722222222222223,
+    "q3": 0.8666666666666667
+   }
+  },
+  {
+   "col": "Test FPR",
+   "display": "0.03 [0.03, 0.05]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193; column test_FPR; median [Q1, Q3] over 20 seeds",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.03481842959151493,
+    "q1": 0.02916417724670152,
+    "q3": 0.04927950075394789
+   }
+  },
+  {
+   "col": "c_i ≥ 1: TPR / FPR",
+   "display": "0.82 / 0.05",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L4096'].c_ge1_TPR.median / .c_ge1_FPR.median (test split, 20 seeds)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2",
+   "value": {
+    "FPR": 0.05165430387390668,
+    "TPR": 0.8222222222222222
+   }
+  },
+  {
+   "col": "AUC_c",
+   "display": "0.888 [0.880, 0.910]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L4096'].AUC_c (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9611830276878821,
+    "median": 0.8883963607236169,
+    "min": 0.8702757502027575,
+    "n": 20,
+    "q1": 0.8804764588213774,
+    "q3": 0.9095450324234058
+   }
+  },
+  {
+   "col": "c_ge1_TPR",
+   "display": "0.822 [0.800, 0.867]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L4096'].c_ge1_TPR (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9555555555555556,
+    "median": 0.8222222222222222,
+    "min": 0.7777777777777778,
+    "n": 20,
+    "q1": 0.8,
+    "q3": 0.8666666666666667
+   }
+  },
+  {
+   "col": "c_ge1_FPR",
+   "display": "0.052 [0.040, 0.056]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L4096'].c_ge1_FPR (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.07411003236245954,
+    "median": 0.05165430387390668,
+    "min": 0.032041969330104926,
+    "n": 20,
+    "q1": 0.04031488436916826,
+    "q3": 0.05595996905592328
+   }
+  },
+  {
+   "col": "c_ge2_TPR",
+   "display": "0.178 [0.156, 0.206]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L4096'].c_ge2_TPR (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.4888888888888889,
+    "median": 0.17777777777777778,
+    "min": 0.08888888888888889,
+    "n": 20,
+    "q1": 0.15555555555555556,
+    "q3": 0.20555555555555557
+   }
+  },
+  {
+   "col": "c_ge2_FPR",
+   "display": "0.008 [0.005, 0.011]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L4096'].c_ge2_FPR (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.016585760517799353,
+    "median": 0.007828523819357091,
+    "min": 0.0025101214574898786,
+    "n": 20,
+    "q1": 0.005114326461208146,
+    "q3": 0.01068948091836661
+   }
+  },
+  {
+   "col": "c_cal_Youden_TPR",
+   "display": "0.822 [0.800, 0.867]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L4096'].c_cal_Youden_TPR (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9555555555555556,
+    "median": 0.8222222222222222,
+    "min": 0.7777777777777778,
+    "n": 20,
+    "q1": 0.8,
+    "q3": 0.8666666666666667
+   }
+  },
+  {
+   "col": "c_cal_Youden_FPR",
+   "display": "0.052 [0.040, 0.056]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L4096'].c_cal_Youden_FPR (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.07411003236245954,
+    "median": 0.05165430387390668,
+    "min": 0.032041969330104926,
+    "n": 20,
+    "q1": 0.04031488436916826,
+    "q3": 0.05595996905592328
+   }
+  },
+  {
+   "col": "disagreement I(Z_i >= 0) vs I(c_i >= 1), pooled %",
+   "display": "1.12%",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L4096'].dis_Youden_t1032193_c1",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "n_Z1_c0": 0,
+    "n_disagree": 2784,
+    "n_pairs": 249060,
+    "pct": 1.117802939050831,
+    "pct_neg": 1.1057186766965947,
+    "pct_pos": 2.7777777777777777
+   }
+  },
+  {
+   "col": "calibrated k* counts (Youden)",
+   "display": "{\"1\": 20}",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L4096'].c_cal_Youden_k_counts",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "1": 20
+   }
+  },
+  {
+   "col": "BFV mismatches / evaluations",
+   "display": "0 / 124,500",
+   "key": "configs[tier=ALL, L=4096, both t].exactness[*].pairs and mismatch_Z + mismatch_bit_vs_Z + mismatch_bit_vs_fraction (summed over τ)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T2",
+   "value": [
+    0,
+    124500
+   ]
+  },
+  {
+   "col": "AUC Jaccard",
+   "display": "0.885 [0.875, 0.905]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=jaccard; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.885046365625834,
+    "n": 20,
+    "q1": 0.8751137777777778,
+    "q3": 0.9048147259140645
+   }
+  },
+  {
+   "col": "AUC Hamming",
+   "display": "0.493 [0.465, 0.545]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=neg_hamming; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.49323143777244016,
+    "n": 20,
+    "q1": 0.46490769540076504,
+    "q3": 0.5449214802953474
+   }
+  },
+  {
+   "col": "AUC Norm only",
+   "display": "0.585 [0.529, 0.626]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=norm_only; column AUC; median [Q1, Q3] over 20 seeds",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.584555612489992,
+    "n": 20,
+    "q1": 0.529165740592474,
+    "q3": 0.62642
+   }
+  },
+  {
+   "col": "τ (Youden) median [IQR] (range; distinct τ)",
+   "display": "0.0169 [0.0143, 0.0202] (0.0125–0.0323; 18)",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193; column tau (distinct = distinct (a, b)); 20 seeds",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "distinct": 18,
+    "max": 0.03225806451612903,
+    "median": 0.01694915254237288,
+    "min": 0.0125,
+    "q1": 0.014341787439613526,
+    "q3": 0.02020833333333333
+   }
+  },
+  {
+   "col": "Test TPR",
+   "display": "0.80 [0.76, 0.84]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193; column test_TPR; median [Q1, Q3] over 20 seeds",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.8,
+    "q1": 0.7555555555555555,
+    "q3": 0.8444444444444444
+   }
+  },
+  {
+   "col": "Test FPR",
+   "display": "0.06 [0.06, 0.08]",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193; column test_FPR; median [Q1, Q3] over 20 seeds",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "table": "T2",
+   "value": {
+    "median": 0.06412,
+    "q1": 0.05855516413130504,
+    "q3": 0.0817654123298639
+   }
+  },
+  {
+   "col": "c_i ≥ 1: TPR / FPR",
+   "display": "0.84 / 0.09",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L8192'].c_ge1_TPR.median / .c_ge1_FPR.median (test split, 20 seeds)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2",
+   "value": {
+    "FPR": 0.08659477982385909,
+    "TPR": 0.8444444444444444
+   }
+  },
+  {
+   "col": "AUC_c",
+   "display": "0.875 [0.866, 0.897]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L8192'].AUC_c (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9409395555555555,
+    "median": 0.8754766408682502,
+    "min": 0.8548047326750289,
+    "n": 20,
+    "q1": 0.8656452242683035,
+    "q3": 0.8965792578952051
+   }
+  },
+  {
+   "col": "c_ge1_TPR",
+   "display": "0.844 [0.822, 0.872]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L8192'].c_ge1_TPR (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9555555555555556,
+    "median": 0.8444444444444444,
+    "min": 0.8,
+    "n": 20,
+    "q1": 0.8222222222222222,
+    "q3": 0.8722222222222222
+   }
+  },
+  {
+   "col": "c_ge1_FPR",
+   "display": "0.087 [0.077, 0.097]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L8192'].c_ge1_FPR (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.11304,
+    "median": 0.08659477982385909,
+    "min": 0.06309047237790232,
+    "n": 20,
+    "q1": 0.0773618895116093,
+    "q3": 0.09675764611689351
+   }
+  },
+  {
+   "col": "c_ge2_TPR",
+   "display": "0.200 [0.178, 0.228]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L8192'].c_ge2_TPR (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.4888888888888889,
+    "median": 0.2,
+    "min": 0.08888888888888889,
+    "n": 20,
+    "q1": 0.17777777777777778,
+    "q3": 0.22777777777777777
+   }
+  },
+  {
+   "col": "c_ge2_FPR",
+   "display": "0.024 [0.016, 0.029]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L8192'].c_ge2_FPR (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.03592,
+    "median": 0.023578863090472378,
+    "min": 0.008646917534027222,
+    "n": 20,
+    "q1": 0.016453162530024018,
+    "q3": 0.02894
+   }
+  },
+  {
+   "col": "c_cal_Youden_TPR",
+   "display": "0.844 [0.822, 0.872]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L8192'].c_cal_Youden_TPR (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.9555555555555556,
+    "median": 0.8444444444444444,
+    "min": 0.8,
+    "n": 20,
+    "q1": 0.8222222222222222,
+    "q3": 0.8722222222222222
+   }
+  },
+  {
+   "col": "c_cal_Youden_FPR",
+   "display": "0.087 [0.077, 0.097]",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L8192'].c_cal_Youden_FPR (median [Q1, Q3] over seeds)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "max": 0.11304,
+    "median": 0.08659477982385909,
+    "min": 0.06309047237790232,
+    "n": 20,
+    "q1": 0.0773618895116093,
+    "q3": 0.09675764611689351
+   }
+  },
+  {
+   "col": "disagreement I(Z_i >= 0) vs I(c_i >= 1), pooled %",
+   "display": "1.86%",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L8192'].dis_Youden_t1032193_c1",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "n_Z1_c0": 0,
+    "n_disagree": 4683,
+    "n_pairs": 251700,
+    "pct": 1.8605482717520858,
+    "pct_neg": 1.8355342136854742,
+    "pct_pos": 5.333333333333333
+   }
+  },
+  {
+   "col": "calibrated k* counts (Youden)",
+   "display": "{\"1\": 20}",
+   "key": "summary['PLA2G6_M4_m2_p100|ALL|L8192'].c_cal_Youden_k_counts",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2-baseline",
+   "value": {
+    "1": 20
+   }
+  },
+  {
+   "col": "BFV mismatches / evaluations",
+   "display": "0 / 113,220",
+   "key": "configs[tier=ALL, L=8192, both t].exactness[*].pairs and mismatch_Z + mismatch_bit_vs_Z + mismatch_bit_vs_fraction (summed over τ)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T2",
+   "value": [
+    0,
+    113220
+   ]
+  },
+  {
+   "col": "BFV mismatches / evaluations",
+   "display": "0 / 292,440",
+   "key": "sum over configs; equals raw_files.pairs.data_rows",
+   "row": "total",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T2",
+   "value": [
+    0,
+    292440
+   ]
+  },
+  {
+   "col": "Paillier mismatches",
+   "display": "0 / 264,880",
+   "key": "totals.mismatch_plain, totals.mismatch_bfv, totals.pair_tau_evaluations",
+   "row": "note",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T2",
+   "value": [
+    0,
+    0,
+    264880
+   ]
+  },
+  {
+   "col": "baseline summary",
+   "display": "AUC c_i 0.669–0.888; |ΔAUC| ≤ 0.010; disagree 0.8–1.9% (EAS, ALL), 14.5–28.0% (JPT)",
+   "key": "summary[*].AUC_c.median; |round(AUC_c.median,3) - round(AUC Jaccard median,3)|; dis_Youden_t1032193_c1.pooled_pct",
+   "row": "note",
+   "source": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+   "table": "T2",
+   "value": {
+    "AUC_c_median_min_max": [
+     0.6685185185185185,
+     0.8883963607236169
+    ],
+    "disagree_pct_EAS_ALL_min_max": [
+     0.841897233201581,
+     1.8605482717520858
+    ],
+    "disagree_pct_JPT_min_max": [
+     14.5,
+     28.0
+    ],
+    "max_abs_dAUC_median": 0.010000000000000009
+   }
+  },
+  {
+   "col": "Z_i, edge vectors |q| = |x_i| = 500",
+   "display": "8–12 bits",
+   "key": "configs[t=1032193].noise_headroom[ciphertext ~ Z_i, edge vectors |q| = |x_i| = 500].headroom_bits (successive x2 multiplications that still decrypt every slot exactly; min-max over tiers and L)",
+   "row": "t=1032193",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "BFV-headroom",
+   "value": {
+    "max": 12,
+    "min": 8,
+    "min_at": {
+     "L": 8192,
+     "ciphertext": "Z_edge_disjoint_500_500_tau_516_1547_SYNTHETIC",
+     "tier": "ALL"
+    },
+    "n": 12,
+    "per_config": [
+     {
+      "L": 4096,
+      "bits": 10,
+      "ciphertext": "Z_edge_identical_500_tau_1_1033_SYNTHETIC",
+      "tier": "JPT"
+     },
+     {
+      "L": 4096,
+      "bits": 10,
+      "ciphertext": "Z_edge_disjoint_500_500_tau_516_1547_SYNTHETIC",
+      "tier": "JPT"
+     },
+     {
+      "L": 8192,
+      "bits": 10,
+      "ciphertext": "Z_edge_identical_500_tau_1_1033_SYNTHETIC",
+      "tier": "JPT"
+     },
+     {
+      "L": 8192,
+      "bits": 10,
+      "ciphertext": "Z_edge_disjoint_500_500_tau_516_1547_SYNTHETIC",
+      "tier": "JPT"
+     },
+     {
+      "L": 4096,
+      "bits": 11,
+      "ciphertext": "Z_edge_identical_500_tau_1_1033_SYNTHETIC",
+      "tier": "EAS"
+     },
+     {
+      "L": 4096,
+      "bits": 10,
+      "ciphertext": "Z_edge_disjoint_500_500_tau_516_1547_SYNTHETIC",
+      "tier": "EAS"
+     },
+     {
+      "L": 8192,
+      "bits": 10,
+      "ciphertext": "Z_edge_identical_500_tau_1_1033_SYNTHETIC",
+      "tier": "EAS"
+     },
+     {
+      "L": 8192,
+      "bits": 11,
+      "ciphertext": "Z_edge_disjoint_500_500_tau_516_1547_SYNTHETIC",
+      "tier": "EAS"
+     },
+     {
+      "L": 4096,
+      "bits": 11,
+      "ciphertext": "Z_edge_identical_500_tau_1_1033_SYNTHETIC",
+      "tier": "ALL"
+     },
+     {
+      "L": 4096,
+      "bits": 12,
+      "ciphertext": "Z_edge_disjoint_500_500_tau_516_1547_SYNTHETIC",
+      "tier": "ALL"
+     },
+     {
+      "L": 8192,
+      "bits": 10,
+      "ciphertext": "Z_edge_identical_500_tau_1_1033_SYNTHETIC",
+      "tier": "ALL"
+     },
+     {
+      "L": 8192,
+      "bits": 8,
+      "ciphertext": "Z_edge_disjoint_500_500_tau_516_1547_SYNTHETIC",
+      "tier": "ALL"
+     }
+    ]
+   }
+  },
+  {
+   "col": "Z_i, spike-in pair (primary τ)",
+   "display": "13–16 bits",
+   "key": "configs[t=1032193].noise_headroom[ciphertext ~ Z_i, spike-in pair (primary τ)].headroom_bits (successive x2 multiplications that still decrypt every slot exactly; min-max over tiers and L)",
+   "row": "t=1032193",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "BFV-headroom",
+   "value": {
+    "max": 16,
+    "min": 13,
+    "min_at": {
+     "L": 8192,
+     "ciphertext": "Z_primary_tau_1_59_REAL_bg_SYNTHETIC_spikein_pair",
+     "tier": "ALL"
+    },
+    "n": 6,
+    "per_config": [
+     {
+      "L": 4096,
+      "bits": 14,
+      "ciphertext": "Z_primary_tau_1_124_REAL_bg_SYNTHETIC_spikein_pair",
+      "tier": "JPT"
+     },
+     {
+      "L": 8192,
+      "bits": 13,
+      "ciphertext": "Z_primary_tau_1_219_REAL_bg_SYNTHETIC_spikein_pair",
+      "tier": "JPT"
+     },
+     {
+      "L": 4096,
+      "bits": 15,
+      "ciphertext": "Z_primary_tau_1_45_REAL_bg_SYNTHETIC_spikein_pair",
+      "tier": "EAS"
+     },
+     {
+      "L": 8192,
+      "bits": 14,
+      "ciphertext": "Z_primary_tau_1_85_REAL_bg_SYNTHETIC_spikein_pair",
+      "tier": "EAS"
+     },
+     {
+      "L": 4096,
+      "bits": 16,
+      "ciphertext": "Z_primary_tau_1_33_REAL_bg_SYNTHETIC_spikein_pair",
+      "tier": "ALL"
+     },
+     {
+      "L": 8192,
+      "bits": 13,
+      "ciphertext": "Z_primary_tau_1_59_REAL_bg_SYNTHETIC_spikein_pair",
+      "tier": "ALL"
+     }
+    ]
+   }
+  },
+  {
+   "col": "fresh record vector",
+   "display": "88 bits",
+   "key": "configs[t=1032193].noise_headroom[ciphertext ~ fresh record vector].headroom_bits (successive x2 multiplications that still decrypt every slot exactly; min-max over tiers and L)",
+   "row": "t=1032193",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "BFV-headroom",
+   "value": {
+    "max": 88,
+    "min": 88,
+    "min_at": {
+     "L": 4096,
+     "ciphertext": "fresh_record_vector",
+     "tier": "ALL"
+    },
+    "n": 6,
+    "per_config": [
+     {
+      "L": 4096,
+      "bits": 88,
+      "ciphertext": "fresh_record_vector",
+      "tier": "JPT"
+     },
+     {
+      "L": 8192,
+      "bits": 88,
+      "ciphertext": "fresh_record_vector",
+      "tier": "JPT"
+     },
+     {
+      "L": 4096,
+      "bits": 88,
+      "ciphertext": "fresh_record_vector",
+      "tier": "EAS"
+     },
+     {
+      "L": 8192,
+      "bits": 88,
+      "ciphertext": "fresh_record_vector",
+      "tier": "EAS"
+     },
+     {
+      "L": 4096,
+      "bits": 88,
+      "ciphertext": "fresh_record_vector",
+      "tier": "ALL"
+     },
+     {
+      "L": 8192,
+      "bits": 88,
+      "ciphertext": "fresh_record_vector",
+      "tier": "ALL"
+     }
+    ]
+   }
+  },
+  {
+   "col": "γ, dense malicious query",
+   "display": "19–22 bits",
+   "key": "configs[t=1032193].noise_headroom[ciphertext ~ γ, dense malicious query].headroom_bits (successive x2 multiplications that still decrypt every slot exactly; min-max over tiers and L)",
+   "row": "t=1032193",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "BFV-headroom",
+   "value": {
+    "max": 22,
+    "min": 19,
+    "min_at": {
+     "L": 8192,
+     "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+     "tier": "ALL"
+    },
+    "n": 6,
+    "per_config": [
+     {
+      "L": 4096,
+      "bits": 21,
+      "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+      "tier": "JPT"
+     },
+     {
+      "L": 8192,
+      "bits": 22,
+      "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+      "tier": "JPT"
+     },
+     {
+      "L": 4096,
+      "bits": 20,
+      "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+      "tier": "EAS"
+     },
+     {
+      "L": 8192,
+      "bits": 21,
+      "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+      "tier": "EAS"
+     },
+     {
+      "L": 4096,
+      "bits": 20,
+      "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+      "tier": "ALL"
+     },
+     {
+      "L": 8192,
+      "bits": 19,
+      "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+      "tier": "ALL"
+     }
+    ]
+   }
+  },
+  {
+   "col": "γ, valid query",
+   "display": "19–22 bits",
+   "key": "configs[t=1032193].noise_headroom[ciphertext ~ γ, valid query].headroom_bits (successive x2 multiplications that still decrypt every slot exactly; min-max over tiers and L)",
+   "row": "t=1032193",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "BFV-headroom",
+   "value": {
+    "max": 22,
+    "min": 19,
+    "min_at": {
+     "L": 8192,
+     "ciphertext": "gamma_binary_check_valid_query",
+     "tier": "ALL"
+    },
+    "n": 6,
+    "per_config": [
+     {
+      "L": 4096,
+      "bits": 20,
+      "ciphertext": "gamma_binary_check_valid_query",
+      "tier": "JPT"
+     },
+     {
+      "L": 8192,
+      "bits": 22,
+      "ciphertext": "gamma_binary_check_valid_query",
+      "tier": "JPT"
+     },
+     {
+      "L": 4096,
+      "bits": 19,
+      "ciphertext": "gamma_binary_check_valid_query",
+      "tier": "EAS"
+     },
+     {
+      "L": 8192,
+      "bits": 21,
+      "ciphertext": "gamma_binary_check_valid_query",
+      "tier": "EAS"
+     },
+     {
+      "L": 4096,
+      "bits": 22,
+      "ciphertext": "gamma_binary_check_valid_query",
+      "tier": "ALL"
+     },
+     {
+      "L": 8192,
+      "bits": 19,
+      "ciphertext": "gamma_binary_check_valid_query",
+      "tier": "ALL"
+     }
+    ]
+   }
+  },
+  {
+   "col": "Z_i, edge vectors |q| = |x_i| = 500",
+   "display": "17–20 bits",
+   "key": "configs[t=65537].noise_headroom[ciphertext ~ Z_i, edge vectors |q| = |x_i| = 500].headroom_bits (successive x2 multiplications that still decrypt every slot exactly; min-max over tiers and L)",
+   "row": "t=65537",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "BFV-headroom",
+   "value": {
+    "max": 20,
+    "min": 17,
+    "min_at": {
+     "L": 8192,
+     "ciphertext": "Z_edge_disjoint_500_500_tau_32_97_SYNTHETIC",
+     "tier": "EAS"
+    },
+    "n": 12,
+    "per_config": [
+     {
+      "L": 4096,
+      "bits": 19,
+      "ciphertext": "Z_edge_identical_500_tau_1_66_SYNTHETIC",
+      "tier": "JPT"
+     },
+     {
+      "L": 4096,
+      "bits": 19,
+      "ciphertext": "Z_edge_disjoint_500_500_tau_32_97_SYNTHETIC",
+      "tier": "JPT"
+     },
+     {
+      "L": 8192,
+      "bits": 19,
+      "ciphertext": "Z_edge_identical_500_tau_1_66_SYNTHETIC",
+      "tier": "JPT"
+     },
+     {
+      "L": 8192,
+      "bits": 18,
+      "ciphertext": "Z_edge_disjoint_500_500_tau_32_97_SYNTHETIC",
+      "tier": "JPT"
+     },
+     {
+      "L": 4096,
+      "bits": 19,
+      "ciphertext": "Z_edge_identical_500_tau_1_66_SYNTHETIC",
+      "tier": "EAS"
+     },
+     {
+      "L": 4096,
+      "bits": 18,
+      "ciphertext": "Z_edge_disjoint_500_500_tau_32_97_SYNTHETIC",
+      "tier": "EAS"
+     },
+     {
+      "L": 8192,
+      "bits": 18,
+      "ciphertext": "Z_edge_identical_500_tau_1_66_SYNTHETIC",
+      "tier": "EAS"
+     },
+     {
+      "L": 8192,
+      "bits": 17,
+      "ciphertext": "Z_edge_disjoint_500_500_tau_32_97_SYNTHETIC",
+      "tier": "EAS"
+     },
+     {
+      "L": 4096,
+      "bits": 18,
+      "ciphertext": "Z_edge_identical_500_tau_1_66_SYNTHETIC",
+      "tier": "ALL"
+     },
+     {
+      "L": 4096,
+      "bits": 18,
+      "ciphertext": "Z_edge_disjoint_500_500_tau_32_97_SYNTHETIC",
+      "tier": "ALL"
+     },
+     {
+      "L": 8192,
+      "bits": 18,
+      "ciphertext": "Z_edge_identical_500_tau_1_66_SYNTHETIC",
+      "tier": "ALL"
+     },
+     {
+      "L": 8192,
+      "bits": 20,
+      "ciphertext": "Z_edge_disjoint_500_500_tau_32_97_SYNTHETIC",
+      "tier": "ALL"
+     }
+    ]
+   }
+  },
+  {
+   "col": "Z_i, spike-in pair (primary τ)",
+   "display": "17–21 bits",
+   "key": "configs[t=65537].noise_headroom[ciphertext ~ Z_i, spike-in pair (primary τ)].headroom_bits (successive x2 multiplications that still decrypt every slot exactly; min-max over tiers and L)",
+   "row": "t=65537",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "BFV-headroom",
+   "value": {
+    "max": 21,
+    "min": 17,
+    "min_at": {
+     "L": 8192,
+     "ciphertext": "Z_primary_tau_1_59_REAL_bg_SYNTHETIC_spikein_pair",
+     "tier": "ALL"
+    },
+    "n": 6,
+    "per_config": [
+     {
+      "L": 4096,
+      "bits": 17,
+      "ciphertext": "Z_primary_tau_1_64_REAL_bg_SYNTHETIC_spikein_pair",
+      "tier": "JPT"
+     },
+     {
+      "L": 8192,
+      "bits": 19,
+      "ciphertext": "Z_primary_tau_1_56_REAL_bg_SYNTHETIC_spikein_pair",
+      "tier": "JPT"
+     },
+     {
+      "L": 4096,
+      "bits": 21,
+      "ciphertext": "Z_primary_tau_1_45_REAL_bg_SYNTHETIC_spikein_pair",
+      "tier": "EAS"
+     },
+     {
+      "L": 8192,
+      "bits": 19,
+      "ciphertext": "Z_primary_tau_1_66_REAL_bg_SYNTHETIC_spikein_pair",
+      "tier": "EAS"
+     },
+     {
+      "L": 4096,
+      "bits": 19,
+      "ciphertext": "Z_primary_tau_1_33_REAL_bg_SYNTHETIC_spikein_pair",
+      "tier": "ALL"
+     },
+     {
+      "L": 8192,
+      "bits": 17,
+      "ciphertext": "Z_primary_tau_1_59_REAL_bg_SYNTHETIC_spikein_pair",
+      "tier": "ALL"
+     }
+    ]
+   }
+  },
+  {
+   "col": "fresh record vector",
+   "display": "92 bits",
+   "key": "configs[t=65537].noise_headroom[ciphertext ~ fresh record vector].headroom_bits (successive x2 multiplications that still decrypt every slot exactly; min-max over tiers and L)",
+   "row": "t=65537",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "BFV-headroom",
+   "value": {
+    "max": 92,
+    "min": 92,
+    "min_at": {
+     "L": 4096,
+     "ciphertext": "fresh_record_vector",
+     "tier": "ALL"
+    },
+    "n": 6,
+    "per_config": [
+     {
+      "L": 4096,
+      "bits": 92,
+      "ciphertext": "fresh_record_vector",
+      "tier": "JPT"
+     },
+     {
+      "L": 8192,
+      "bits": 92,
+      "ciphertext": "fresh_record_vector",
+      "tier": "JPT"
+     },
+     {
+      "L": 4096,
+      "bits": 92,
+      "ciphertext": "fresh_record_vector",
+      "tier": "EAS"
+     },
+     {
+      "L": 8192,
+      "bits": 92,
+      "ciphertext": "fresh_record_vector",
+      "tier": "EAS"
+     },
+     {
+      "L": 4096,
+      "bits": 92,
+      "ciphertext": "fresh_record_vector",
+      "tier": "ALL"
+     },
+     {
+      "L": 8192,
+      "bits": 92,
+      "ciphertext": "fresh_record_vector",
+      "tier": "ALL"
+     }
+    ]
+   }
+  },
+  {
+   "col": "γ, dense malicious query",
+   "display": "23–26 bits",
+   "key": "configs[t=65537].noise_headroom[ciphertext ~ γ, dense malicious query].headroom_bits (successive x2 multiplications that still decrypt every slot exactly; min-max over tiers and L)",
+   "row": "t=65537",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "BFV-headroom",
+   "value": {
+    "max": 26,
+    "min": 23,
+    "min_at": {
+     "L": 8192,
+     "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+     "tier": "JPT"
+    },
+    "n": 6,
+    "per_config": [
+     {
+      "L": 4096,
+      "bits": 26,
+      "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+      "tier": "JPT"
+     },
+     {
+      "L": 8192,
+      "bits": 23,
+      "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+      "tier": "JPT"
+     },
+     {
+      "L": 4096,
+      "bits": 24,
+      "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+      "tier": "EAS"
+     },
+     {
+      "L": 8192,
+      "bits": 25,
+      "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+      "tier": "EAS"
+     },
+     {
+      "L": 4096,
+      "bits": 24,
+      "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+      "tier": "ALL"
+     },
+     {
+      "L": 8192,
+      "bits": 25,
+      "ciphertext": "gamma_binary_check_dense_random_malicious_query",
+      "tier": "ALL"
+     }
+    ]
+   }
+  },
+  {
+   "col": "γ, valid query",
+   "display": "23–26 bits",
+   "key": "configs[t=65537].noise_headroom[ciphertext ~ γ, valid query].headroom_bits (successive x2 multiplications that still decrypt every slot exactly; min-max over tiers and L)",
+   "row": "t=65537",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "BFV-headroom",
+   "value": {
+    "max": 26,
+    "min": 23,
+    "min_at": {
+     "L": 8192,
+     "ciphertext": "gamma_binary_check_valid_query",
+     "tier": "EAS"
+    },
+    "n": 6,
+    "per_config": [
+     {
+      "L": 4096,
+      "bits": 24,
+      "ciphertext": "gamma_binary_check_valid_query",
+      "tier": "JPT"
+     },
+     {
+      "L": 8192,
+      "bits": 26,
+      "ciphertext": "gamma_binary_check_valid_query",
+      "tier": "JPT"
+     },
+     {
+      "L": 4096,
+      "bits": 26,
+      "ciphertext": "gamma_binary_check_valid_query",
+      "tier": "EAS"
+     },
+     {
+      "L": 8192,
+      "bits": 23,
+      "ciphertext": "gamma_binary_check_valid_query",
+      "tier": "EAS"
+     },
+     {
+      "L": 4096,
+      "bits": 24,
+      "ciphertext": "gamma_binary_check_valid_query",
+      "tier": "ALL"
+     },
+     {
+      "L": 8192,
+      "bits": 26,
+      "ciphertext": "gamma_binary_check_valid_query",
+      "tier": "ALL"
+     }
+    ]
+   }
+  },
+  {
+   "col": "BFV L=4096",
+   "display": "37.7–37.8",
+   "key": "sum of mean_ms of keygen:keygen_pk_sk_ms+relin_key_ms+rotation_keys_12_ms+row_swap_key_ms, t=1032193 (min–max over tiers)",
+   "row": "Key generation, one-time (KH / clinician), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    37.713,
+    37.842999999999996,
+    37.826
+   ]
+  },
+  {
+   "col": "BFV L=8192",
+   "display": "37.6–37.8",
+   "key": "sum of mean_ms of keygen:keygen_pk_sk_ms+relin_key_ms+rotation_keys_12_ms+row_swap_key_ms, t=1032193 (min–max over tiers)",
+   "row": "Key generation, one-time (KH / clinician), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    37.75,
+    37.623,
+    37.636
+   ]
+  },
+  {
+   "col": "Paillier L=4096",
+   "display": "119",
+   "key": "keygen_ms.mean",
+   "row": "Key generation, one-time (KH / clinician), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": 118.7071
+  },
+  {
+   "col": "Paillier L=8192",
+   "display": "119",
+   "key": "keygen_ms.mean",
+   "row": "Key generation, one-time (KH / clinician), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": 118.7071
+  },
+  {
+   "col": "BFV L=4096",
+   "display": "4.56–4.57",
+   "key": "tier in JPT/EAS/ALL, L=4096, t=1032193, operation=query_encrypt_ms; column mean_ms (min–max over tiers)",
+   "row": "Query encryption, online (clinician), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    4.574,
+    4.563,
+    4.574
+   ]
+  },
+  {
+   "col": "BFV L=8192",
+   "display": "4.56–4.58",
+   "key": "tier in JPT/EAS/ALL, L=8192, t=1032193, operation=query_encrypt_ms; column mean_ms (min–max over tiers)",
+   "row": "Query encryption, online (clinician), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    4.578,
+    4.562,
+    4.556
+   ]
+  },
+  {
+   "col": "Paillier L=4096",
+   "display": "2.15–2.45",
+   "key": "configs[tag=<tier>_L4096].timing_ms.clin_query_encrypt_online_ms.mean (min–max over tiers)",
+   "row": "Query encryption, online (clinician), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": [
+    2.4468,
+    2.1456,
+    2.2042
+   ]
+  },
+  {
+   "col": "Paillier L=8192",
+   "display": "4.21–5.04",
+   "key": "configs[tag=<tier>_L8192].timing_ms.clin_query_encrypt_online_ms.mean (min–max over tiers)",
+   "row": "Query encryption, online (clinician), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": [
+    5.0401,
+    4.2497,
+    4.2087
+   ]
+  },
+  {
+   "col": "BFV L=4096",
+   "display": "—",
+   "key": "not applicable",
+   "row": "Query r^{n_P}, offline single-use (clinician), s",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3A",
+   "value": null
+  },
+  {
+   "col": "BFV L=8192",
+   "display": "—",
+   "key": "not applicable",
+   "row": "Query r^{n_P}, offline single-use (clinician), s",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3A",
+   "value": null
+  },
+  {
+   "col": "Paillier L=4096",
+   "display": "104.4–104.8",
+   "key": "configs[tag=<tier>_L4096].timing_ms.clin_query_encrypt_offline_rN_ms.mean (min–max over tiers) / 1000",
+   "row": "Query r^{n_P}, offline single-use (clinician), s",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": [
+    104.431375,
+    104.83452340000001,
+    104.4217542
+   ]
+  },
+  {
+   "col": "Paillier L=8192",
+   "display": "208.2–209.9",
+   "key": "configs[tag=<tier>_L8192].timing_ms.clin_query_encrypt_offline_rN_ms.mean (min–max over tiers) / 1000",
+   "row": "Query r^{n_P}, offline single-use (clinician), s",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": [
+    208.2259622,
+    209.87781719999998,
+    208.6706312
+   ]
+  },
+  {
+   "col": "BFV L=4096",
+   "display": "15.3–15.4",
+   "key": "tier in JPT/EAS/ALL, L=4096, t=1032193, operation=policy_norm_recompute_ms; column mean_ms (min–max over tiers)",
+   "row": "|q| recomputed (cloud / hospital), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    15.385,
+    15.363,
+    15.309
+   ]
+  },
+  {
+   "col": "BFV L=8192",
+   "display": "16.5–16.6",
+   "key": "tier in JPT/EAS/ALL, L=8192, t=1032193, operation=policy_norm_recompute_ms; column mean_ms (min–max over tiers)",
+   "row": "|q| recomputed (cloud / hospital), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    16.603,
+    16.517,
+    16.56
+   ]
+  },
+  {
+   "col": "Paillier L=4096",
+   "display": "31.1–31.6",
+   "key": "configs[tag=<tier>_L4096].timing_ms.rs_norm_sum_ms.mean (min–max over tiers)",
+   "row": "|q| recomputed (cloud / hospital), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": [
+    31.0681,
+    31.5906,
+    31.2729
+   ]
+  },
+  {
+   "col": "Paillier L=8192",
+   "display": "62.7–63.3",
+   "key": "configs[tag=<tier>_L8192].timing_ms.rs_norm_sum_ms.mean (min–max over tiers)",
+   "row": "|q| recomputed (cloud / hospital), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": [
+    63.307,
+    62.7308,
+    63.2399
+   ]
+  },
+  {
+   "col": "BFV L=4096",
+   "display": "77.1–77.2",
+   "key": "tier in JPT/EAS/ALL, L=4096, t=1032193, operation=policy_binary_check_k_total_ms; column mean_ms (min–max over tiers)",
+   "row": "Binary check, k = 3 (cloud), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    77.25,
+    77.137,
+    77.231
+   ]
+  },
+  {
+   "col": "BFV L=8192",
+   "display": "77.0",
+   "key": "tier in JPT/EAS/ALL, L=8192, t=1032193, operation=policy_binary_check_k_total_ms; column mean_ms (min–max over tiers)",
+   "row": "Binary check, k = 3 (cloud), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    76.974,
+    77.013,
+    76.974
+   ]
+  },
+  {
+   "col": "Paillier L=4096",
+   "display": "not available",
+   "key": "descriptive",
+   "row": "Binary check, k = 3 (cloud), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": null
+  },
+  {
+   "col": "Paillier L=8192",
+   "display": "not available",
+   "key": "descriptive",
+   "row": "Binary check, k = 3 (cloud), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": null
+  },
+  {
+   "col": "BFV L=4096",
+   "display": "2.38–2.41",
+   "key": "tier in JPT/EAS/ALL, L=4096, t=1032193, operation=policy_decrypt_norm_and_gamma_ms; column mean_ms (min–max over tiers)",
+   "row": "Policy decryption of |q|, γ (KH), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    2.405,
+    2.384,
+    2.409
+   ]
+  },
+  {
+   "col": "BFV L=8192",
+   "display": "2.38–2.39",
+   "key": "tier in JPT/EAS/ALL, L=8192, t=1032193, operation=policy_decrypt_norm_and_gamma_ms; column mean_ms (min–max over tiers)",
+   "row": "Policy decryption of |q|, γ (KH), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    2.394,
+    2.383,
+    2.386
+   ]
+  },
+  {
+   "col": "Paillier L=4096",
+   "display": "—",
+   "key": "descriptive",
+   "row": "Policy decryption of |q|, γ (KH), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": null
+  },
+  {
+   "col": "Paillier L=8192",
+   "display": "—",
+   "key": "descriptive",
+   "row": "Policy decryption of |q|, γ (KH), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": null
+  },
+  {
+   "col": "BFV L=4096",
+   "display": "22.6–22.7",
+   "key": "tier in JPT/EAS/ALL, L=4096, t=1032193, operation=server_eval_per_pair_ms; column mean_ms (min–max over tiers)",
+   "row": "Evaluation per record (cloud / hospital), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    22.737,
+    22.645,
+    22.555
+   ]
+  },
+  {
+   "col": "BFV L=8192",
+   "display": "23.8–24.0",
+   "key": "tier in JPT/EAS/ALL, L=8192, t=1032193, operation=server_eval_per_pair_ms; column mean_ms (min–max over tiers)",
+   "row": "Evaluation per record (cloud / hospital), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    24.04,
+    23.883,
+    23.843
+   ]
+  },
+  {
+   "col": "Paillier L=4096",
+   "display": "0.16–0.63",
+   "key": "configs[tag=<tier>_L4096].timing_ms.rs_online_per_pair_ms.mean (min–max over tiers)",
+   "row": "Evaluation per record (cloud / hospital), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": [
+    0.6282,
+    0.2412,
+    0.1606
+   ]
+  },
+  {
+   "col": "Paillier L=8192",
+   "display": "0.24–1.13",
+   "key": "configs[tag=<tier>_L8192].timing_ms.rs_online_per_pair_ms.mean (min–max over tiers)",
+   "row": "Evaluation per record (cloud / hospital), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": [
+    1.1274,
+    0.374,
+    0.2441
+   ]
+  },
+  {
+   "col": "BFV L=4096",
+   "display": "—",
+   "key": "not applicable",
+   "row": "Re-randomisation r^{n_P} per record, offline single-use (hospital), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3A",
+   "value": null
+  },
+  {
+   "col": "BFV L=8192",
+   "display": "—",
+   "key": "not applicable",
+   "row": "Re-randomisation r^{n_P} per record, offline single-use (hospital), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3A",
+   "value": null
+  },
+  {
+   "col": "Paillier L=4096",
+   "display": "25.5–25.6",
+   "key": "configs[tag=<tier>_L4096].timing_ms.rs_rerand_offline_rN_ms.mean (min–max over tiers)",
+   "row": "Re-randomisation r^{n_P} per record, offline single-use (hospital), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": [
+    25.5652,
+    25.56,
+    25.5329
+   ]
+  },
+  {
+   "col": "Paillier L=8192",
+   "display": "25.5–25.6",
+   "key": "configs[tag=<tier>_L8192].timing_ms.rs_rerand_offline_rN_ms.mean (min–max over tiers)",
+   "row": "Re-randomisation r^{n_P} per record, offline single-use (hospital), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": [
+    25.4773,
+    25.5862,
+    25.5161
+   ]
+  },
+  {
+   "col": "BFV L=4096",
+   "display": "0.62",
+   "key": "tier in JPT/EAS/ALL, L=4096, t=1032193, operation=decrypt_Z_test_only_ms; column mean_ms (min–max over tiers)",
+   "row": "Decryption of Z_i per record (KH / clinician), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    0.623,
+    0.62,
+    0.616
+   ]
+  },
+  {
+   "col": "BFV L=8192",
+   "display": "0.62",
+   "key": "tier in JPT/EAS/ALL, L=8192, t=1032193, operation=decrypt_Z_test_only_ms; column mean_ms (min–max over tiers)",
+   "row": "Decryption of Z_i per record (KH / clinician), ms",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3A",
+   "value": [
+    0.621,
+    0.619,
+    0.618
+   ]
+  },
+  {
+   "col": "Paillier L=4096",
+   "display": "7.25–7.31",
+   "key": "configs[tag=<tier>_L4096].timing_ms.clin_decrypt_Z_ms.mean (min–max over tiers)",
+   "row": "Decryption of Z_i per record (KH / clinician), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": [
+    7.2528,
+    7.3055,
+    7.2564
+   ]
+  },
+  {
+   "col": "Paillier L=8192",
+   "display": "7.25–7.30",
+   "key": "configs[tag=<tier>_L8192].timing_ms.clin_decrypt_Z_ms.mean (min–max over tiers)",
+   "row": "Decryption of Z_i per record (KH / clinician), ms",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": [
+    7.3013,
+    7.2532,
+    7.2923
+   ]
+  },
+  {
+   "col": "BFV L=4096",
+   "display": "256.8 KiB",
+   "key": "configs[L=4096, t=1032193].sizes.ct_query_vector_bytes (bytes / 1024)",
+   "row": "Query size (clinician →)",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3A",
+   "value": 263011
+  },
+  {
+   "col": "BFV L=8192",
+   "display": "256.8 KiB",
+   "key": "configs[L=8192, t=1032193].sizes.ct_query_vector_bytes (bytes / 1024)",
+   "row": "Query size (clinician →)",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3A",
+   "value": 263011
+  },
+  {
+   "col": "Paillier L=4096",
+   "display": "3072.0 KiB",
+   "key": "configs[tag=<tier>_L4096].sizes.query_bytes",
+   "row": "Query size (clinician →)",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": 3145728
+  },
+  {
+   "col": "Paillier L=8192",
+   "display": "6144.0 KiB",
+   "key": "configs[tag=<tier>_L8192].sizes.query_bytes",
+   "row": "Query size (clinician →)",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": 6291456
+  },
+  {
+   "col": "BFV L=4096",
+   "display": "257.0 KiB",
+   "key": "configs[L=4096, t=1032193].sizes.ct_Z_bytes (bytes / 1024)",
+   "row": "Reply per record (→ KH / → clinician)",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3A",
+   "value": 263211
+  },
+  {
+   "col": "BFV L=8192",
+   "display": "257.0 KiB",
+   "key": "configs[L=8192, t=1032193].sizes.ct_Z_bytes (bytes / 1024)",
+   "row": "Reply per record (→ KH / → clinician)",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3A",
+   "value": 263211
+  },
+  {
+   "col": "Paillier L=4096",
+   "display": "768 B",
+   "key": "configs[tag=<tier>_L4096].sizes.response_bytes_per_record",
+   "row": "Reply per record (→ KH / → clinician)",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": 768
+  },
+  {
+   "col": "Paillier L=8192",
+   "display": "768 B",
+   "key": "configs[tag=<tier>_L8192].sizes.response_bytes_per_record",
+   "row": "Reply per record (→ KH / → clinician)",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": 768
+  },
+  {
+   "col": "BFV L=4096",
+   "display": "513.7 KiB",
+   "key": "configs[L=4096, t=1032193].sizes.ct_per_patient_bytes (bytes / 1024)",
+   "row": "Stored per record (cloud / hospital)",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3A",
+   "value": 526022
+  },
+  {
+   "col": "BFV L=8192",
+   "display": "513.7 KiB",
+   "key": "configs[L=8192, t=1032193].sizes.ct_per_patient_bytes (bytes / 1024)",
+   "row": "Stored per record (cloud / hospital)",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3A",
+   "value": 526022
+  },
+  {
+   "col": "Paillier L=4096",
+   "display": "plaintext x_i",
+   "key": "descriptive",
+   "row": "Stored per record (cloud / hospital)",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": null
+  },
+  {
+   "col": "Paillier L=8192",
+   "display": "plaintext x_i",
+   "key": "descriptive",
+   "row": "Stored per record (cloud / hospital)",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3A",
+   "value": null
+  },
+  {
+   "col": "N",
+   "display": "104",
+   "key": "configs[JPT_L4096].online_per_query_from_medians.N_tier_rows.N",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3B",
+   "value": 104
+  },
+  {
+   "col": "BFV online",
+   "display": "2.46",
+   "key": "timing CSV, tier=JPT, L=4096, t=1032193: mean_ms of query_encrypt + policy_norm_recompute + policy_binary_check_k_total + policy_decrypt_norm_and_gamma + N x server_eval_per_pair (s)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3B",
+   "value": 2.4642619999999997
+  },
+  {
+   "col": "BFV + decryption",
+   "display": "2.53",
+   "key": "timing CSV, tier=JPT, L=4096, t=1032193: mean_ms of query_encrypt + policy_norm_recompute + policy_binary_check_k_total + policy_decrypt_norm_and_gamma + N x server_eval_per_pair + N x decrypt_Z_test_only (s)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3B",
+   "value": 2.5290539999999995
+  },
+  {
+   "col": "Paillier online",
+   "display": "0.099",
+   "key": "configs[JPT_L4096].timing_ms means: clin_query_encrypt_online + rs_norm_sum + rs_gcd_check + rs_norm_invert + rs_norm_pow_a_primary + N x rs_online_per_pair (s)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 0.0989496
+  },
+  {
+   "col": "Paillier + decryption",
+   "display": "0.85",
+   "key": "configs[JPT_L4096].timing_ms means: clin_query_encrypt_online + rs_norm_sum + rs_gcd_check + rs_norm_invert + rs_norm_pow_a_primary + N x rs_online_per_pair + N x clin_decrypt_Z (s)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 0.8532408
+  },
+  {
+   "col": "Paillier r^{n_P} single-use",
+   "display": "107.1",
+   "key": "configs[JPT_L4096].timing_ms means: clin_query_encrypt_offline_rN + N x rs_rerand_offline_rN (s)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 107.09015579999999
+  },
+  {
+   "col": "Paillier total, no precomputation",
+   "display": "107.9",
+   "key": "online + decryption + r^{n_P} single-use (s)",
+   "row": "JPT, L=4096",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 107.94339660000001
+  },
+  {
+   "col": "N",
+   "display": "104",
+   "key": "configs[JPT_L8192].online_per_query_from_medians.N_tier_rows.N",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3B",
+   "value": 104
+  },
+  {
+   "col": "BFV online",
+   "display": "2.60",
+   "key": "timing CSV, tier=JPT, L=8192, t=1032193: mean_ms of query_encrypt + policy_norm_recompute + policy_binary_check_k_total + policy_decrypt_norm_and_gamma + N x server_eval_per_pair (s)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3B",
+   "value": 2.6007089999999997
+  },
+  {
+   "col": "BFV + decryption",
+   "display": "2.67",
+   "key": "timing CSV, tier=JPT, L=8192, t=1032193: mean_ms of query_encrypt + policy_norm_recompute + policy_binary_check_k_total + policy_decrypt_norm_and_gamma + N x server_eval_per_pair + N x decrypt_Z_test_only (s)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3B",
+   "value": 2.6652929999999997
+  },
+  {
+   "col": "Paillier online",
+   "display": "0.186",
+   "key": "configs[JPT_L8192].timing_ms means: clin_query_encrypt_online + rs_norm_sum + rs_gcd_check + rs_norm_invert + rs_norm_pow_a_primary + N x rs_online_per_pair (s)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 0.1856986
+  },
+  {
+   "col": "Paillier + decryption",
+   "display": "0.95",
+   "key": "configs[JPT_L8192].timing_ms means: clin_query_encrypt_online + rs_norm_sum + rs_gcd_check + rs_norm_invert + rs_norm_pow_a_primary + N x rs_online_per_pair + N x clin_decrypt_Z (s)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 0.9450337999999999
+  },
+  {
+   "col": "Paillier r^{n_P} single-use",
+   "display": "210.9",
+   "key": "configs[JPT_L8192].timing_ms means: clin_query_encrypt_offline_rN + N x rs_rerand_offline_rN (s)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 210.87560140000002
+  },
+  {
+   "col": "Paillier total, no precomputation",
+   "display": "211.8",
+   "key": "online + decryption + r^{n_P} single-use (s)",
+   "row": "JPT, L=8192",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 211.82063520000003
+  },
+  {
+   "col": "N",
+   "display": "504",
+   "key": "configs[EAS_L4096].online_per_query_from_medians.N_tier_rows.N",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3B",
+   "value": 504
+  },
+  {
+   "col": "BFV online",
+   "display": "11.51",
+   "key": "timing CSV, tier=EAS, L=4096, t=1032193: mean_ms of query_encrypt + policy_norm_recompute + policy_binary_check_k_total + policy_decrypt_norm_and_gamma + N x server_eval_per_pair (s)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3B",
+   "value": 11.512527
+  },
+  {
+   "col": "BFV + decryption",
+   "display": "11.83",
+   "key": "timing CSV, tier=EAS, L=4096, t=1032193: mean_ms of query_encrypt + policy_norm_recompute + policy_binary_check_k_total + policy_decrypt_norm_and_gamma + N x server_eval_per_pair + N x decrypt_Z_test_only (s)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3B",
+   "value": 11.825007
+  },
+  {
+   "col": "Paillier online",
+   "display": "0.155",
+   "key": "configs[EAS_L4096].timing_ms means: clin_query_encrypt_online + rs_norm_sum + rs_gcd_check + rs_norm_invert + rs_norm_pow_a_primary + N x rs_online_per_pair (s)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 0.1554019
+  },
+  {
+   "col": "Paillier + decryption",
+   "display": "3.84",
+   "key": "configs[EAS_L4096].timing_ms means: clin_query_encrypt_online + rs_norm_sum + rs_gcd_check + rs_norm_invert + rs_norm_pow_a_primary + N x rs_online_per_pair + N x clin_decrypt_Z (s)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 3.8373739000000002
+  },
+  {
+   "col": "Paillier r^{n_P} single-use",
+   "display": "117.7",
+   "key": "configs[EAS_L4096].timing_ms means: clin_query_encrypt_offline_rN + N x rs_rerand_offline_rN (s)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 117.7167634
+  },
+  {
+   "col": "Paillier total, no precomputation",
+   "display": "121.6",
+   "key": "online + decryption + r^{n_P} single-use (s)",
+   "row": "EAS, L=4096",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 121.55413730000001
+  },
+  {
+   "col": "N",
+   "display": "504",
+   "key": "configs[EAS_L8192].online_per_query_from_medians.N_tier_rows.N",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3B",
+   "value": 504
+  },
+  {
+   "col": "BFV online",
+   "display": "12.14",
+   "key": "timing CSV, tier=EAS, L=8192, t=1032193: mean_ms of query_encrypt + policy_norm_recompute + policy_binary_check_k_total + policy_decrypt_norm_and_gamma + N x server_eval_per_pair (s)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3B",
+   "value": 12.137507
+  },
+  {
+   "col": "BFV + decryption",
+   "display": "12.45",
+   "key": "timing CSV, tier=EAS, L=8192, t=1032193: mean_ms of query_encrypt + policy_norm_recompute + policy_binary_check_k_total + policy_decrypt_norm_and_gamma + N x server_eval_per_pair + N x decrypt_Z_test_only (s)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3B",
+   "value": 12.449483
+  },
+  {
+   "col": "Paillier online",
+   "display": "0.256",
+   "key": "configs[EAS_L8192].timing_ms means: clin_query_encrypt_online + rs_norm_sum + rs_gcd_check + rs_norm_invert + rs_norm_pow_a_primary + N x rs_online_per_pair (s)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 0.2555778
+  },
+  {
+   "col": "Paillier + decryption",
+   "display": "3.91",
+   "key": "configs[EAS_L8192].timing_ms means: clin_query_encrypt_online + rs_norm_sum + rs_gcd_check + rs_norm_invert + rs_norm_pow_a_primary + N x rs_online_per_pair + N x clin_decrypt_Z (s)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 3.9111906
+  },
+  {
+   "col": "Paillier r^{n_P} single-use",
+   "display": "222.8",
+   "key": "configs[EAS_L8192].timing_ms means: clin_query_encrypt_offline_rN + N x rs_rerand_offline_rN (s)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 222.773262
+  },
+  {
+   "col": "Paillier total, no precomputation",
+   "display": "226.7",
+   "key": "online + decryption + r^{n_P} single-use (s)",
+   "row": "EAS, L=8192",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 226.6844526
+  },
+  {
+   "col": "N",
+   "display": "2,478",
+   "key": "configs[ALL_L4096].online_per_query_from_medians.N_tier_rows.N",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3B",
+   "value": 2478
+  },
+  {
+   "col": "BFV online",
+   "display": "55.99",
+   "key": "timing CSV, tier=ALL, L=4096, t=1032193: mean_ms of query_encrypt + policy_norm_recompute + policy_binary_check_k_total + policy_decrypt_norm_and_gamma + N x server_eval_per_pair (s)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3B",
+   "value": 55.990813
+  },
+  {
+   "col": "BFV + decryption",
+   "display": "57.52",
+   "key": "timing CSV, tier=ALL, L=4096, t=1032193: mean_ms of query_encrypt + policy_norm_recompute + policy_binary_check_k_total + policy_decrypt_norm_and_gamma + N x server_eval_per_pair + N x decrypt_Z_test_only (s)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3B",
+   "value": 57.517261
+  },
+  {
+   "col": "Paillier online",
+   "display": "0.432",
+   "key": "configs[ALL_L4096].timing_ms means: clin_query_encrypt_online + rs_norm_sum + rs_gcd_check + rs_norm_invert + rs_norm_pow_a_primary + N x rs_online_per_pair (s)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 0.43154519999999996
+  },
+  {
+   "col": "Paillier + decryption",
+   "display": "18.41",
+   "key": "configs[ALL_L4096].timing_ms means: clin_query_encrypt_online + rs_norm_sum + rs_gcd_check + rs_norm_invert + rs_norm_pow_a_primary + N x rs_online_per_pair + N x clin_decrypt_Z (s)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 18.4129044
+  },
+  {
+   "col": "Paillier r^{n_P} single-use",
+   "display": "167.7",
+   "key": "configs[ALL_L4096].timing_ms means: clin_query_encrypt_offline_rN + N x rs_rerand_offline_rN (s)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 167.6922804
+  },
+  {
+   "col": "Paillier total, no precomputation",
+   "display": "186.1",
+   "key": "online + decryption + r^{n_P} single-use (s)",
+   "row": "ALL, L=4096",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 186.1051848
+  },
+  {
+   "col": "N",
+   "display": "2,503",
+   "key": "configs[ALL_L8192].online_per_query_from_medians.N_tier_rows.N",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3B",
+   "value": 2503
+  },
+  {
+   "col": "BFV online",
+   "display": "59.78",
+   "key": "timing CSV, tier=ALL, L=8192, t=1032193: mean_ms of query_encrypt + policy_norm_recompute + policy_binary_check_k_total + policy_decrypt_norm_and_gamma + N x server_eval_per_pair (s)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3B",
+   "value": 59.77950500000001
+  },
+  {
+   "col": "BFV + decryption",
+   "display": "61.33",
+   "key": "timing CSV, tier=ALL, L=8192, t=1032193: mean_ms of query_encrypt + policy_norm_recompute + policy_binary_check_k_total + policy_decrypt_norm_and_gamma + N x server_eval_per_pair + N x decrypt_Z_test_only (s)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "table": "T3B",
+   "value": 61.326359000000004
+  },
+  {
+   "col": "Paillier online",
+   "display": "0.679",
+   "key": "configs[ALL_L8192].timing_ms means: clin_query_encrypt_online + rs_norm_sum + rs_gcd_check + rs_norm_invert + rs_norm_pow_a_primary + N x rs_online_per_pair (s)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 0.6785314000000001
+  },
+  {
+   "col": "Paillier + decryption",
+   "display": "18.93",
+   "key": "configs[ALL_L8192].timing_ms means: clin_query_encrypt_online + rs_norm_sum + rs_gcd_check + rs_norm_invert + rs_norm_pow_a_primary + N x rs_online_per_pair + N x clin_decrypt_Z (s)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 18.9311583
+  },
+  {
+   "col": "Paillier r^{n_P} single-use",
+   "display": "272.5",
+   "key": "configs[ALL_L8192].timing_ms means: clin_query_encrypt_offline_rN + N x rs_rerand_offline_rN (s)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 272.53742950000003
+  },
+  {
+   "col": "Paillier total, no precomputation",
+   "display": "291.5",
+   "key": "online + decryption + r^{n_P} single-use (s)",
+   "row": "ALL, L=8192",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3B",
+   "value": 291.46858779999997
+  },
+  {
+   "col": "machine conditions",
+   "display": "BFV and Paillier were timed in separate runs (2026-12-07, 2058 s and 2026-12-07, 12274 s) on the same CPU (Intel(R) Core(TM) i5-9400 CPU @ 2.90GHz) of a shared desktop, 1 thread each, CPU governor powersave / powersave; swap in use at start 1.36 / 1.36 GiB of 8 GiB, MemAvailable 19.6–19.7 / 19.9–20 GiB, 1-min load average 0.81–2.38 / 1.44–1.87 (BFV / Paillier). Neither run showed memory pressure, swap activity, major page faults or CPU scheduling starvation: MemAvailable at least 8 GiB, swap in use changed by at most 0.05 GiB during each run (idle swap pages only), no major page faults, process CPU time / wall 99.92 / 99.92 % (at least 99.8 / 99.89 % in every configuration); the 1-min load average includes the benchmark itself and background desktop activity.",
+   "key": "BFV JSON: environment, configs[*].resources.start/end.meminfo, process_end.meminfo; Paillier JSON (experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json): environment.machine_at_start, configs[*].resources.start/end, process_end.machine",
+   "row": "note",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T3",
+   "value": {
+    "bfv": {
+     "MemAvailable_GiB_min_max": [
+      19.6,
+      19.7
+     ],
+     "cpu": "Intel(R) Core(TM) i5-9400 CPU @ 2.90GHz",
+     "cpu_over_wall_pct": 99.92,
+     "cpu_over_wall_pct_min_config": 99.8,
+     "date": "2026-12-07",
+     "governor": "powersave",
+     "host": "dcb691bc7265",
+     "loadavg1_min_max": [
+      0.81,
+      2.38
+     ],
+     "not_idle_reasons": [],
+     "ru_majflt": 0,
+     "swap_free_GiB_min_max_all_samples": [
+      6.641,
+      6.641
+     ],
+     "swap_free_GiB_min_start_end": 6.64,
+     "swap_free_change_GiB_all_samples": 0.0,
+     "swap_total_GiB": 8.0,
+     "swap_total_kib_min": 8388604,
+     "swap_used_GiB_start_end": [
+      1.36,
+      1.36
+     ],
+     "threads": "1",
+     "wall_s": 2058.2
+    },
+    "paillier": {
+     "MemAvailable_GiB_min_max": [
+      19.9,
+      20.0
+     ],
+     "cpu": "Intel(R) Core(TM) i5-9400 CPU @ 2.90GHz",
+     "cpu_over_wall_pct": 99.92,
+     "cpu_over_wall_pct_min_config": 99.89,
+     "date": "2026-12-07",
+     "governor": "powersave",
+     "host": "dcb691bc7265",
+     "loadavg1_min_max": [
+      1.44,
+      1.87
+     ],
+     "not_idle_reasons": [],
+     "ru_majflt": 0,
+     "started": "2026-12-07T01:46:43+09:00",
+     "swap_free_GiB_min_max_all_samples": [
+      6.641,
+      6.642
+     ],
+     "swap_free_GiB_min_start_end": 6.64,
+     "swap_free_change_GiB_all_samples": 0.0002,
+     "swap_total_GiB": 8.0,
+     "swap_total_kib_min": 8388604,
+     "swap_used_GiB_start_end": [
+      1.36,
+      1.36
+     ],
+     "threads": "1",
+     "wall_s": 12273.6
+    }
+   }
+  },
+  {
+   "col": "Paillier hospital per-query small steps",
+   "display": "0.10 ms",
+   "key": "configs[*].timing_ms means: rs_gcd_check + rs_norm_invert + rs_norm_pow_a_primary (min–max over configs)",
+   "row": "note",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "table": "T3",
+   "value": [
+    0.1005,
+    0.1019
+   ]
+  },
+  {
+   "col": "refused",
+   "display": "36 / 36",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=non_binary_value_2].refused (all 12 configs)",
+   "row": "one q_j = 2",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    36,
+    36
+   ]
+  },
+  {
+   "col": "reason",
+   "display": "36 / 36",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=non_binary_value_2]: expected_reason in reasons",
+   "row": "one q_j = 2",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    36,
+    36
+   ]
+  },
+  {
+   "col": "refused",
+   "display": "36 / 36",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=negative_value_minus1].refused (all 12 configs)",
+   "row": "one q_j = −1",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    36,
+    36
+   ]
+  },
+  {
+   "col": "reason",
+   "display": "36 / 36",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=negative_value_minus1]: expected_reason in reasons",
+   "row": "one q_j = −1",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    36,
+    36
+   ]
+  },
+  {
+   "col": "refused",
+   "display": "36 / 36",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=dense_random_Zt].refused (all 12 configs)",
+   "row": "dense random q in Z_t",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    36,
+    36
+   ]
+  },
+  {
+   "col": "reason",
+   "display": "36 / 36",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=dense_random_Zt]: expected_reason in reasons",
+   "row": "dense random q in Z_t",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    36,
+    36
+   ]
+  },
+  {
+   "col": "refused",
+   "display": "36 / 36",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=ones_in_UNUSED_reserved_slots].refused (all 12 configs)",
+   "row": "1s in unused reserved slots",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    36,
+    36
+   ]
+  },
+  {
+   "col": "reason",
+   "display": "36 / 36",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=ones_in_UNUSED_reserved_slots]: expected_reason in reasons",
+   "row": "1s in unused reserved slots",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    36,
+    36
+   ]
+  },
+  {
+   "col": "refused",
+   "display": "18 / 18",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=ones_in_slots_ge_L].refused (all 12 configs)",
+   "row": "1s in slots j ≥ L (L = 4096)",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    18,
+    18
+   ]
+  },
+  {
+   "col": "reason",
+   "display": "18 / 18",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=ones_in_slots_ge_L]: expected_reason in reasons",
+   "row": "1s in slots j ≥ L (L = 4096)",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    18,
+    18
+   ]
+  },
+  {
+   "col": "refused",
+   "display": "36 / 36",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=binary_empty_q_norm_0].refused (all 12 configs)",
+   "row": "binary, |q| = 0",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    36,
+    36
+   ]
+  },
+  {
+   "col": "reason",
+   "display": "36 / 36",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=binary_empty_q_norm_0]: expected_reason in reasons",
+   "row": "binary, |q| = 0",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    36,
+    36
+   ]
+  },
+  {
+   "col": "refused",
+   "display": "36 / 36",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=binary_overweight_q_norm_501].refused (all 12 configs)",
+   "row": "binary, |q| = 501",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    36,
+    36
+   ]
+  },
+  {
+   "col": "reason",
+   "display": "36 / 36",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=binary_overweight_q_norm_501]: expected_reason in reasons",
+   "row": "binary, |q| = 501",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    36,
+    36
+   ]
+  },
+  {
+   "col": "refused",
+   "display": "0 / 12",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=valid_control_with_signature_columns].refused (all 12 configs)",
+   "row": "valid control (binary, |q| = 64)",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    0,
+    12
+   ]
+  },
+  {
+   "col": "reason",
+   "display": "12 / 12",
+   "key": "configs[*].malicious_query_tests_SYNTHETIC[kind=valid_control_with_signature_columns]: expected_reason in reasons",
+   "row": "valid control (binary, |q| = 64)",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    12,
+    12
+   ]
+  },
+  {
+   "col": "rejected",
+   "display": "17 / 17",
+   "key": "selftests[*].rejected",
+   "row": "selftests",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4A",
+   "value": [
+    17,
+    17
+   ]
+  },
+  {
+   "col": "count",
+   "display": "26",
+   "key": "guard2_table[t=1032193, expected startswith 'pass']",
+   "row": "locked t=1032193",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4B",
+   "value": 26
+  },
+  {
+   "col": "accepted",
+   "display": "26 accepted",
+   "key": "guard2_table[*].ok",
+   "row": "locked t=1032193",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4B",
+   "value": 26
+  },
+  {
+   "col": "count",
+   "display": "7",
+   "key": "guard2_table[t=65537, expected startswith 'pass']",
+   "row": "locked t=65537",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4B",
+   "value": 7
+  },
+  {
+   "col": "accepted",
+   "display": "7 accepted",
+   "key": "guard2_table[*].ok",
+   "row": "locked t=65537",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4B",
+   "value": 7
+  },
+  {
+   "col": "list",
+   "display": "0/1 (t = 65537); 1/67 (t = 65537); 2/4 (t = 65537); 3/2 (t = 65537); 33/100 (t = 65537); 33/98 (t = 65537); 0/1 (t = 1032193); 1/1034 (t = 1032193); 2/4 (t = 1032193); 3/2 (t = 1032193); 517/1549 (t = 1032193)",
+   "key": "guard2_table[expected startswith 'REJECT'].tau, .t (listed in the notes)",
+   "row": "negative",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4B",
+   "value": [
+    [
+     "517/1549",
+     1032193
+    ],
+    [
+     "1/1034",
+     1032193
+    ],
+    [
+     "2/4",
+     1032193
+    ],
+    [
+     "3/2",
+     1032193
+    ],
+    [
+     "0/1",
+     1032193
+    ],
+    [
+     "33/100",
+     65537
+    ],
+    [
+     "1/67",
+     65537
+    ],
+    [
+     "33/98",
+     65537
+    ],
+    [
+     "2/4",
+     65537
+    ],
+    [
+     "3/2",
+     65537
+    ],
+    [
+     "0/1",
+     65537
+    ]
+   ]
+  },
+  {
+   "col": "count",
+   "display": "11",
+   "key": "guard2_table[expected startswith 'REJECT']",
+   "row": "negative",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4B",
+   "value": 11
+  },
+  {
+   "col": "rejected",
+   "display": "11 rejected",
+   "key": "guard2_table[*].ok == false",
+   "row": "negative",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4B",
+   "value": 11
+  },
+  {
+   "col": "reps",
+   "display": "960",
+   "key": "configs[*].edge_vectors_SYNTHETIC.boundary[*].reps (sum)",
+   "row": "edge",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4B",
+   "value": 960
+  },
+  {
+   "col": "exact",
+   "display": "Z_i exact 960, bit exact 960",
+   "key": "…boundary[*].Z_match, bit_match (sum)",
+   "row": "edge",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4B",
+   "value": [
+    960,
+    960
+   ]
+  },
+  {
+   "col": "TPR default",
+   "display": "0.69",
+   "key": "configs[JPT_L4096, t=1032193].exactness['1/124'].bfv TP/(TP+FN)",
+   "row": "JPT, L=4096, τ=1/124",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4C",
+   "value": 0.6888888888888889
+  },
+  {
+   "col": "refused",
+   "display": "10 / 10",
+   "key": "configs[JPT_L4096, t=1032193].policy_queries[*].accepted_by_tau['1/124'] == false",
+   "row": "JPT, L=4096, τ=1/124",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": [
+    10,
+    10
+   ]
+  },
+  {
+   "col": "released TPR",
+   "display": "0.00",
+   "key": "configs[JPT_L4096, t=1032193].exactness['1/124'].released_refusal_as_no_match.TP / positives",
+   "row": "JPT, L=4096, τ=1/124",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": 0.0
+  },
+  {
+   "col": "TPR default",
+   "display": "0.69",
+   "key": "configs[JPT_L4096, t=1032193].exactness['1/125'].bfv TP/(TP+FN)",
+   "row": "JPT, L=4096, τ=1/125",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4C",
+   "value": 0.6888888888888889
+  },
+  {
+   "col": "refused",
+   "display": "10 / 10",
+   "key": "configs[JPT_L4096, t=1032193].policy_queries[*].accepted_by_tau['1/125'] == false",
+   "row": "JPT, L=4096, τ=1/125",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": [
+    10,
+    10
+   ]
+  },
+  {
+   "col": "released TPR",
+   "display": "0.00",
+   "key": "configs[JPT_L4096, t=1032193].exactness['1/125'].released_refusal_as_no_match.TP / positives",
+   "row": "JPT, L=4096, τ=1/125",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": 0.0
+  },
+  {
+   "col": "TPR default",
+   "display": "0.84",
+   "key": "configs[JPT_L8192, t=1032193].exactness['1/219'].bfv TP/(TP+FN)",
+   "row": "JPT, L=8192, τ=1/219",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4C",
+   "value": 0.8444444444444444
+  },
+  {
+   "col": "refused",
+   "display": "10 / 10",
+   "key": "configs[JPT_L8192, t=1032193].policy_queries[*].accepted_by_tau['1/219'] == false",
+   "row": "JPT, L=8192, τ=1/219",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": [
+    10,
+    10
+   ]
+  },
+  {
+   "col": "released TPR",
+   "display": "0.00",
+   "key": "configs[JPT_L8192, t=1032193].exactness['1/219'].released_refusal_as_no_match.TP / positives",
+   "row": "JPT, L=8192, τ=1/219",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": 0.0
+  },
+  {
+   "col": "TPR default",
+   "display": "0.82",
+   "key": "configs[JPT_L8192, t=1032193].exactness['1/143'].bfv TP/(TP+FN)",
+   "row": "JPT, L=8192, τ=1/143",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4C",
+   "value": 0.8222222222222222
+  },
+  {
+   "col": "refused",
+   "display": "5 / 10",
+   "key": "configs[JPT_L8192, t=1032193].policy_queries[*].accepted_by_tau['1/143'] == false",
+   "row": "JPT, L=8192, τ=1/143",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": [
+    5,
+    10
+   ]
+  },
+  {
+   "col": "released TPR",
+   "display": "0.42",
+   "key": "configs[JPT_L8192, t=1032193].exactness['1/143'].released_refusal_as_no_match.TP / positives",
+   "row": "JPT, L=8192, τ=1/143",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": 0.4222222222222222
+  },
+  {
+   "col": "TPR default",
+   "display": "0.89",
+   "key": "configs[EAS_L4096, t=1032193].exactness['1/45'].bfv TP/(TP+FN)",
+   "row": "EAS, L=4096, τ=1/45",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4C",
+   "value": 0.8888888888888888
+  },
+  {
+   "col": "refused",
+   "display": "10 / 10",
+   "key": "configs[EAS_L4096, t=1032193].policy_queries[*].accepted_by_tau['1/45'] == false",
+   "row": "EAS, L=4096, τ=1/45",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": [
+    10,
+    10
+   ]
+  },
+  {
+   "col": "released TPR",
+   "display": "0.00",
+   "key": "configs[EAS_L4096, t=1032193].exactness['1/45'].released_refusal_as_no_match.TP / positives",
+   "row": "EAS, L=4096, τ=1/45",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": 0.0
+  },
+  {
+   "col": "TPR default",
+   "display": "0.91",
+   "key": "configs[EAS_L4096, t=1032193].exactness['1/47'].bfv TP/(TP+FN)",
+   "row": "EAS, L=4096, τ=1/47",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4C",
+   "value": 0.9111111111111111
+  },
+  {
+   "col": "refused",
+   "display": "10 / 10",
+   "key": "configs[EAS_L4096, t=1032193].policy_queries[*].accepted_by_tau['1/47'] == false",
+   "row": "EAS, L=4096, τ=1/47",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": [
+    10,
+    10
+   ]
+  },
+  {
+   "col": "released TPR",
+   "display": "0.00",
+   "key": "configs[EAS_L4096, t=1032193].exactness['1/47'].released_refusal_as_no_match.TP / positives",
+   "row": "EAS, L=4096, τ=1/47",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": 0.0
+  },
+  {
+   "col": "TPR default",
+   "display": "0.89",
+   "key": "configs[EAS_L8192, t=1032193].exactness['1/85'].bfv TP/(TP+FN)",
+   "row": "EAS, L=8192, τ=1/85",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4C",
+   "value": 0.8888888888888888
+  },
+  {
+   "col": "refused",
+   "display": "10 / 10",
+   "key": "configs[EAS_L8192, t=1032193].policy_queries[*].accepted_by_tau['1/85'] == false",
+   "row": "EAS, L=8192, τ=1/85",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": [
+    10,
+    10
+   ]
+  },
+  {
+   "col": "released TPR",
+   "display": "0.00",
+   "key": "configs[EAS_L8192, t=1032193].exactness['1/85'].released_refusal_as_no_match.TP / positives",
+   "row": "EAS, L=8192, τ=1/85",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": 0.0
+  },
+  {
+   "col": "TPR default",
+   "display": "0.89",
+   "key": "configs[EAS_L8192, t=1032193].exactness['1/87'].bfv TP/(TP+FN)",
+   "row": "EAS, L=8192, τ=1/87",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4C",
+   "value": 0.8888888888888888
+  },
+  {
+   "col": "refused",
+   "display": "10 / 10",
+   "key": "configs[EAS_L8192, t=1032193].policy_queries[*].accepted_by_tau['1/87'] == false",
+   "row": "EAS, L=8192, τ=1/87",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": [
+    10,
+    10
+   ]
+  },
+  {
+   "col": "released TPR",
+   "display": "0.00",
+   "key": "configs[EAS_L8192, t=1032193].exactness['1/87'].released_refusal_as_no_match.TP / positives",
+   "row": "EAS, L=8192, τ=1/87",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": 0.0
+  },
+  {
+   "col": "TPR default",
+   "display": "0.73",
+   "key": "configs[ALL_L4096, t=1032193].exactness['1/33'].bfv TP/(TP+FN)",
+   "row": "ALL, L=4096, τ=1/33",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4C",
+   "value": 0.7333333333333333
+  },
+  {
+   "col": "refused",
+   "display": "10 / 10",
+   "key": "configs[ALL_L4096, t=1032193].policy_queries[*].accepted_by_tau['1/33'] == false",
+   "row": "ALL, L=4096, τ=1/33",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": [
+    10,
+    10
+   ]
+  },
+  {
+   "col": "released TPR",
+   "display": "0.00",
+   "key": "configs[ALL_L4096, t=1032193].exactness['1/33'].released_refusal_as_no_match.TP / positives",
+   "row": "ALL, L=4096, τ=1/33",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": 0.0
+  },
+  {
+   "col": "TPR default",
+   "display": "0.71",
+   "key": "configs[ALL_L4096, t=1032193].exactness['1/32'].bfv TP/(TP+FN)",
+   "row": "ALL, L=4096, τ=1/32",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4C",
+   "value": 0.7111111111111111
+  },
+  {
+   "col": "refused",
+   "display": "10 / 10",
+   "key": "configs[ALL_L4096, t=1032193].policy_queries[*].accepted_by_tau['1/32'] == false",
+   "row": "ALL, L=4096, τ=1/32",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": [
+    10,
+    10
+   ]
+  },
+  {
+   "col": "released TPR",
+   "display": "0.00",
+   "key": "configs[ALL_L4096, t=1032193].exactness['1/32'].released_refusal_as_no_match.TP / positives",
+   "row": "ALL, L=4096, τ=1/32",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": 0.0
+  },
+  {
+   "col": "TPR default",
+   "display": "0.78",
+   "key": "configs[ALL_L8192, t=1032193].exactness['1/59'].bfv TP/(TP+FN)",
+   "row": "ALL, L=8192, τ=1/59",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "table": "T4C",
+   "value": 0.7777777777777778
+  },
+  {
+   "col": "refused",
+   "display": "10 / 10",
+   "key": "configs[ALL_L8192, t=1032193].policy_queries[*].accepted_by_tau['1/59'] == false",
+   "row": "ALL, L=8192, τ=1/59",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": [
+    10,
+    10
+   ]
+  },
+  {
+   "col": "released TPR",
+   "display": "0.00",
+   "key": "configs[ALL_L8192, t=1032193].exactness['1/59'].released_refusal_as_no_match.TP / positives",
+   "row": "ALL, L=8192, τ=1/59",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+   "table": "T4C",
+   "value": 0.0
+  }
+ ],
+ "provenance": {
+  "consistency_checks": {
+   "bfv_median_formula_vs_json": "checked",
+   "bfv_timing_csv_vs_json": "checked: 936 values (n, median_ms, mean_ms) equal, 12 configurations",
+   "paillier_N_x_mean_vs_v2_report": "checked"
+  },
+  "date_tag": "2026-12-07",
+  "inputs": {
+   "bfv_json": {
+    "path": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+    "sha256": "a39f034b1c074e4a9f6cb8d8fe8d660f46dc99e6fd0f3912dd7312e8a8092137"
+   },
+   "bfv_strict_json": {
+    "path": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+    "sha256": "654562f80f8c6df567a26361b77f13b52927176e897b93fc99c4533e0ea25026"
+   },
+   "bfv_timing": {
+    "path": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+    "sha256": "83b309441e7c15950587362a5d2b50d7e66c6375afdb52959fd47846a00e9820"
+   },
+   "leak1_json": {
+    "path": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06.json",
+    "sha256": "c5d844bf5dfef05b95c5fd139b7403c0c8bcc404cea19be6c2edb988bfcc41e7"
+   },
+   "leak1_summary": {
+    "path": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+    "sha256": "2fa08bc4929c0ebdc8a5c8ce85318e8833cfd5767dcde2c5959e0b53afde4948"
+   },
+   "paillier_json": {
+    "path": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+    "sha256": "9588afbd294e37da60a53031333563ed64d1ea544de2473d262a1f9386a24b2a"
+   },
+   "wp1b_json": {
+    "path": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+    "sha256": "637f28e1e986978de83f7b9c420538dbedb0ced28a361e7d95e4a1ea27814536"
+   },
+   "wp4a_auc_csv": {
+    "path": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+    "sha256": "22be6542480150a1d73502a2fdf854608ae7a5732da4f92d1514ace476b6355b"
+   },
+   "wp4a_json": {
+    "path": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg.json",
+    "sha256": "f3fb6bb663abec7b2b288f567dcf974567f7ad2f6d1cd4a14789cd37c1e3edb5"
+   },
+   "wp4a_tau_csv": {
+    "path": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+    "sha256": "3b0acf487130f0d9bdbbd4a0f308f426ff91a4586857eff46e9ce837d63d782b"
+   },
+   "wp6a_json": {
+    "path": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+    "sha256": "27aa683ab5f0121d5c6827508fdb3e9d4fead1e9e008b14866653c418bc3e126"
+   }
+  },
+  "label": "REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in",
+  "latex_floats": {
+   "T1": {
+    "env": "table*",
+    "estimated_widths_pt": [
+     {
+      "limit_pt": 515.52,
+      "part": null,
+      "width_pt": 337.2
+     }
+    ]
+   },
+   "T2": {
+    "env": "table*",
+    "estimated_widths_pt": [
+     {
+      "limit_pt": 515.52,
+      "part": null,
+      "width_pt": 508.7
+     }
+    ]
+   },
+   "T3": {
+    "env": "table*",
+    "estimated_widths_pt": [
+     {
+      "limit_pt": 515.52,
+      "part": "A. Per operation",
+      "width_pt": 391.2
+     },
+     {
+      "limit_pt": 515.52,
+      "part": "B. Per query, N = all records of the tier (s, N × mean)",
+      "width_pt": 298.5
+     }
+    ]
+   },
+   "T4": {
+    "env": "table*",
+    "estimated_widths_pt": [
+     {
+      "limit_pt": 515.52,
+      "part": "A. Invalid and malicious encrypted queries",
+      "width_pt": 256.5
+     },
+     {
+      "limit_pt": 515.52,
+      "part": "B. Guard 2 (plaintext modulus wrap-around)",
+      "width_pt": 286.5
+     },
+     {
+      "limit_pt": 515.52,
+      "part": "C. Strict policy a·w_min > b: released true-positive rate",
+      "width_pt": 279.6
+     }
+    ]
+   }
+  },
+  "pillow_for_width_check": "10.2.0",
+  "python": "3.12.3",
+  "script": "scripts/figures/generate_c1_tables_v5.py",
+  "script_sha256": "96e5db89ae959a1a8a663452420eab6f3aa04744d2ee585fef1c9814d95098f2"
+ }
+}

@@ -1,0 +1,171 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{stmaryrd}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{microtype}
+
+% Standard double-column float parameters so the 8 full-width figures/tables
+% pack onto pages 2--6 (F1 + T1 = 0.91\textheight on page 2; T3 + F4 = 0.96\textheight
+% on page 5) without spilling onto page 7.
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.97}
+\renewcommand{\textfraction}{0.02}
+\renewcommand{\dblfloatpagefraction}{0.85}
+
+% Double-blind PDF metadata hygiene
+\ifdefined\pdfinfo
+\pdfinfo{
+  /Author ()
+  /Title (Encrypted Rare-Variant Patient Matching Across Hospitals: Single-Key BFV Design, Query Policy, and Security-Cost Trade-Offs)
+}
+\fi
+
+% LATENCY-V3: inline latency/cost/machine-state numbers (2026-12-07 idle session).
+\newcommand{\lat}[1]{#1} % LATENCY-V3
+
+\newcommand{\RepoRoot}{../..}
+\input{\RepoRoot/experiments/results/c1_tables_v5_2026-12-07/C1_figure_captions.tex}
+
+\begin{document}
+
+\title{Encrypted Rare-Variant Patient Matching Across Hospitals: Single-Key BFV Design, Query Policy, and Security--Cost Trade-Offs}
+
+\author{\IEEEauthorblockN{Anonymous Authors}
+\IEEEauthorblockA{Paper under double-blind review}}
+
+\maketitle
+
+% FLOAT-PACKING: queue F1 and T1 on Page 1 -> top of Page 2.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{\RepoRoot/figures/C1_Architecture_Threat_Model_v5_2026-12-07.pdf}
+\caption{\CapCOneFigA}
+\label{fig:c1-f1}
+\end{figure*}
+
+\input{\RepoRoot/experiments/results/c1_tables_v5_2026-12-07/T1.tex}
+
+\begin{abstract}
+Cross-hospital rare-variant matching aids diagnosis, yet sharing genotypes or raw scores exposes patients. Without new primitives, we evaluate single-key Brakerski/Fan--Vercauteren (BFV) encryption for division-free Jaccard queries, with input guards, recomputed norms, and masked binary checks, against clinician-key Paillier on \emph{REAL 1000 Genomes background + SYNTHETIC ClinVar spike-in}. Jaccard reaches median AUC $0.675$--$0.896$ (like shared-variant counting, above Hamming) with zero mismatches in both schemes. On East Asian records, BFV takes \lat{12.45~s}/query; Paillier takes \lat{3.91~s} online with decryption plus \lat{222.8~s} single-use precomputation and exposes exact scores to the clinician, whereas BFV leaks query norms, shared-variant counts, and up to $76.7\%$ of query alleles (all-population tier) to the key-holder hospital. % LATENCY-V3
+\end{abstract}
+
+\begin{IEEEkeywords}
+homomorphic encryption, rare disease genomics, similar-patient query, Jaccard similarity, query policy, leakage
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+Matching rare-variant carriers across hospitals aids diagnosis \cite{jagadeesh2019,akkaya2025}, yet privacy bars genotype sharing, raw scores enable differential and linkage-disequilibrium (LD) reconstruction \cite{shimizu2015,salem2019,saleem2025}, and unchecked queries admit invalid inputs. Using known division-free offsets \cite{shimizu2015,essex2019}, 1-bit release \cite{salem2019,pratapa2024}, and recomputed norms with randomized BFV binary checks \cite{shimizu2015,edalatnejad2023}, we claim \emph{no} new primitive and contribute:
+\begin{itemize}
+\setlength{\leftmargini}{1.1em}\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}\setlength{\topsep}{1.5pt}
+\item \textbf{Depth-1 BFV pipeline:} OpenFHE BFV ($n = 8{,}192$, $t = 1{,}032{,}193$) \cite{fan2012bfv,albadawi2022openfhe} uniting Guards~1--2, recomputed norms, and $k = 3$ multiplication-ordered masked binary checks;
+\item \textbf{Retrieval and cost trade-offs:} evaluation vs.\ shared-variant counting ($c_i$) and clinician-key 3072-bit Paillier \cite{paillier1999} on \emph{REAL 1000 Genomes chr22 background + SYNTHETIC ClinVar spike-in} panels ($\text{MAF} < 1\%$); and
+\item \textbf{Policy and leakage analysis:} strict-policy ($a \cdot w_{\min} > b$) utility loss and exact integer-linear-programming (ILP) leakage to the key-holder hospital (KH).
+\end{itemize}
+
+% FLOAT-PACKING: queue F2 and T2 on Page 1 -> top of Page 3.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{\RepoRoot/figures/C1_Retrieval_AUC_Youden_v4_2026-12-07.pdf}
+\caption{\CapCOneFigB}
+\label{fig:c1-f2}
+\end{figure*}
+
+\input{\RepoRoot/experiments/results/c1_tables_v5_2026-12-07/T2.tex}
+
+\section{Background and Related Work}
+\label{sec:related}
+
+Jagadeesh et al.\ \cite{jagadeesh2019} used secret sharing and garbled circuits for $O(N^2)$ Mendelian discovery and gene prioritization, not one-to-$N$ search. PRISM \cite{akkaya2025} uses multiparty OpenFHE BFV (\texttt{MUL-IN}/\texttt{ADD-IN}) for locus-wise Mendelian filtering, decrypting candidate variants rather than similarity. PatDiscover \cite{pennekamp2025} tests 17 clinical attributes in OpenFHE (BFV depth~1 Boolean; BFV depth 16--21 or CKKS depth 13--25 Enum/Range/Distance) under one key manager where clients decrypt per-record outputs without query checks; MedCo \cite{raisaro2019medco} and Zhou et al.\ \cite{zhou2026} target counts and aggregate tests. Shimizu et al.\ \cite{shimizu2015} gave division-free offsets (also \cite{essex2019}), recomputed $|\mathbf{q}|$, zero-knowledge binary proofs, and lifted-ElGamal dummy offsets; Salem et al.\ \cite{salem2019} and Pratapa and Essex \cite{pratapa2024} study 1-bit additive-HE queries ($\le 256$ dense loci in \cite{pratapa2024}); EdalatNejad et al.\ \cite{edalatnejad2023} gave randomized BFV binary checks, norm recomputation, and BFV vs.\ additive HE benchmarks; and beacon attacks \cite{saleem2025,venkatesaramani2023} motivate our policy and leakage study.
+
+\section{System and Threat Model}
+\label{sec:threat}
+
+In Fig.~\ref{fig:c1-f1}, $M = 3$ hospitals encrypt $N$ records once under $pk$ of one semi-honest \emph{key-holder hospital (KH)} for a semi-honest \emph{cloud}; the other two hospitals rely on cloud--KH non-collusion. A \emph{clinician} holds $\mathbf{q} \in \{0,1\}^L$ and reduced $\tau = a/b \in (0,1] \cap \mathbb{Q}$, and may encrypt invalid inputs ($q_j \notin \{0,1\}$, ones in unused slots, or $|\mathbf{q}| \notin [w_{\min}, w_{\max}]$). Storing $\llbracket \mathbf{x}_i \rrbracket$ and broadcast $\llbracket |\mathbf{x}_i| \rrbracket$, the cloud runs depth-1 circuits and sees only public parameters, $\tau$, query count, and accept/refuse bits; holding $sk$ and its own records, the KH decrypts $(|\mathbf{q}|, \gamma_1,\dots,\gamma_k)$ to accept or abort, then decrypts $\llbracket Z_i \rrbracket$ ($i = 1,\dots,N$) to return match bits ($b_i = \mathbb{I}[Z_i \ge 0]$ or $\bigvee_{i=1}^N b_i$). Hiding $\mathbf{q}$ needs cloud--KH non-collusion and $\mathbf{r}_\ell$ drawn after $\llbracket \mathbf{q} \rrbracket$ without clinician collusion; still, decrypting $Z_i$ with $(|\mathbf{q}|, \tau)$ known leaks $c_i = \langle \mathbf{q}, \mathbf{x}_i \rangle$ on KH records (Fig.~\ref{fig:c1-f4}) and $V_i = (a+b)c_i - a|\mathbf{x}_i|$ per record per query on the other hospitals' records, which largely reveals their $(c_i, |\mathbf{x}_i|)$ (Section~\ref{sec:discussion}; closed by a key committee in follow-up work). Checks cover values, not noise \cite{cheon2024}; authentication and budgets are external.
+
+\section{Design and Protocol Baseline}
+\label{sec:design}
+
+\noindent\textbf{Offset and Guards~1--2.}
+For $\mathbf{q}, \mathbf{x}_i \in \{0,1\}^L$, $c_i = \langle \mathbf{q}, \mathbf{x}_i \rangle$, and reduced $\tau = a/b \in (0,1] \cap \mathbb{Q}$, cross-multiplying \cite{shimizu2015,essex2019} gives
+\begin{equation}
+J(\mathbf{q}, \mathbf{x}_i) = \frac{c_i}{|\mathbf{q}| + |\mathbf{x}_i| - c_i} \ge \frac{a}{b}
+\iff Z_i = (a+b)c_i - a(|\mathbf{q}| + |\mathbf{x}_i|) \ge 0.
+\label{eq:offset}
+\end{equation}
+% FLOAT-PACKING: queue F3 on Page 2 -> top of Page 4.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{\RepoRoot/figures/C1_Cost_per_Query_vs_N_v4_2026-12-07.pdf}
+\caption{\CapCOneFigC}
+\label{fig:c1-f3}
+\end{figure*}
+\emph{Guard~1} enforces $1 \le |\mathbf{q}|, |\mathbf{x}_i| \le w_{\max} = 500$ (dropping empty rows), avoiding $0/0 \implies Z_i = 0$ and ensuring $Z_i \le -a < 0$ at $c_i = 0$. \emph{Guard~2} prevents signed $\mathbb{Z}_t$ wrap-around on $[-(t-1)/2, +(t-1)/2]$ via $\gcd(a,b)=1$, $0 < a \le b$, and $\max(2aw, (b-a)w) \le (t-1)/2$ at $w = 500$ ($t = 65{,}537 \implies \tau \ge 1/66$, $a \le 32$, $b - a \le 65$; default $t = 1{,}032{,}193 \equiv 1 \pmod{16{,}384} \implies \tau \ge 1/1{,}033$, $a \le 516$, $b - a \le 1{,}032$).
+
+\noindent\textbf{Depth-1 SIMD BFV and policy.}
+In OpenFHE \cite{fan2012bfv,albadawi2022openfhe} ($n = 8{,}192$, $\log_2 q_{\mathrm{mod}} = 120$, $\approx 128$-bit \texttt{HEStd\_128\_classic}, depth~$1$, $2 \times 4{,}096$ slots), records store $\llbracket \mathbf{x}_i \rrbracket$ and broadcast $\llbracket |\mathbf{x}_i| \rrbracket$ ($0$ on $[L, n)$). All three terms of $\llbracket Z_i \rrbracket$ share one slot-summation layout ($12$ rotations, plus row-swap $\mathrm{EvalAutomorphism}(16{,}383)$ iff $L = 8{,}192$), keeping $[L, n)$ zero so $L = 4{,}096$ never leaks $-a|\mathbf{q}|$ in row~2. Before $\llbracket Z_i \rrbracket$, $k = 3$ checks \cite{edalatnejad2023} sum all $n$ slots:
+\begin{equation}
+\llbracket \gamma_\ell \rrbracket = \mathrm{SlotSum}_{n}\!\Bigl((\mathbf{r}_\ell \odot \llbracket \mathbf{q} \rrbracket) \odot (\llbracket \mathbf{q} \rrbracket - \mathbf{m})\Bigr), \quad \ell = 1,2,3,
+\label{eq:bincheck}
+\end{equation}
+with $\mathbf{r}_\ell \leftarrow \mathbb{Z}_t^n$, $m_j = 1$ on active loci, and $m_j = 0$ on unused reserved slots and $j \ge L$ (soundness $\le t^{-3}$: $2^{-48}, 2^{-59.9} < 2^{-40}$; $k = 2$: $2^{-32}, 2^{-39.95}$). Multiplying $(\mathbf{r}_\ell \odot \llbracket \mathbf{q} \rrbracket)$ first avoids noise overflow at $t = 1{,}032{,}193$, depth~$1$ (SYNTHETIC test: $20/20$ exact vs.\ $0$--$1/20$ literal $(\llbracket \mathbf{q} \rrbracket \odot \llbracket \mathbf{q} \rrbracket - \llbracket \mathbf{q} \rrbracket) \odot \mathbf{r}_\ell$). Policy checks $1 \le |\mathbf{q}| \le 500$; optional strict mode adds $a \cdot w_{\min} > b$ ($w_{\min} = \lfloor b/a \rfloor + 1$), blocking $c_i \le 1$ probes (not $c_i \ge 2$ group testing or positive padding).
+
+\noindent\textbf{Clinician-key Paillier.}
+Under 3072-bit Paillier ($\approx 128$-bit, $n_{\mathrm{P}} \ne N$, $g = 1 + n_{\mathrm{P}}$) \cite{paillier1999,shimizu2015,edalatnejad2023}, the clinician sends $L$ ciphertexts $C_j = (1 + n_{\mathrm{P}} q_j)\,r_j^{n_{\mathrm{P}}} \bmod n_{\mathrm{P}}^2$ ($768$~B each; $3.0$/$6.0$~MiB per query). Checking $\gcd(\llbracket |\mathbf{q}| \rrbracket, n_{\mathrm{P}}) = 1$ on $\llbracket |\mathbf{q}| \rrbracket = \prod_{j=0}^{L-1} C_j$, the hospital forms $\llbracket c_i \rrbracket = \prod_{j \in \mathrm{supp}(\mathbf{x}_i)} C_j$ and returns $\llbracket Z_i \rrbracket = \llbracket c_i \rrbracket^{a+b}\llbracket |\mathbf{q}| \rrbracket^{-a}(1 + n_{\mathrm{P}}(-a|\mathbf{x}_i| \bmod n_{\mathrm{P}}))\,r_i^{n_{\mathrm{P}}} \bmod n_{\mathrm{P}}^2$ with single-use $r_i^{n_{\mathrm{P}}}$ (SYNTHETIC test with structured clinician randomness $r_j$: omitting $r_i^{n_{\mathrm{P}}}$ leaked $20/20$ of $\mathrm{supp}(\mathbf{x}_i)$).
+
+% FLOAT-PACKING: queue T3 and F4 on Page 3 -> top of Page 5.
+\input{\RepoRoot/experiments/results/c1_tables_v5_2026-12-07/T3.tex}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{\RepoRoot/figures/C1_Keyholder_Leakage_v4_2026-12-07.pdf}
+\caption{\CapCOneFigD}
+\label{fig:c1-f4}
+\end{figure*}
+
+\section{Empirical Evaluation}
+\label{sec:eval}
+
+\noindent\textbf{1) Data (Table~\ref{tab:c1-t1}).}
+Spanning dense JPT to sparse ALL (median $|\mathbf{x}_i| = 6$--$125$), our \emph{REAL 1000 Genomes chr22 background + SYNTHETIC ClinVar spike-in} benchmark builds JPT, EAS ($\text{JPT} \subset \text{EAS}$), and ALL panels ($L \in \{4{,}096, 8{,}192\}$, $R = 64$ reserved, $\text{MAF} < 0.01$ on \texttt{EAS\_AF}/\texttt{AF}) from 1000G chr22 v5b \cite{thousandgenomes2015}, planting $m = 2$ of $M = 4$ 2-star ClinVar \emph{PLA2G6} SNVs \cite{landrum2018clinvar} in $10$ calibration and $10$ test cases/tier over $20$ seeds ($p = 1.0$; only $5/6$ of case pairs share a planted locus in expectation).
+
+\noindent\textbf{2) Quality, baseline, and exactness (Fig.~\ref{fig:c1-f2}, Table~\ref{tab:c1-t2}).}
+Union-normalized Jaccard ($0.675$--$0.896$ median AUC) avoids Hamming's size bias ($0.470$--$0.494$) and beats $|\mathbf{x}_i|$-only ($0.550$--$0.642$); Youden $\tau = a/b$ ($t = 1{,}032{,}193$, query parameter) gives TPR $0.69$--$0.80$ (FPR $0.03$--$0.41$), whereas $t = 65{,}537$ cuts JPT $L = 8{,}192$ mean TPR from $0.703$ to $0.148$ ($0 / 225{,}456{,}048$ mismatches). At Youden $\tau$, $\mathbb{I}[Z_i \ge 0]$ nearly equals $c_i \ge 1$ on sparse EAS/ALL ($0.8$--$1.9\%$ test-pair disagreement; by Guard~1 every disagreement has $c_i \ge 1, Z_i < 0$) and, unlike the fixed rule $c_i \ge 1$, curbs FPR on denser JPT ($14.5$--$28.0\%$ disagreement; $0.41$ vs.\ $0.72$ FPR at $L = 8{,}192$). Yet the shared-variant count $c_i$ ranks as well (AUC $0.669$--$0.888$, $|\Delta\text{AUC}| \le 0.010$ in every tier), and a rule $c_i \ge k^*$ calibrated like $\tau$ reaches comparable operating points ($k^* = 1$ on EAS/ALL in all seeds; JPT $L = 8{,}192$ TPR/FPR $0.71/0.43$ vs.\ $0.69/0.41$): Jaccard adds a size-normalized threshold, not better ranking. BFV yields \textbf{$0 / 292{,}440$ mismatches} ($8$--$12$~bits edge headroom, $13$--$16$~bits spike-in) and Paillier (Table~\ref{tab:c1-t3}) \textbf{$0 / 264{,}880$}.
+
+\noindent\textbf{3) Cost (Fig.~\ref{fig:c1-f3}, Table~\ref{tab:c1-t3}).}
+BFV trades slower online scans for zero per-query precomputation ($N \times \text{mean}$, shared desktop, \texttt{powersave}, no active swapping, $\approx$\lat{1.36~GiB} idle swap, no network time): storing $513.7$~KiB/record, BFV encrypts $256.8$~KiB in \lat{4.56--4.58~ms}, checks $k = 3$ in \lat{77.0--77.2~ms}, evaluates in \lat{22.6--24.0~ms}/record ($257.0$~KiB reply, i.e.\ $\approx 126$/$628$~MiB per query on EAS/ALL $L = 8{,}192$, derived), and decrypts $Z_i$ in \lat{0.62~ms} (\lat{2.4--2.7\%}), totaling \lat{2.53--61.33~s}/query. % LATENCY-V3
+Paillier (unoptimized Python \texttt{phe}/\texttt{gmpy2}, protocol steps only, no network time) takes \lat{0.85--18.93~s}/query online including decryption (before decryption \lat{0.099--0.679~s}; decryption \lat{7.25--7.31~ms}/record) \emph{only if} single-use $r^{n_{\mathrm{P}}}$ factors (\lat{107.1--272.5~s}) are precomputed (\lat{107.9--291.5~s} total). % LATENCY-V3
+
+% FLOAT-PACKING: queue T4 on Page 4 -> top of Page 6.
+\input{\RepoRoot/experiments/results/c1_tables_v5_2026-12-07/T4.tex}
+
+\noindent\textbf{4) Policy and Guard~2 (Table~\ref{tab:c1-t4}).}
+Checks block all tested invalid inputs and wrap-around, while strict $a \cdot w_{\min} > b$ collapses recall: BFV refuses all $234/234$ invalid runs ($36/36$ per class; $18/18$ for $j \ge L$) and accepts $12/12$ controls; Guard~2 accepts $26$ and $7$ locked $\tau$, rejects $11/11$ negative controls, and keeps $960/960$ boundary runs exact; strict mode refuses $10/10$ queries ($0.00$ TPR) in $10$ of $11$ rows ($5/10$ refused and TPR $0.42$ on JPT $L = 8{,}192$, $\tau = 1/143$).
+
+\noindent\textbf{5) Key-holder leakage (Fig.~\ref{fig:c1-f4}).}
+Single-KH decryption exposes exact KH intersections and most sparse-cohort query alleles: over $1{,}500$ exact ILP attacks (decrypted BFV $Z_i$ equal plaintext on $31{,}110/31{,}110$ pairs), the KH recovers $(c_i, |\mathbf{q}|)$ in \textbf{$1{,}500/1{,}500$ ($100\%$)} on its records, and in a one-of-three hospital DB proves \textbf{$0\%$} of $q_j = 1$ in JPT, \textbf{$0$--$1.4\%$} in EAS, and \textbf{$57.5$--$76.7\%$} in ALL (full-tier upper bounds $1.7$--$21.7\%$ EAS, $80.2$--$90.2\%$ ALL), plus $22.9$--$99.9\%$ of query zeros at loci polymorphic in the DB.
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+BFV hides $\mathbf{x}_i$ from the clinician with policy checks, yet exposes $Z_i$ across all three hospitals to the KH---leaking $(c_i, |\mathbf{q}|)$ and up to $76.7\%$ of query alleles from its DB; on other hospitals' records, solutions of $V_i$ are spaced by $(a, a+b)$ as $\gcd(a, a+b) = 1$, so a tier-maximum (oracle) weight prior makes $(c_i, |\mathbf{x}_i|)$ unique and correct for a median $100\%$ of records in every tier (measured; lowest per-seed rate $19.2\%$, ALL $L = 4{,}096$, when $a + b$ is below that maximum), two $\tau$ on one $\mathbf{q}$ always determine it, and a revealed $|\mathbf{x}_i|$ yields $c_i$ in every later query---whereas Paillier hides $\mathbf{q}$ without a cloud, yet needs single-use $r^{n_{\mathrm{P}}}$ precomputation and exposes $Z_i$ to the clinician, without binary checks (unlike the NIZK of \cite{shimizu2015}) or Guard~1 (absent in \cite{shimizu2015}). Because calibrated $\tau$ lies in the $c_i \ge 1$--$2$ regime on sparse panels, matches overlap the $c_i \le 1$ probes blocked by strict $a \cdot w_{\min} > b$, explaining recall collapse---consistent with beacon privacy--utility trade-offs \cite{venkatesaramani2023}. Omitting LD \cite{saleem2025} makes Fig.~\ref{fig:c1-f4} a \emph{lower bound}, and background overlap lifts TPR above the $5/6$ planted expectation. Cases are SYNTHETIC spike-ins on REAL 1000G chr22 vectors (\texttt{EAS\_AF}/\texttt{AF}, $\text{JPT} \subset \text{EAS}$), checks cover values rather than noise \cite{cheon2024}, and \texttt{powersave} timings compare unoptimized Python Paillier with C++ OpenFHE (protocol steps only, no network time). Closing single-KH leakage motivates a multi-hospital key committee with noise-flooded decryption-to-shares \cite{mouchet2021}, full-ring masking, and multiparty 1-bit comparison.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+On a controlled benchmark with synthetic ClinVar spike-in on real 1000G carrier vectors, depth-1 SIMD BFV ($t = 1{,}032{,}193$, Guards~1--2, $k = 3$ masked binary checks) gave $0 / 292{,}440$ mismatches and refused all $234$ invalid query runs, avoiding Paillier's single-use $r^{n_{\mathrm{P}}}$ cost and exposure of $Z_i$ to the clinician ($0 / 264{,}880$ mismatches; BFV instead exposes $Z_i$ to the KH). Calibrated Jaccard ranked like the shared-variant count $c_i$ and nearly matched $c_i \ge 1$ on sparse tiers, and exact analysis quantified substantial single-KH leakage of query alleles and of other hospitals' $(c_i, |\mathbf{x}_i|)$, motivating committee-based 1-bit release.
+
+% Acknowledgments
+% TODO: AI-use disclosure wording (venue policy)
+
+\bibliographystyle{IEEEtran}
+\bibliography{references_v2_2026-12-07}
+
+\end{document}

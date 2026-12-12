@@ -1,0 +1,8 @@
+# 2026-12-07 16:52:46 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 ~/.venvs/doctoral-figures/bin/python -I scripts/figures/generate_c1_figures_v5.py
+# shell: bash -o pipefail
+F1: figures/C1_Architecture_Threat_Model_v5_2026-12-07.{svg,pdf,png}  [7.16, 4.972] in, min font 8.0 pt, 40 text boxes checked
+F2: unchanged, figures/C1_Retrieval_AUC_Youden_v4_2026-12-07.{svg,pdf,png} redrawn byte-identical (not rewritten)
+F3: unchanged, figures/C1_Cost_per_Query_vs_N_v4_2026-12-07.{svg,pdf,png} redrawn byte-identical (not rewritten)
+F4: unchanged, figures/C1_Keyholder_Leakage_v4_2026-12-07.{svg,pdf,png} redrawn byte-identical (not rewritten)
+captions + 321 plotted numbers -> experiments/results/c1_tables_v5_2026-12-07/C1_figure_captions.{md,tex}, c1_figures_numbers.json

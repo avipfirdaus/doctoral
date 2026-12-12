@@ -581,3 +581,16 @@ Always use these exact verified citations across all manuscripts:
 - **Generator C1 v4** (`scripts/figures/generate_c1_{tables,figures}_v4.py`, keluaran `experiments/results/c1_tables_v4_2026-12-07/`, `figures/C1_*_v4_2026-12-07.*`):
   KH/"hospital", `Table~\ref`, vektor tebal, headroom dari run idle di JSON (edge 8–12 bit, spike-in 13–16 bit), kolom c ≥ 1 di T2,
   uji tamper v2 keluar 1 bila gagal. v3 diarsipkan setelah REV31 TERIMA.
+
+### 2026-12-12
+- **Antigravity kehabisan kuota sampai ±13 Des (Q64).** Penulis tambalan naskah diganti thread Claude; reviewer sementara = Copilot
+  (Codex tertahan layar "Update Codex?", Gemini CLI tidak berjalan). Kembali ke Antigravity (Q11) setelah kuota pulih.
+- **LEAK2 (SYNTHETIC spike-in di latar REAL; review Copilot TERIMA DENGAN REVISI, 2 minor diterapkan):**
+  `experiments/results/leak2_c1_keyholder_other_hospitals_REAL_bg_SYNTHETIC_spikein_2026-12-07/`, skrip `experiments/scripts/leak2_c1_keyholder_other_hospitals_v1.py`.
+  KH mengetahui V_i = (a+b)c_i − a|x_i| untuk rekam rumah sakit lain; solusi unik bila a+b ≥ w_max (satu τ) dan selalu unik dengan dua τ berbeda pada q yang sama.
+  Prior tier-maks: unik dan benar median 100% (terendah per seed 19,2%, ALL L=4096); prior maks KH sendiri 85,7–100% median dengan 251 jawaban unik-tapi-salah dari 415.412.
+  Kebocoran tingkat hitungan, bukan alel (alel terbukti maks 0,28%; ILP/LD belum diukur). Bukan klaim serangan baru.
+- **Naskah induk C1 v3** (`papers/C1_master_2027/C1_master_v3_2026-12-07.tex`, `references_v2`) lolos review WP6c dan WP6d (TERIMA DENGAN REVISI, tambalan diterapkan);
+  abstrak ≤ 110 kata dan ≤ 7 angka; memakai tabel/F1 v5 (`experiments/results/c1_tables_v5_2026-12-07/`, `figures/C1_Architecture_Threat_Model_v5_2026-12-07.*`), F2–F4 tetap v4.
+  Belum dikompilasi (TeX belum terpasang): halaman ≤ 6, lebar T2, DOI Jagadeesh ganda, metadata PDF masih terbuka. Generator v5 lolos review (REV32).
+- **Belum selesai:** review LEAK2/v5 ulang oleh Antigravity bila diminta; pasang TeX lalu kompilasi; gerbang G-j; Q10/Q13/Q14 lama.

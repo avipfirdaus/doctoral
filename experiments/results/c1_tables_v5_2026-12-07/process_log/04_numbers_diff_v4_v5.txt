@@ -1,0 +1,28 @@
+# 2026-12-07 16:53:18 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 python3 -I experiments/scripts/wp6a_c1_numbers_diff_v4_v5_v1.py
+# shell: bash -o pipefail
+key      T3 | note: 'Paillier RS per-query small steps' -> 'Paillier hospital per-query small steps' (value '0.10 ms' unchanged)
+F1       figures/C1_Architecture_Threat_Model_v4_2026-12-07.{svg,pdf,png} -> figures/C1_Architecture_Threat_Model_v5_2026-12-07.{svg,pdf,png} (sha256 differs: svg, pdf, png)
+F2       unchanged: figures/C1_Retrieval_AUC_Youden_v4_2026-12-07.{svg,pdf,png} (sha256 equal; published v4 files; redrawn by this script byte-identical (svg, pdf, png))
+F3       unchanged: figures/C1_Cost_per_Query_vs_N_v4_2026-12-07.{svg,pdf,png} (sha256 equal; published v4 files; redrawn by this script byte-identical (svg, pdf, png))
+F4       unchanged: figures/C1_Keyholder_Leakage_v4_2026-12-07.{svg,pdf,png} (sha256 equal; published v4 files; redrawn by this script byte-identical (svg, pdf, png))
+math     T1.tex:24: new math spans ['$M$', '$R = 64$']
+math     T2.tex:25: new math spans ['$t$']
+math     T3.tex:35: new math spans ['$N$', '$N \\times$']
+math     T3.tex:48: new math spans ['$N$', '$N \\times$', '$a$']
+math     T4.tex:63: new math spans ['$\\times 2 L \\times 2 t$', '$t$', '$L$', '$t$']
+math     C1_figure_captions.tex:2: new math spans ['$k$']
+math     C1_figure_captions.tex:3: new math spans ['$L$']
+math     C1_figure_captions.tex:4: new math spans ['$N$', '$N \\times$']
+F1 text lines that differ (v4 -, v5 +):
+  -Stores ⟦xi⟧, ⟦|xi|⟧ uploaded once by the KH;
+  -evaluates at depth 1
+  +Stores ⟦xi⟧, ⟦|xi|⟧ of all N records: each of
+  +the M = 3 hospitals encrypts its own records
+  +once under the KH public key and uploads
+  +them; evaluates at depth 1
+
+tables: v4 312 cells, v5 312 cells; unchanged 311, key renamed (same value) 1
+.tex lines that differ only in math-mode delimiters: 8
+figures: 321 / 321 plotted numbers identical (v5 has 321)
+RESULT: only intended changes

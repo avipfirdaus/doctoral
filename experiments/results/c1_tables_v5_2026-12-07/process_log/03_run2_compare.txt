@@ -1,0 +1,18 @@
+# 2026-12-07 16:53:06 JST  ·  cwd: <repo root>  ·  exit code 0
+$ D=$(mktemp -d) && mkdir $D/tab $D/fig && OMP_NUM_THREADS=1 nice -n 19 python3 -I scripts/figures/generate_c1_tables_v5.py --out-dir $D/tab >/dev/null && OMP_NUM_THREADS=1 nice -n 19 ~/.venvs/doctoral-figures/bin/python -I scripts/figures/generate_c1_figures_v5.py --fig-dir $D/fig --tables-dir $D/tab >/dev/null && R=experiments/results/c1_tables_v5_2026-12-07; for f in T1.tex T2.tex T3.tex T4.tex T1.md T2.md T3.md T4.md C1_figure_captions.tex C1_figure_captions.md c1_tables_numbers.json; do cmp -s $D/tab/$f $R/$f && echo "identical  $f" || echo "DIFFERENT  $f"; done; for e in svg pdf png; do cmp -s $D/fig/C1_Architecture_Threat_Model_v5_2026-12-07.$e figures/C1_Architecture_Threat_Model_v5_2026-12-07.$e && echo "identical  F1 v5 .$e" || echo "DIFFERENT  F1 v5 .$e"; done; sed "s#$D/fig#figures#" $D/tab/c1_figures_numbers.json | cmp -s - $R/c1_figures_numbers.json && echo "identical  c1_figures_numbers.json (after --fig-dir normalisation)" || echo "DIFFERENT  c1_figures_numbers.json"; rm -rf $D
+# shell: bash -o pipefail
+identical  T1.tex
+identical  T2.tex
+identical  T3.tex
+identical  T4.tex
+identical  T1.md
+identical  T2.md
+identical  T3.md
+identical  T4.md
+identical  C1_figure_captions.tex
+identical  C1_figure_captions.md
+identical  c1_tables_numbers.json
+identical  F1 v5 .svg
+identical  F1 v5 .pdf
+identical  F1 v5 .png
+identical  c1_figures_numbers.json (after --fig-dir normalisation)

@@ -1,0 +1,4 @@
+# 2026-12-07 17:41:28 JST  ·  cwd: <repo root>  ·  exit code 0
+$ OMP_NUM_THREADS=1 nice -n 19 python3 experiments/scripts/leak2_c1_keyholder_other_hospitals_v1.py --selftest
+# shell: bash -o pipefail
+selftest OK: 2735 random instances (enumeration == brute force, truth in S, Prop. 1 == |S|=1, k-interval, a+b>=w_max => unique, two distinct taus => unique and equal to truth)
