@@ -1,0 +1,17 @@
+L,seed,stratum_type,stratum,n_pos,n_neg,n_pos_queries,n_pos_records,AUC_jaccard,AUC_hamming,AUC_norm_only,note
+4096,seed0,overall,all,90,12360,10,10,0.8806,0.4179,0.7148,
+4096,seed0,same_superpop,pooled,20,2783,9,9,0.9045,0.428,0.6716,
+4096,seed0,cross_superpop,pooled,70,9577,10,10,0.8765,0.4127,0.7351,
+4096,seed0,same_superpop,AFR,12,1316,4,4,NA,NA,NA,too small (<20 pos or neg)
+4096,seed0,same_superpop,AMR,0,0,0,0,NA,NA,NA,too small (<20 pos or neg)
+4096,seed0,same_superpop,EAS,0,252,0,0,NA,NA,NA,too small (<20 pos or neg)
+4096,seed0,same_superpop,EUR,6,735,3,3,NA,NA,NA,too small (<20 pos or neg)
+4096,seed0,same_superpop,SAS,2,480,2,2,NA,NA,NA,too small (<20 pos or neg)
+8192,seed0,overall,all,90,12490,10,10,0.8659,0.4347,0.6531,
+8192,seed0,same_superpop,pooled,20,2807,9,9,0.8858,0.4532,0.6466,
+8192,seed0,cross_superpop,pooled,70,9683,10,10,0.8705,0.428,0.6617,
+8192,seed0,same_superpop,AFR,12,1316,4,4,NA,NA,NA,too small (<20 pos or neg)
+8192,seed0,same_superpop,AMR,0,0,0,0,NA,NA,NA,too small (<20 pos or neg)
+8192,seed0,same_superpop,EAS,0,252,0,0,NA,NA,NA,too small (<20 pos or neg)
+8192,seed0,same_superpop,EUR,6,753,3,3,NA,NA,NA,too small (<20 pos or neg)
+8192,seed0,same_superpop,SAS,2,486,2,2,NA,NA,NA,too small (<20 pos or neg)
