@@ -4510,6 +4510,6 @@
   "pillow_for_width_check": "10.2.0",
   "python": "3.12.3",
   "script": "scripts/figures/generate_c1_tables_v5.py",
-  "script_sha256": "96e5db89ae959a1a8a663452420eab6f3aa04744d2ee585fef1c9814d95098f2"
+  "script_sha256": "88f2546ed796f409c0dee53ef066a1de11ad362d6cac26e9b532234b2bd52259"
  }
 }

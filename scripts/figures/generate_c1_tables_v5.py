@@ -1105,7 +1105,7 @@ def tex_cell(s, align):
     s = str(s)
     if "\n" not in s:
         return tex(s)
-    return (f"\\begin{{tabular}}[b]{{@{{}}{align}@{{}}}}" + " \\\\ ".join(tex(x) for x in s.split("\n"))
+    return (f"\\begin{{tabular}}[b]{{@{{}}{align}@{{}}}}" + " \\\\[0pt] ".join(tex(x) for x in s.split("\n"))
             + "\\end{tabular}")
 
 
