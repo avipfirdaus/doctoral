@@ -1,0 +1,2818 @@
+{
+ "captions": {
+  "F1": "Single-key BFV system and threat model. Cloud and key-holder hospital (KH) are semi-honest and do not collude; the clinician may send an invalid query. Only if |q| and the k = 3 checks pass does the cloud compute the depth-1 offset Z_i, and the KH releases only the match bit(s). That the KH learns |q|, c_i on records whose |x_i| it knows, and part of q (Fig. 4) is a limitation of this design. REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in (data of Figs. 2–4).",
+  "F2": "(a) AUC on the test split for the Jaccard score, the Hamming score (−d_H) and a norm-only score (|x_i| alone), 20 seeds per tier and panel length L. (b) Test operating points of Jaccard at the τ = a/b that maximises the Youden index on the calibration split of each seed (t = 1032193). Per-threshold ROC curves were not stored, so curves are not drawn. REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in: PLA2G6 M = 4, m = 2, p = 1.0.",
+  "F3": "Time per query against records scanned N (log–log): N × mean per-record cost plus per-query costs (as in Table III). Each line joins the test-split and full size of one tier (N = 51, 104, 253, 504, 1,245, 1,258, 2,478, 2,503); Paillier per-record cost grows with |x_i|. Key-holder decryption adds 2.4–2.7% to BFV online time. Paillier: the clinician decrypts every Z_i (exact score, no binary check); its factors r^{n_P} mod n_P^2 (n_P: 3072-bit modulus, n_P ≠ N) are single-use, precomputed for the online curves and included in the no-precomputation curve. REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in.",
+  "F4": "What the KH proves about the query from the decrypted Z_i (exact ILP). Bars: REAL non-case queries; diamonds: SYNTHETIC spike-in case queries. Grey: attacker DB = one hospital of three (main case); hatched: full tier DB (upper bound only). c_i and |q| were exact in 1,500 of 1,500 attacks. An allele carried by no record of the attacker DB is never counted as proven; linkage disequilibrium is not modelled, so these are lower bounds. REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in."
+ },
+ "figures": {
+  "F1": {
+   "files": "figures/C1_Architecture_Threat_Model_v6_2026-12-13.{svg,pdf,png}",
+   "min_font_pt": 8.0,
+   "pdf": "f37e49817493150ac4a677769953a122638ae827c406551ecf58564c3fa1d813",
+   "png": "8621de05fe7aa9f05ea90206ebf72dab3c763cf0494754cc641f0b3263459801",
+   "png_px": [
+    2148,
+    1058
+   ],
+   "size_in": [
+    7.16,
+    3.528
+   ],
+   "svg": "b83f4a74ac48fbda5ddb19342570411affdcce2535cf3a0b75af86c9502e01f3",
+   "text_boxes_checked": 32
+  },
+  "F2": {
+   "files": "figures/C1_Retrieval_AUC_Youden_v6_2026-12-13.{svg,pdf,png}",
+   "min_font_pt": 8.0,
+   "pdf": "2b161ee9279e3f7a55809f5cef4a2774a3ae911e3b63c3c799c7e67f2982f6c4",
+   "png": "a3eb63dfa1641e275b5929f6399941448780e5437f3d6087cb8e84a2451c5c57",
+   "png_px": [
+    2148,
+    792
+   ],
+   "size_in": [
+    7.16,
+    2.639
+   ],
+   "svg": "caaa6e43ee6e8035cac04511d8794a3f71348d87eb6ca90731cc609a976e6942",
+   "text_boxes_checked": 49
+  },
+  "F3": {
+   "files": "figures/C1_Cost_per_Query_vs_N_v6_2026-12-13.{svg,pdf,png}",
+   "min_font_pt": 8.0,
+   "pdf": "605840c1a711c2601d430ef3fc897ae64979cc52e8b66d571741a16758a6255e",
+   "png": "d932accd1103a9ca2ed97bb82c333e50e179af374ea3553bc5217d8b5bbf9e3b",
+   "png_px": [
+    2148,
+    750
+   ],
+   "size_in": [
+    7.16,
+    2.5
+   ],
+   "svg": "3a0adbf6ce6decc643b443848d7e3ff1ca82fa5c2bb2f9484cbd01d054138314",
+   "text_boxes_checked": 35
+  },
+  "F4": {
+   "files": "figures/C1_Keyholder_Leakage_v6_2026-12-13.{svg,pdf,png}",
+   "min_font_pt": 8.0,
+   "pdf": "a0d6eb8b9bf41267abf7ae9b78d69ae80eca3221325a430e96bf4bd6a47ca8bf",
+   "png": "156cc583b49f0cf0ad048540d85f8971729cdc2f067fef89fe32b44dc6d74e17",
+   "png_px": [
+    2148,
+    696
+   ],
+   "size_in": [
+    7.16,
+    2.319
+   ],
+   "svg": "e0509b159c5aaab0582f1efa474674b80ed1ca15d77db4c20b774a516f603110",
+   "text_boxes_checked": 42
+  }
+ },
+ "numbers": [
+  {
+   "figure": "F1",
+   "key": "args.k_checks",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "value": 3,
+   "what": "k binary checks"
+  },
+  {
+   "figure": "F1",
+   "key": "args.w_max",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+   "value": 500,
+   "what": "w_max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.7499206349206349,
+   "what": "AUC jaccard JPT L=4096 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.7223412698412699,
+   "what": "AUC jaccard JPT L=4096 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.7610978835978837,
+   "what": "AUC jaccard JPT L=4096 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6961111111111111,
+   "what": "AUC jaccard JPT L=4096 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.8162433862433862,
+   "what": "AUC jaccard JPT L=4096 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.47374338624338624,
+   "what": "AUC neg_hamming JPT L=4096 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.42568783068783067,
+   "what": "AUC neg_hamming JPT L=4096 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.5228306878306878,
+   "what": "AUC neg_hamming JPT L=4096 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.3264021164021164,
+   "what": "AUC neg_hamming JPT L=4096 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6005820105820106,
+   "what": "AUC neg_hamming JPT L=4096 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.5952380952380952,
+   "what": "AUC norm_only JPT L=4096 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.5288690476190476,
+   "what": "AUC norm_only JPT L=4096 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6654761904761906,
+   "what": "AUC norm_only JPT L=4096 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.4107142857142857,
+   "what": "AUC norm_only JPT L=4096 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.7583333333333333,
+   "what": "AUC norm_only JPT L=4096 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6747486772486773,
+   "what": "AUC jaccard JPT L=8192 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6560714285714286,
+   "what": "AUC jaccard JPT L=8192 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.7026653439153439,
+   "what": "AUC jaccard JPT L=8192 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6215873015873016,
+   "what": "AUC jaccard JPT L=8192 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.7547883597883598,
+   "what": "AUC jaccard JPT L=8192 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.48444444444444446,
+   "what": "AUC neg_hamming JPT L=8192 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.42847222222222225,
+   "what": "AUC neg_hamming JPT L=8192 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.536712962962963,
+   "what": "AUC neg_hamming JPT L=8192 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.3295238095238095,
+   "what": "AUC neg_hamming JPT L=8192 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6058994708994709,
+   "what": "AUC neg_hamming JPT L=8192 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.55,
+   "what": "AUC norm_only JPT L=8192 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.4556547619047619,
+   "what": "AUC norm_only JPT L=8192 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6318452380952381,
+   "what": "AUC norm_only JPT L=8192 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.37023809523809526,
+   "what": "AUC norm_only JPT L=8192 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.7416666666666667,
+   "what": "AUC norm_only JPT L=8192 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.8732377049180328,
+   "what": "AUC jaccard EAS L=4096 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.855726320582878,
+   "what": "AUC jaccard EAS L=4096 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.8893123861566484,
+   "what": "AUC jaccard EAS L=4096 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.8451183970856102,
+   "what": "AUC jaccard EAS L=4096 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.9467440801457195,
+   "what": "AUC jaccard EAS L=4096 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.47878870673952645,
+   "what": "AUC neg_hamming EAS L=4096 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.42371357012750455,
+   "what": "AUC neg_hamming EAS L=4096 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.5135063752276867,
+   "what": "AUC neg_hamming EAS L=4096 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.34658925318761385,
+   "what": "AUC neg_hamming EAS L=4096 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6273588342440801,
+   "what": "AUC neg_hamming EAS L=4096 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.641905737704918,
+   "what": "AUC norm_only EAS L=4096 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.5934426229508196,
+   "what": "AUC norm_only EAS L=4096 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6935963114754098,
+   "what": "AUC norm_only EAS L=4096 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.4504098360655738,
+   "what": "AUC norm_only EAS L=4096 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.8055327868852459,
+   "what": "AUC norm_only EAS L=4096 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.8570036429872496,
+   "what": "AUC jaccard EAS L=8192 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.8361748633879781,
+   "what": "AUC jaccard EAS L=8192 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.866969489981785,
+   "what": "AUC jaccard EAS L=8192 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.8175865209471767,
+   "what": "AUC jaccard EAS L=8192 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.9237932604735883,
+   "what": "AUC jaccard EAS L=8192 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.4703028233151184,
+   "what": "AUC neg_hamming EAS L=8192 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.43077755009107466,
+   "what": "AUC neg_hamming EAS L=8192 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.5221857923497267,
+   "what": "AUC neg_hamming EAS L=8192 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.3509426229508197,
+   "what": "AUC neg_hamming EAS L=8192 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.5765346083788707,
+   "what": "AUC neg_hamming EAS L=8192 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6066598360655737,
+   "what": "AUC norm_only EAS L=8192 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.5309426229508197,
+   "what": "AUC norm_only EAS L=8192 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6530225409836066,
+   "what": "AUC norm_only EAS L=8192 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.43913934426229506,
+   "what": "AUC norm_only EAS L=8192 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.7739754098360656,
+   "what": "AUC norm_only EAS L=8192 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.8963134819619005,
+   "what": "AUC jaccard ALL L=4096 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.8859235934965203,
+   "what": "AUC jaccard ALL L=4096 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.9157871667149855,
+   "what": "AUC jaccard ALL L=4096 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.8750590249617014,
+   "what": "AUC jaccard ALL L=4096 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.9660778496943545,
+   "what": "AUC jaccard ALL L=4096 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.49398800056168424,
+   "what": "AUC neg_hamming ALL L=4096 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.45147238559560265,
+   "what": "AUC neg_hamming ALL L=4096 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.558518243431775,
+   "what": "AUC neg_hamming ALL L=4096 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.37986763911399246,
+   "what": "AUC neg_hamming ALL L=4096 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6175966281051026,
+   "what": "AUC neg_hamming ALL L=4096 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6314613697745652,
+   "what": "AUC norm_only ALL L=4096 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.567706820839645,
+   "what": "AUC norm_only ALL L=4096 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.6797956351970049,
+   "what": "AUC norm_only ALL L=4096 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.5255851493139628,
+   "what": "AUC norm_only ALL L=4096 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.7577795786061589,
+   "what": "AUC norm_only ALL L=4096 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.885046365625834,
+   "what": "AUC jaccard ALL L=8192 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.8751137777777778,
+   "what": "AUC jaccard ALL L=8192 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.9048147259140645,
+   "what": "AUC jaccard ALL L=8192 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.8646968888888888,
+   "what": "AUC jaccard ALL L=8192 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=jaccard, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.9497111111111111,
+   "what": "AUC jaccard ALL L=8192 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.49323143777244016,
+   "what": "AUC neg_hamming ALL L=8192 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.46490769540076504,
+   "what": "AUC neg_hamming ALL L=8192 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.5449214802953474,
+   "what": "AUC neg_hamming ALL L=8192 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.37057155555555554,
+   "what": "AUC neg_hamming ALL L=8192 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=neg_hamming, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.5965875555555555,
+   "what": "AUC neg_hamming ALL L=8192 max"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.584555612489992,
+   "what": "AUC norm_only ALL L=8192 median"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.529165740592474,
+   "what": "AUC norm_only ALL L=8192 q1"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.62642,
+   "what": "AUC norm_only ALL L=8192 q3"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.465,
+   "what": "AUC norm_only ALL L=8192 min"
+  },
+  {
+   "figure": "F2a",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, split=test, metric=norm_only, column AUC",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": 0.73864,
+   "what": "AUC norm_only ALL L=8192 max"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=0; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.30952380952380953,
+    0.6888888888888889
+   ],
+   "what": "Youden point JPT L=4096 seed 0"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=1; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.22380952380952382,
+    0.4222222222222222
+   ],
+   "what": "Youden point JPT L=4096 seed 1"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=2; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.4142857142857143,
+    0.7555555555555555
+   ],
+   "what": "Youden point JPT L=4096 seed 2"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=3; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.5095238095238095,
+    0.9333333333333333
+   ],
+   "what": "Youden point JPT L=4096 seed 3"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=4; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.3595238095238095,
+    0.7111111111111111
+   ],
+   "what": "Youden point JPT L=4096 seed 4"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=5; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.35,
+    0.7555555555555555
+   ],
+   "what": "Youden point JPT L=4096 seed 5"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=6; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.2976190476190476,
+    0.7555555555555555
+   ],
+   "what": "Youden point JPT L=4096 seed 6"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=7; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.49047619047619045,
+    0.8888888888888888
+   ],
+   "what": "Youden point JPT L=4096 seed 7"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=8; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.1595238095238095,
+    0.5333333333333333
+   ],
+   "what": "Youden point JPT L=4096 seed 8"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=9; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.3880952380952381,
+    0.8666666666666667
+   ],
+   "what": "Youden point JPT L=4096 seed 9"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=10; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.19523809523809524,
+    0.5777777777777777
+   ],
+   "what": "Youden point JPT L=4096 seed 10"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=11; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.4714285714285714,
+    0.8888888888888888
+   ],
+   "what": "Youden point JPT L=4096 seed 11"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=12; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.18095238095238095,
+    0.4888888888888889
+   ],
+   "what": "Youden point JPT L=4096 seed 12"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=13; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.49047619047619045,
+    0.8
+   ],
+   "what": "Youden point JPT L=4096 seed 13"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=14; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.4666666666666667,
+    0.9333333333333333
+   ],
+   "what": "Youden point JPT L=4096 seed 14"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=15; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.4785714285714286,
+    0.9555555555555556
+   ],
+   "what": "Youden point JPT L=4096 seed 15"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=16; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.19523809523809524,
+    0.5777777777777777
+   ],
+   "what": "Youden point JPT L=4096 seed 16"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=17; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.4857142857142857,
+    0.9555555555555556
+   ],
+   "what": "Youden point JPT L=4096 seed 17"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=18; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.5047619047619047,
+    0.8888888888888888
+   ],
+   "what": "Youden point JPT L=4096 seed 18"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=4096, objective=Youden, t=1032193, seed=19; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.2619047619047619,
+    0.5333333333333333
+   ],
+   "what": "Youden point JPT L=4096 seed 19"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=0; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.5523809523809524,
+    0.8444444444444444
+   ],
+   "what": "Youden point JPT L=8192 seed 0"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=1; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.4928571428571429,
+    0.7111111111111111
+   ],
+   "what": "Youden point JPT L=8192 seed 1"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=2; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.3952380952380952,
+    0.6
+   ],
+   "what": "Youden point JPT L=8192 seed 2"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=3; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.430952380952381,
+    0.6888888888888889
+   ],
+   "what": "Youden point JPT L=8192 seed 3"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=4; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.3619047619047619,
+    0.5777777777777777
+   ],
+   "what": "Youden point JPT L=8192 seed 4"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=5; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.580952380952381,
+    0.8666666666666667
+   ],
+   "what": "Youden point JPT L=8192 seed 5"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=6; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.4976190476190476,
+    0.6666666666666666
+   ],
+   "what": "Youden point JPT L=8192 seed 6"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=7; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.4,
+    0.8222222222222222
+   ],
+   "what": "Youden point JPT L=8192 seed 7"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=8; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.4642857142857143,
+    0.7555555555555555
+   ],
+   "what": "Youden point JPT L=8192 seed 8"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=9; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.34523809523809523,
+    0.7555555555555555
+   ],
+   "what": "Youden point JPT L=8192 seed 9"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=10; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.3761904761904762,
+    0.6222222222222222
+   ],
+   "what": "Youden point JPT L=8192 seed 10"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=11; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.4238095238095238,
+    0.6888888888888889
+   ],
+   "what": "Youden point JPT L=8192 seed 11"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=12; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.4142857142857143,
+    0.6888888888888889
+   ],
+   "what": "Youden point JPT L=8192 seed 12"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=13; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.39285714285714285,
+    0.6666666666666666
+   ],
+   "what": "Youden point JPT L=8192 seed 13"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=14; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.38333333333333336,
+    0.6
+   ],
+   "what": "Youden point JPT L=8192 seed 14"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=15; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.34285714285714286,
+    0.6222222222222222
+   ],
+   "what": "Youden point JPT L=8192 seed 15"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=16; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.22857142857142856,
+    0.4444444444444444
+   ],
+   "what": "Youden point JPT L=8192 seed 16"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=17; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.6238095238095238,
+    0.9111111111111111
+   ],
+   "what": "Youden point JPT L=8192 seed 17"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=18; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.38095238095238093,
+    0.6444444444444445
+   ],
+   "what": "Youden point JPT L=8192 seed 18"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=JPT, L=8192, objective=Youden, t=1032193, seed=19; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.5833333333333334,
+    0.8888888888888888
+   ],
+   "what": "Youden point JPT L=8192 seed 19"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=0; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.07377049180327869,
+    0.8888888888888888
+   ],
+   "what": "Youden point EAS L=4096 seed 0"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=1; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.05327868852459016,
+    0.7777777777777778
+   ],
+   "what": "Youden point EAS L=4096 seed 1"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=2; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.07336065573770492,
+    0.7555555555555555
+   ],
+   "what": "Youden point EAS L=4096 seed 2"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=3; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.08237704918032787,
+    0.7777777777777778
+   ],
+   "what": "Youden point EAS L=4096 seed 3"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=4; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.07254098360655738,
+    0.5111111111111111
+   ],
+   "what": "Youden point EAS L=4096 seed 4"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=5; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.08196721311475409,
+    0.7555555555555555
+   ],
+   "what": "Youden point EAS L=4096 seed 5"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=6; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.08647540983606557,
+    0.8222222222222222
+   ],
+   "what": "Youden point EAS L=4096 seed 6"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=7; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.0778688524590164,
+    0.7111111111111111
+   ],
+   "what": "Youden point EAS L=4096 seed 7"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=8; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.07991803278688525,
+    0.6222222222222222
+   ],
+   "what": "Youden point EAS L=4096 seed 8"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=9; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.06967213114754098,
+    0.7555555555555555
+   ],
+   "what": "Youden point EAS L=4096 seed 9"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=10; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.08155737704918033,
+    0.8666666666666667
+   ],
+   "what": "Youden point EAS L=4096 seed 10"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=11; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.07540983606557378,
+    0.7555555555555555
+   ],
+   "what": "Youden point EAS L=4096 seed 11"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=12; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.06352459016393443,
+    0.5777777777777777
+   ],
+   "what": "Youden point EAS L=4096 seed 12"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=13; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.07336065573770492,
+    0.8
+   ],
+   "what": "Youden point EAS L=4096 seed 13"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=14; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.0680327868852459,
+    0.9111111111111111
+   ],
+   "what": "Youden point EAS L=4096 seed 14"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=15; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.05081967213114754,
+    0.7555555555555555
+   ],
+   "what": "Youden point EAS L=4096 seed 15"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=16; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.07704918032786885,
+    0.8222222222222222
+   ],
+   "what": "Youden point EAS L=4096 seed 16"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=17; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.07295081967213114,
+    0.6666666666666666
+   ],
+   "what": "Youden point EAS L=4096 seed 17"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=18; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.07540983606557378,
+    0.8444444444444444
+   ],
+   "what": "Youden point EAS L=4096 seed 18"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=4096, objective=Youden, t=1032193, seed=19; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.07418032786885245,
+    0.7777777777777778
+   ],
+   "what": "Youden point EAS L=4096 seed 19"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=0; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.12991803278688524,
+    0.8888888888888888
+   ],
+   "what": "Youden point EAS L=8192 seed 0"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=1; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.12008196721311476,
+    0.8
+   ],
+   "what": "Youden point EAS L=8192 seed 1"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=2; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.13688524590163934,
+    0.7777777777777778
+   ],
+   "what": "Youden point EAS L=8192 seed 2"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=3; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.15245901639344261,
+    0.8222222222222222
+   ],
+   "what": "Youden point EAS L=8192 seed 3"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=4; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.14672131147540984,
+    0.6666666666666666
+   ],
+   "what": "Youden point EAS L=8192 seed 4"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=5; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.14344262295081966,
+    0.7555555555555555
+   ],
+   "what": "Youden point EAS L=8192 seed 5"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=6; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.13852459016393442,
+    0.8444444444444444
+   ],
+   "what": "Youden point EAS L=8192 seed 6"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=7; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.13401639344262295,
+    0.6666666666666666
+   ],
+   "what": "Youden point EAS L=8192 seed 7"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=8; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.12622950819672132,
+    0.6888888888888889
+   ],
+   "what": "Youden point EAS L=8192 seed 8"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=9; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.12868852459016394,
+    0.7555555555555555
+   ],
+   "what": "Youden point EAS L=8192 seed 9"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=10; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.13934426229508196,
+    0.8444444444444444
+   ],
+   "what": "Youden point EAS L=8192 seed 10"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=11; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.12786885245901639,
+    0.8
+   ],
+   "what": "Youden point EAS L=8192 seed 11"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=12; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.07868852459016394,
+    0.4222222222222222
+   ],
+   "what": "Youden point EAS L=8192 seed 12"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=13; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.13975409836065575,
+    0.8
+   ],
+   "what": "Youden point EAS L=8192 seed 13"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=14; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.12295081967213115,
+    0.8222222222222222
+   ],
+   "what": "Youden point EAS L=8192 seed 14"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=15; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.10532786885245901,
+    0.7333333333333333
+   ],
+   "what": "Youden point EAS L=8192 seed 15"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=16; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.13237704918032786,
+    0.8444444444444444
+   ],
+   "what": "Youden point EAS L=8192 seed 16"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=17; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.10450819672131148,
+    0.6
+   ],
+   "what": "Youden point EAS L=8192 seed 17"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=18; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.1487704918032787,
+    0.8666666666666667
+   ],
+   "what": "Youden point EAS L=8192 seed 18"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=EAS, L=8192, objective=Youden, t=1032193, seed=19; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.12540983606557377,
+    0.8
+   ],
+   "what": "Youden point EAS L=8192 seed 19"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=0; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.052912621359223304,
+    0.7333333333333333
+   ],
+   "what": "Youden point ALL L=4096 seed 0"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=1; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.01634304207119741,
+    0.7333333333333333
+   ],
+   "what": "Youden point ALL L=4096 seed 1"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=2; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.033737864077669905,
+    0.6888888888888889
+   ],
+   "what": "Youden point ALL L=4096 seed 2"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=3; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.049676898222940226,
+    0.8
+   ],
+   "what": "Youden point ALL L=4096 seed 3"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=4; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.043664245359160615,
+    0.8888888888888888
+   ],
+   "what": "Youden point ALL L=4096 seed 4"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=5; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.026034063260340634,
+    0.7333333333333333
+   ],
+   "what": "Youden point ALL L=4096 seed 5"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=6; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.03443815683104284,
+    0.7555555555555555
+   ],
+   "what": "Youden point ALL L=4096 seed 6"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=7; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.03319903303787268,
+    0.7777777777777778
+   ],
+   "what": "Youden point ALL L=4096 seed 7"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=8; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.02896440129449838,
+    0.7777777777777778
+   ],
+   "what": "Youden point ALL L=4096 seed 8"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=9; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.037864077669902914,
+    0.9555555555555556
+   ],
+   "what": "Youden point ALL L=4096 seed 9"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=10; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.05444264943457189,
+    0.9111111111111111
+   ],
+   "what": "Youden point ALL L=4096 seed 10"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=11; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.05877122069523039,
+    0.8666666666666667
+   ],
+   "what": "Youden point ALL L=4096 seed 11"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=12; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.02923076923076923,
+    0.8
+   ],
+   "what": "Youden point ALL L=4096 seed 12"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=13; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.058752025931928686,
+    0.8666666666666667
+   ],
+   "what": "Youden point ALL L=4096 seed 13"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=14; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.038965238480194016,
+    0.8666666666666667
+   ],
+   "what": "Youden point ALL L=4096 seed 14"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=15; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.0322061191626409,
+    0.8
+   ],
+   "what": "Youden point ALL L=4096 seed 15"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=16; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.022679580306698952,
+    0.8666666666666667
+   ],
+   "what": "Youden point ALL L=4096 seed 16"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=17; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.03519870235198702,
+    0.8
+   ],
+   "what": "Youden point ALL L=4096 seed 17"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=18; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.04914703493095045,
+    0.8222222222222222
+   ],
+   "what": "Youden point ALL L=4096 seed 18"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=4096, objective=Youden, t=1032193, seed=19; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.02775974025974026,
+    0.8222222222222222
+   ],
+   "what": "Youden point ALL L=4096 seed 19"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=0; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.07542033626901522,
+    0.7777777777777778
+   ],
+   "what": "Youden point ALL L=8192 seed 0"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=1; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.03704,
+    0.6444444444444445
+   ],
+   "what": "Youden point ALL L=8192 seed 1"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=2; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.0588,
+    0.7111111111111111
+   ],
+   "what": "Youden point ALL L=8192 seed 2"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=3; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.08302642113690953,
+    0.8222222222222222
+   ],
+   "what": "Youden point ALL L=8192 seed 3"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=4; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.06472,
+    0.6888888888888889
+   ],
+   "what": "Youden point ALL L=8192 seed 4"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=5; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.06352,
+    0.7555555555555555
+   ],
+   "what": "Youden point ALL L=8192 seed 5"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=6; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.06312,
+    0.8
+   ],
+   "what": "Youden point ALL L=8192 seed 6"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=7; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.0877502001601281,
+    0.8444444444444444
+   ],
+   "what": "Youden point ALL L=8192 seed 7"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=8; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.05828662930344276,
+    0.7777777777777778
+   ],
+   "what": "Youden point ALL L=8192 seed 8"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=9; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.06984,
+    0.9333333333333333
+   ],
+   "what": "Youden point ALL L=8192 seed 9"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=10; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.09512,
+    0.9111111111111111
+   ],
+   "what": "Youden point ALL L=8192 seed 10"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=11; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.08312,
+    0.8666666666666667
+   ],
+   "what": "Youden point ALL L=8192 seed 11"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=12; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.050360288230584464,
+    0.6888888888888889
+   ],
+   "what": "Youden point ALL L=8192 seed 12"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=13; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.09248,
+    0.7555555555555555
+   ],
+   "what": "Youden point ALL L=8192 seed 13"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=14; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.06277021617293835,
+    0.7777777777777778
+   ],
+   "what": "Youden point ALL L=8192 seed 14"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=15; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.0584,
+    0.8222222222222222
+   ],
+   "what": "Youden point ALL L=8192 seed 15"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=16; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.058606885508406724,
+    0.8888888888888888
+   ],
+   "what": "Youden point ALL L=8192 seed 16"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=17; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.0689351481184948,
+    0.8
+   ],
+   "what": "Youden point ALL L=8192 seed 17"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=18; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.08134507606084868,
+    0.8222222222222222
+   ],
+   "what": "Youden point ALL L=8192 seed 18"
+  },
+  {
+   "figure": "F2b",
+   "key": "config=PLA2G6_M4_m2_p100, tier=ALL, L=8192, objective=Youden, t=1032193, seed=19; columns test_FPR, test_TPR",
+   "source": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+   "value": [
+    0.05684547638110488,
+    0.8444444444444444
+   ],
+   "what": "Youden point ALL L=8192 seed 19"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 1.259201,
+   "what": "bfv_on JPT L=4096 N=51 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 1.2909739999999998,
+   "what": "bfv_on_dec JPT L=4096 N=51 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.065655,
+   "what": "pai_on JPT L=4096 N=51 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.43554779999999993,
+   "what": "pai_on_dec JPT L=4096 N=51 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 106.170748,
+   "what": "pai_total JPT L=4096 N=51 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 2.4642619999999997,
+   "what": "bfv_on JPT L=4096 N=104 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 2.5290539999999995,
+   "what": "bfv_on_dec JPT L=4096 N=104 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.0989496,
+   "what": "pai_on JPT L=4096 N=104 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.8532408,
+   "what": "pai_on_dec JPT L=4096 N=104 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 107.94339660000001,
+   "what": "pai_total JPT L=4096 N=104 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 5.828632,
+   "what": "bfv_on EAS L=4096 N=253 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 5.985491999999999,
+   "what": "bfv_on_dec EAS L=4096 N=253 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.09486069999999999,
+   "what": "pai_on EAS L=4096 N=253 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 1.9431521999999999,
+   "what": "pai_on_dec EAS L=4096 N=253 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 113.2443556,
+   "what": "pai_total EAS L=4096 N=253 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 11.512527,
+   "what": "bfv_on EAS L=4096 N=504 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 11.825007,
+   "what": "bfv_on_dec EAS L=4096 N=504 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.1554019,
+   "what": "pai_on EAS L=4096 N=504 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 3.8373739000000002,
+   "what": "pai_on_dec EAS L=4096 N=504 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 121.55413730000001,
+   "what": "pai_total EAS L=4096 N=504 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 28.180498,
+   "what": "bfv_on ALL L=4096 N=1245 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 28.947418,
+   "what": "bfv_on_dec ALL L=4096 N=1245 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.2335254,
+   "what": "pai_on ALL L=4096 N=1245 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 9.2677434,
+   "what": "pai_on_dec ALL L=4096 N=1245 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 145.47795810000002,
+   "what": "pai_total ALL L=4096 N=1245 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 55.990813,
+   "what": "bfv_on ALL L=4096 N=2478 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 57.517261,
+   "what": "bfv_on_dec ALL L=4096 N=2478 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.43154519999999996,
+   "what": "pai_on ALL L=4096 N=2478 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 18.4129044,
+   "what": "pai_on_dec ALL L=4096 N=2478 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 186.1051848,
+   "what": "pai_total ALL L=4096 N=2478 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 1.326589,
+   "what": "bfv_on JPT L=8192 N=51 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 1.35826,
+   "what": "bfv_on_dec JPT L=8192 N=51 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.1259464,
+   "what": "pai_on JPT L=8192 N=51 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.4983127,
+   "what": "pai_on_dec JPT L=8192 N=51 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 210.0236172,
+   "what": "pai_total JPT L=8192 N=51 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 2.6007089999999997,
+   "what": "bfv_on JPT L=8192 N=104 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 2.6652929999999997,
+   "what": "bfv_on_dec JPT L=8192 N=104 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.1856986,
+   "what": "pai_on JPT L=8192 N=104 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.9450337999999999,
+   "what": "pai_on_dec JPT L=8192 N=104 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 211.82063520000003,
+   "what": "pai_total JPT L=8192 N=104 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 6.142874,
+   "what": "bfv_on EAS L=8192 N=253 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 6.299481,
+   "what": "bfv_on_dec EAS L=8192 N=253 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.1617038,
+   "what": "pai_on EAS L=8192 N=253 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 1.9967633999999999,
+   "what": "pai_on_dec EAS L=8192 N=253 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 218.34788919999997,
+   "what": "pai_total EAS L=8192 N=253 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 12.137507,
+   "what": "bfv_on EAS L=8192 N=504 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 12.449483,
+   "what": "bfv_on_dec EAS L=8192 N=504 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.2555778,
+   "what": "pai_on EAS L=8192 N=504 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 3.9111906,
+   "what": "pai_on_dec EAS L=8192 N=504 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 226.6844526,
+   "what": "pai_total EAS L=8192 N=504 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 30.094969999999996,
+   "what": "bfv_on ALL L=8192 N=1258 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 30.872413999999996,
+   "what": "bfv_on_dec ALL L=8192 N=1258 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.37462690000000004,
+   "what": "pai_on ALL L=8192 N=1258 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 9.5483403,
+   "what": "pai_on_dec ALL L=8192 N=1258 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 250.31822530000002,
+   "what": "pai_total ALL L=8192 N=1258 (test)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 59.77950500000001,
+   "what": "bfv_on ALL L=8192 N=2503 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+   "value": 61.326359000000004,
+   "what": "bfv_on_dec ALL L=8192 N=2503 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 0.6785314000000001,
+   "what": "pai_on ALL L=8192 N=2503 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 18.9311583,
+   "what": "pai_on_dec ALL L=8192 N=2503 (tier)"
+  },
+  {
+   "figure": "F3",
+   "key": "N x mean of the per-operation means (same formulas as T3 part B), seconds",
+   "source": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+   "value": 291.46858779999997,
+   "what": "pai_total ALL L=8192 N=2503 (tier)"
+  },
+  {
+   "figure": "F4",
+   "key": "sum n_queries where c_exact_all == 1 and w_from_max_ok_pct_{t1032193,t65537,a2} == c_exact_from_max_pct == 100 / sum n_queries",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": [
+    1500,
+    1500
+   ],
+   "what": "queries with c_i exact for every record / all attacks"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=4096, db=1RS(H1,H2,H3), query_kind=noncase_REAL; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 0.0,
+   "what": "c_ilp__ones_proven_pct JPT L=4096 db=1RS(H1,H2,H3) noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=4096, db=1RS(H1,H2,H3), query_kind=case_SYNTHETIC; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 0.0,
+   "what": "c_ilp__ones_proven_pct JPT L=4096 db=1RS(H1,H2,H3) case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=4096, db=full, query_kind=noncase_REAL; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 0.0,
+   "what": "c_ilp__ones_proven_pct JPT L=4096 db=full noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=4096, db=full, query_kind=case_SYNTHETIC; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 0.0,
+   "what": "c_ilp__ones_proven_pct JPT L=4096 db=full case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=8192, db=1RS(H1,H2,H3), query_kind=noncase_REAL; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 0.0,
+   "what": "c_ilp__ones_proven_pct JPT L=8192 db=1RS(H1,H2,H3) noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=8192, db=1RS(H1,H2,H3), query_kind=case_SYNTHETIC; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 0.0,
+   "what": "c_ilp__ones_proven_pct JPT L=8192 db=1RS(H1,H2,H3) case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=8192, db=full, query_kind=noncase_REAL; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 0.0,
+   "what": "c_ilp__ones_proven_pct JPT L=8192 db=full noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=8192, db=full, query_kind=case_SYNTHETIC; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 0.0,
+   "what": "c_ilp__ones_proven_pct JPT L=8192 db=full case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=4096, db=1RS(H1,H2,H3), query_kind=noncase_REAL; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 0.0,
+   "what": "c_ilp__ones_proven_pct EAS L=4096 db=1RS(H1,H2,H3) noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=4096, db=1RS(H1,H2,H3), query_kind=case_SYNTHETIC; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 1.45,
+   "what": "c_ilp__ones_proven_pct EAS L=4096 db=1RS(H1,H2,H3) case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=4096, db=full, query_kind=noncase_REAL; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 16.07,
+   "what": "c_ilp__ones_proven_pct EAS L=4096 db=full noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=4096, db=full, query_kind=case_SYNTHETIC; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 21.74,
+   "what": "c_ilp__ones_proven_pct EAS L=4096 db=full case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=8192, db=1RS(H1,H2,H3), query_kind=noncase_REAL; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 0.0,
+   "what": "c_ilp__ones_proven_pct EAS L=8192 db=1RS(H1,H2,H3) noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=8192, db=1RS(H1,H2,H3), query_kind=case_SYNTHETIC; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 0.0,
+   "what": "c_ilp__ones_proven_pct EAS L=8192 db=1RS(H1,H2,H3) case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=8192, db=full, query_kind=noncase_REAL; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 1.69,
+   "what": "c_ilp__ones_proven_pct EAS L=8192 db=full noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=8192, db=full, query_kind=case_SYNTHETIC; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 7.02,
+   "what": "c_ilp__ones_proven_pct EAS L=8192 db=full case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=4096, db=1RS(H1,H2,H3), query_kind=noncase_REAL; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 68.24,
+   "what": "c_ilp__ones_proven_pct ALL L=4096 db=1RS(H1,H2,H3) noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=4096, db=1RS(H1,H2,H3), query_kind=case_SYNTHETIC; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 76.69,
+   "what": "c_ilp__ones_proven_pct ALL L=4096 db=1RS(H1,H2,H3) case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=4096, db=full, query_kind=noncase_REAL; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 85.25,
+   "what": "c_ilp__ones_proven_pct ALL L=4096 db=full noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=4096, db=full, query_kind=case_SYNTHETIC; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 90.24,
+   "what": "c_ilp__ones_proven_pct ALL L=4096 db=full case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=8192, db=1RS(H1,H2,H3), query_kind=noncase_REAL; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 57.52,
+   "what": "c_ilp__ones_proven_pct ALL L=8192 db=1RS(H1,H2,H3) noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=8192, db=1RS(H1,H2,H3), query_kind=case_SYNTHETIC; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 58.82,
+   "what": "c_ilp__ones_proven_pct ALL L=8192 db=1RS(H1,H2,H3) case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=8192, db=full, query_kind=noncase_REAL; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 80.22,
+   "what": "c_ilp__ones_proven_pct ALL L=8192 db=full noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=8192, db=full, query_kind=case_SYNTHETIC; column c_ilp__ones_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 86.88,
+   "what": "c_ilp__ones_proven_pct ALL L=8192 db=full case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=4096, db=1RS(H1,H2,H3), query_kind=noncase_REAL; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 54.57,
+   "what": "c_ilp__zeros_poly_proven_pct JPT L=4096 db=1RS(H1,H2,H3) noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=4096, db=1RS(H1,H2,H3), query_kind=case_SYNTHETIC; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 43.92,
+   "what": "c_ilp__zeros_poly_proven_pct JPT L=4096 db=1RS(H1,H2,H3) case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=4096, db=full, query_kind=noncase_REAL; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 59.28,
+   "what": "c_ilp__zeros_poly_proven_pct JPT L=4096 db=full noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=4096, db=full, query_kind=case_SYNTHETIC; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 49.01,
+   "what": "c_ilp__zeros_poly_proven_pct JPT L=4096 db=full case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=8192, db=1RS(H1,H2,H3), query_kind=noncase_REAL; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 31.35,
+   "what": "c_ilp__zeros_poly_proven_pct JPT L=8192 db=1RS(H1,H2,H3) noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=8192, db=1RS(H1,H2,H3), query_kind=case_SYNTHETIC; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 22.86,
+   "what": "c_ilp__zeros_poly_proven_pct JPT L=8192 db=1RS(H1,H2,H3) case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=8192, db=full, query_kind=noncase_REAL; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 36.12,
+   "what": "c_ilp__zeros_poly_proven_pct JPT L=8192 db=full noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=JPT, L=8192, db=full, query_kind=case_SYNTHETIC; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 27.16,
+   "what": "c_ilp__zeros_poly_proven_pct JPT L=8192 db=full case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=4096, db=1RS(H1,H2,H3), query_kind=noncase_REAL; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 94.22,
+   "what": "c_ilp__zeros_poly_proven_pct EAS L=4096 db=1RS(H1,H2,H3) noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=4096, db=1RS(H1,H2,H3), query_kind=case_SYNTHETIC; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 92.07,
+   "what": "c_ilp__zeros_poly_proven_pct EAS L=4096 db=1RS(H1,H2,H3) case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=4096, db=full, query_kind=noncase_REAL; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 96.94,
+   "what": "c_ilp__zeros_poly_proven_pct EAS L=4096 db=full noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=4096, db=full, query_kind=case_SYNTHETIC; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 96.19,
+   "what": "c_ilp__zeros_poly_proven_pct EAS L=4096 db=full case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=8192, db=1RS(H1,H2,H3), query_kind=noncase_REAL; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 88.97,
+   "what": "c_ilp__zeros_poly_proven_pct EAS L=8192 db=1RS(H1,H2,H3) noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=8192, db=1RS(H1,H2,H3), query_kind=case_SYNTHETIC; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 86.67,
+   "what": "c_ilp__zeros_poly_proven_pct EAS L=8192 db=1RS(H1,H2,H3) case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=8192, db=full, query_kind=noncase_REAL; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 90.85,
+   "what": "c_ilp__zeros_poly_proven_pct EAS L=8192 db=full noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=EAS, L=8192, db=full, query_kind=case_SYNTHETIC; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 89.98,
+   "what": "c_ilp__zeros_poly_proven_pct EAS L=8192 db=full case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=4096, db=1RS(H1,H2,H3), query_kind=noncase_REAL; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 99.89,
+   "what": "c_ilp__zeros_poly_proven_pct ALL L=4096 db=1RS(H1,H2,H3) noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=4096, db=1RS(H1,H2,H3), query_kind=case_SYNTHETIC; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 99.77,
+   "what": "c_ilp__zeros_poly_proven_pct ALL L=4096 db=1RS(H1,H2,H3) case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=4096, db=full, query_kind=noncase_REAL; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 99.99,
+   "what": "c_ilp__zeros_poly_proven_pct ALL L=4096 db=full noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=4096, db=full, query_kind=case_SYNTHETIC; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 99.99,
+   "what": "c_ilp__zeros_poly_proven_pct ALL L=4096 db=full case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=8192, db=1RS(H1,H2,H3), query_kind=noncase_REAL; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 99.37,
+   "what": "c_ilp__zeros_poly_proven_pct ALL L=8192 db=1RS(H1,H2,H3) noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=8192, db=1RS(H1,H2,H3), query_kind=case_SYNTHETIC; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 98.79,
+   "what": "c_ilp__zeros_poly_proven_pct ALL L=8192 db=1RS(H1,H2,H3) case_SYNTHETIC"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=8192, db=full, query_kind=noncase_REAL; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 99.95,
+   "what": "c_ilp__zeros_poly_proven_pct ALL L=8192 db=full noncase_REAL"
+  },
+  {
+   "figure": "F4",
+   "key": "tier=ALL, L=8192, db=full, query_kind=case_SYNTHETIC; column c_ilp__zeros_poly_proven_pct",
+   "source": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+   "value": 99.95,
+   "what": "c_ilp__zeros_poly_proven_pct ALL L=8192 db=full case_SYNTHETIC"
+  }
+ ],
+ "provenance": {
+  "Pillow": "13.0.0",
+  "SOURCE_DATE_EPOCH": "1797120000",
+  "cairosvg": "2.9.1",
+  "consistency_checks": {
+   "bfv_median_formula_vs_json": "checked",
+   "bfv_timing_csv_vs_json": "checked: 936 values (n, median_ms, mean_ms) equal, 12 configurations",
+   "paillier_N_x_mean_vs_v2_report": "checked"
+  },
+  "date_tag": "2026-12-13",
+  "inputs": {
+   "bfv_json": {
+    "path": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07.json",
+    "sha256": "a39f034b1c074e4a9f6cb8d8fe8d660f46dc99e6fd0f3912dd7312e8a8092137"
+   },
+   "bfv_strict_json": {
+    "path": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_2026-12-06/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_strict_2026-12-06.json",
+    "sha256": "654562f80f8c6df567a26361b77f13b52927176e897b93fc99c4533e0ea25026"
+   },
+   "bfv_timing": {
+    "path": "experiments/results/wp4_bfv_singlekey_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4_bfv_singlekey_SYNTHETIC_spikein_REAL_bg_v4_2026-12-07_timing.csv",
+    "sha256": "83b309441e7c15950587362a5d2b50d7e66c6375afdb52959fd47846a00e9820"
+   },
+   "leak1_json": {
+    "path": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06.json",
+    "sha256": "c5d844bf5dfef05b95c5fd139b7403c0c8bcc404cea19be6c2edb988bfcc41e7"
+   },
+   "leak1_summary": {
+    "path": "experiments/results/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_2026-12-06/leak1_c1_keyholder_REAL_bg_SYNTHETIC_spikein_v2_2026-12-06_summary.csv",
+    "sha256": "2fa08bc4929c0ebdc8a5c8ce85318e8833cfd5767dcde2c5959e0b53afde4948"
+   },
+   "paillier_json": {
+    "path": "experiments/results/wp4b_paillier_REAL_bg_SYNTHETIC_spikein_idle_2026-12-07/wp4b_paillier_SYNTHETIC_spikein_REAL_bg_v2_2026-12-07.json",
+    "sha256": "9588afbd294e37da60a53031333563ed64d1ea544de2473d262a1f9386a24b2a"
+   },
+   "wp1b_json": {
+    "path": "experiments/results/wp1b_carrier_REAL_2026-12-01/wp1b_carrier_REAL.json",
+    "sha256": "637f28e1e986978de83f7b9c420538dbedb0ced28a361e7d95e4a1ea27814536"
+   },
+   "wp4a_auc_csv": {
+    "path": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_auc_runs_SYNTHETIC_spikein_REAL_bg.csv",
+    "sha256": "22be6542480150a1d73502a2fdf854608ae7a5732da4f92d1514ace476b6355b"
+   },
+   "wp4a_json": {
+    "path": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg.json",
+    "sha256": "f3fb6bb663abec7b2b288f567dcf974567f7ad2f6d1cd4a14789cd37c1e3edb5"
+   },
+   "wp4a_tau_csv": {
+    "path": "experiments/results/wp4a_plaintext_SYNTHETIC_spikein_REAL_bg_v2_2026-12-06/wp4a_tau_runs_SYNTHETIC_spikein_REAL_bg.csv",
+    "sha256": "3b0acf487130f0d9bdbbd4a0f308f426ff91a4586857eff46e9ce837d63d782b"
+   },
+   "wp6a_json": {
+    "path": "experiments/results/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg_2026-12-07/wp6a_shared_variant_baseline_SYNTHETIC_spikein_REAL_bg.json",
+    "sha256": "27aa683ab5f0121d5c6827508fdb3e9d4fead1e9e008b14866653c418bc3e126"
+   }
+  },
+  "label": "REAL 1000G chr22 background + SYNTHETIC ClinVar spike-in",
+  "machine_conditions": {
+   "bfv": {
+    "MemAvailable_GiB_min_max": [
+     19.6,
+     19.7
+    ],
+    "cpu": "Intel(R) Core(TM) i5-9400 CPU @ 2.90GHz",
+    "cpu_over_wall_pct": 99.92,
+    "cpu_over_wall_pct_min_config": 99.8,
+    "date": "2026-12-07",
+    "governor": "powersave",
+    "host": "dcb691bc7265",
+    "loadavg1_min_max": [
+     0.81,
+     2.38
+    ],
+    "not_idle_reasons": [],
+    "ru_majflt": 0,
+    "swap_free_GiB_min_max_all_samples": [
+     6.641,
+     6.641
+    ],
+    "swap_free_GiB_min_start_end": 6.64,
+    "swap_free_change_GiB_all_samples": 0.0,
+    "swap_total_GiB": 8.0,
+    "swap_total_kib_min": 8388604,
+    "swap_used_GiB_start_end": [
+     1.36,
+     1.36
+    ],
+    "threads": "1",
+    "wall_s": 2058.2
+   },
+   "paillier": {
+    "MemAvailable_GiB_min_max": [
+     19.9,
+     20.0
+    ],
+    "cpu": "Intel(R) Core(TM) i5-9400 CPU @ 2.90GHz",
+    "cpu_over_wall_pct": 99.92,
+    "cpu_over_wall_pct_min_config": 99.89,
+    "date": "2026-12-07",
+    "governor": "powersave",
+    "host": "dcb691bc7265",
+    "loadavg1_min_max": [
+     1.44,
+     1.87
+    ],
+    "not_idle_reasons": [],
+    "ru_majflt": 0,
+    "started": "2026-12-07T01:46:43+09:00",
+    "swap_free_GiB_min_max_all_samples": [
+     6.641,
+     6.642
+    ],
+    "swap_free_GiB_min_start_end": 6.64,
+    "swap_free_change_GiB_all_samples": 0.0002,
+    "swap_total_GiB": 8.0,
+    "swap_total_kib_min": 8388604,
+    "swap_used_GiB_start_end": [
+     1.36,
+     1.36
+    ],
+    "threads": "1",
+    "wall_s": 12273.6
+   }
+  },
+  "matplotlib": "not used",
+  "metadata": "PDF: Title, CreationDate (fixed), Creator/Producer set by cairo, no Author; PNG: Title only; SVG: <title> only",
+  "python": "3.12.3",
+  "script": "scripts/figures/generate_c1_figures_v6.py",
+  "script_sha256": "976407c042cb3407d327535f432478e921bd86e4b843793129e88f7312e27308",
+  "shared_extraction": "scripts/figures/generate_c1_tables_v5.py",
+  "shared_extraction_sha256": "88f2546ed796f409c0dee53ef066a1de11ad362d6cac26e9b532234b2bd52259"
+ }
+}

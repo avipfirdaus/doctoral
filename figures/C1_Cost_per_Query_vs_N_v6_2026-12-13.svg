@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="515.52pt" height="180.00pt" viewBox="0 0 515.52 180.00">
+<title>Cost per query vs number of records (N x mean)</title>
+
+<rect width="100%" height="100%" fill="white"/>
+<line x1="46.00" y1="122.54" x2="246.00" y2="122.54" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="43.50" y1="122.54" x2="46.00" y2="122.54" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="30.88" y="124.94" font-family="Liberation Sans" font-size="8.00">0.1</tspan></text>
+<line x1="46.00" y1="97.74" x2="246.00" y2="97.74" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="43.50" y1="97.74" x2="46.00" y2="97.74" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="37.55" y="100.14" font-family="Liberation Sans" font-size="8.00">1</tspan></text>
+<line x1="46.00" y1="72.95" x2="246.00" y2="72.95" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="43.50" y1="72.95" x2="46.00" y2="72.95" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="33.10" y="75.35" font-family="Liberation Sans" font-size="8.00">10</tspan></text>
+<line x1="46.00" y1="48.16" x2="246.00" y2="48.16" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="43.50" y1="48.16" x2="46.00" y2="48.16" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="28.65" y="50.56" font-family="Liberation Sans" font-size="8.00">100</tspan></text>
+<line x1="56.34" y1="19.00" x2="56.34" y2="130.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="56.34" y1="130.00" x2="56.34" y2="132.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="51.89" y="141.00" font-family="Liberation Sans" font-size="8.00">50</tspan></text>
+<line x1="88.45" y1="19.00" x2="88.45" y2="130.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="88.45" y1="130.00" x2="88.45" y2="132.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="81.77" y="141.00" font-family="Liberation Sans" font-size="8.00">100</tspan></text>
+<line x1="120.55" y1="19.00" x2="120.55" y2="130.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="120.55" y1="130.00" x2="120.55" y2="132.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="113.88" y="141.00" font-family="Liberation Sans" font-size="8.00">200</tspan></text>
+<line x1="163.00" y1="19.00" x2="163.00" y2="130.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="163.00" y1="130.00" x2="163.00" y2="132.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="156.33" y="141.00" font-family="Liberation Sans" font-size="8.00">500</tspan></text>
+<line x1="195.11" y1="19.00" x2="195.11" y2="130.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="195.11" y1="130.00" x2="195.11" y2="132.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="185.10" y="141.00" font-family="Liberation Sans" font-size="8.00">1,000</tspan></text>
+<line x1="227.22" y1="19.00" x2="227.22" y2="130.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="227.22" y1="130.00" x2="227.22" y2="132.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="217.21" y="141.00" font-family="Liberation Sans" font-size="8.00">2,000</tspan></text>
+<rect x="46.00" y="19.00" width="200.00" height="111.00" rx="0" fill="none" stroke="#000000" stroke-width="0.7"/>
+<text fill="#000000" xml:space="preserve"><tspan x="93.61" y="152.00" font-family="Liberation Sans" font-size="8.00">records scanned per query, N</tspan></text>
+<g transform="rotate(-90 23.05 74.50)"><text fill="#000000" xml:space="preserve"><tspan x="-9.85" y="74.50" font-family="Liberation Sans" font-size="8.00">seconds per query</tspan></text></g>
+<text fill="#000000" xml:space="preserve"><tspan x="46.00" y="12.00" font-family="Liberation Sans" font-size="8.00" font-weight="bold">(a) L = 4096</tspan></text>
+<polyline points="57.25,94.99 90.26,87.75" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="57.25" cy="94.99" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="90.26" cy="87.75" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polyline points="57.25,127.07 90.26,122.65" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="1.2,1.8" stroke-linejoin="round"/>
+<rect x="55.18" y="125.00" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="88.19" y="120.58" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polyline points="57.25,106.69 90.26,99.45" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="4,2" stroke-linejoin="round"/>
+<polygon points="57.25,103.93 59.55,106.69 57.25,109.45 54.95,106.69" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<polygon points="90.26,96.69 92.56,99.45 90.26,102.21 87.96,99.45" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<polyline points="57.25,47.51 90.26,47.34" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="6,2,1.5,2" stroke-linejoin="round"/>
+<polygon points="57.25,44.87 54.95,49.24 59.55,49.24" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="90.26,44.69 87.96,49.06 92.56,49.06" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="66.42" y="30.00" font-family="Liberation Sans" font-size="8.00" font-weight="bold">JPT</tspan></text>
+<polyline points="131.44,78.48 163.37,71.15" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="131.44" cy="78.48" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="163.37" cy="71.15" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polyline points="131.44,123.10 163.37,117.79" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="1.2,1.8" stroke-linejoin="round"/>
+<rect x="129.37" y="121.03" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="161.30" y="115.72" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polyline points="131.44,90.59 163.37,83.26" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="4,2" stroke-linejoin="round"/>
+<polygon points="131.44,87.83 133.74,90.59 131.44,93.35 129.14,90.59" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<polygon points="163.37,80.50 165.67,83.26 163.37,86.02 161.07,83.26" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<polyline points="131.44,46.82 163.37,46.06" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="6,2,1.5,2" stroke-linejoin="round"/>
+<polygon points="131.44,44.17 129.14,48.54 133.74,48.54" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="163.37,43.41 161.07,47.78 165.67,47.78" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="139.18" y="30.00" font-family="Liberation Sans" font-size="8.00" font-weight="bold">EAS</tspan></text>
+<polyline points="205.26,61.51 237.14,54.11" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="205.26" cy="61.51" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="237.14" cy="54.11" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polyline points="205.26,113.40 237.14,106.79" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="1.2,1.8" stroke-linejoin="round"/>
+<rect x="203.19" y="111.33" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="235.07" y="104.72" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polyline points="205.26,73.77 237.14,66.38" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="4,2" stroke-linejoin="round"/>
+<polygon points="205.26,71.01 207.56,73.77 205.26,76.53 202.96,73.77" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<polygon points="237.14,63.62 239.44,66.38 237.14,69.14 234.84,66.38" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<polyline points="205.26,44.12 237.14,41.47" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="6,2,1.5,2" stroke-linejoin="round"/>
+<polygon points="205.26,41.48 202.96,45.85 207.56,45.85" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="237.14,38.83 234.84,43.20 239.44,43.20" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="213.43" y="30.00" font-family="Liberation Sans" font-size="8.00" font-weight="bold">ALL</tspan></text>
+<line x1="292.00" y1="122.54" x2="492.00" y2="122.54" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="289.50" y1="122.54" x2="292.00" y2="122.54" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="276.88" y="124.94" font-family="Liberation Sans" font-size="8.00">0.1</tspan></text>
+<line x1="292.00" y1="97.74" x2="492.00" y2="97.74" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="289.50" y1="97.74" x2="292.00" y2="97.74" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="283.55" y="100.14" font-family="Liberation Sans" font-size="8.00">1</tspan></text>
+<line x1="292.00" y1="72.95" x2="492.00" y2="72.95" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="289.50" y1="72.95" x2="292.00" y2="72.95" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="279.10" y="75.35" font-family="Liberation Sans" font-size="8.00">10</tspan></text>
+<line x1="292.00" y1="48.16" x2="492.00" y2="48.16" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="289.50" y1="48.16" x2="292.00" y2="48.16" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="274.65" y="50.56" font-family="Liberation Sans" font-size="8.00">100</tspan></text>
+<line x1="302.34" y1="19.00" x2="302.34" y2="130.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="302.34" y1="130.00" x2="302.34" y2="132.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="297.89" y="141.00" font-family="Liberation Sans" font-size="8.00">50</tspan></text>
+<line x1="334.45" y1="19.00" x2="334.45" y2="130.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="334.45" y1="130.00" x2="334.45" y2="132.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="327.77" y="141.00" font-family="Liberation Sans" font-size="8.00">100</tspan></text>
+<line x1="366.55" y1="19.00" x2="366.55" y2="130.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="366.55" y1="130.00" x2="366.55" y2="132.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="359.88" y="141.00" font-family="Liberation Sans" font-size="8.00">200</tspan></text>
+<line x1="409.00" y1="19.00" x2="409.00" y2="130.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="409.00" y1="130.00" x2="409.00" y2="132.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="402.33" y="141.00" font-family="Liberation Sans" font-size="8.00">500</tspan></text>
+<line x1="441.11" y1="19.00" x2="441.11" y2="130.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="441.11" y1="130.00" x2="441.11" y2="132.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="431.10" y="141.00" font-family="Liberation Sans" font-size="8.00">1,000</tspan></text>
+<line x1="473.22" y1="19.00" x2="473.22" y2="130.00" stroke="#D0D0D0" stroke-width="0.4"/>
+<line x1="473.22" y1="130.00" x2="473.22" y2="132.50" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="463.21" y="141.00" font-family="Liberation Sans" font-size="8.00">2,000</tspan></text>
+<rect x="292.00" y="19.00" width="200.00" height="111.00" rx="0" fill="none" stroke="#000000" stroke-width="0.7"/>
+<text fill="#000000" xml:space="preserve"><tspan x="339.61" y="152.00" font-family="Liberation Sans" font-size="8.00">records scanned per query, N</tspan></text>
+<text fill="#000000" xml:space="preserve"><tspan x="292.00" y="12.00" font-family="Liberation Sans" font-size="8.00" font-weight="bold">(b) L = 8192</tspan></text>
+<polyline points="303.25,94.45 336.26,87.19" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="303.25" cy="94.45" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="336.26" cy="87.19" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polyline points="303.25,120.05 336.26,115.87" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="1.2,1.8" stroke-linejoin="round"/>
+<rect x="301.18" y="117.98" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="334.19" y="113.80" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polyline points="303.25,105.24 336.26,98.35" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="4,2" stroke-linejoin="round"/>
+<polygon points="303.25,102.48 305.55,105.24 303.25,108.00 300.95,105.24" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<polygon points="336.26,95.59 338.56,98.35 336.26,101.11 333.96,98.35" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<polyline points="303.25,40.17 336.26,40.08" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="6,2,1.5,2" stroke-linejoin="round"/>
+<polygon points="303.25,37.52 300.95,41.89 305.55,41.89" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="336.26,37.43 333.96,41.80 338.56,41.80" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="312.42" y="30.00" font-family="Liberation Sans" font-size="8.00" font-weight="bold">JPT</tspan></text>
+<polyline points="377.44,77.93 409.37,70.59" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="377.44" cy="77.93" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="409.37" cy="70.59" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polyline points="377.44,117.36 409.37,112.43" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="1.2,1.8" stroke-linejoin="round"/>
+<rect x="375.37" y="115.29" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="407.30" y="110.36" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polyline points="377.44,90.30 409.37,83.06" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="4,2" stroke-linejoin="round"/>
+<polygon points="377.44,87.54 379.74,90.30 377.44,93.06 375.14,90.30" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<polygon points="409.37,80.30 411.67,83.06 409.37,85.82 407.07,83.06" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<polyline points="377.44,39.75 409.37,39.35" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="6,2,1.5,2" stroke-linejoin="round"/>
+<polygon points="377.44,37.11 375.14,41.48 379.74,41.48" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="409.37,36.70 407.07,41.07 411.67,41.07" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="385.18" y="30.00" font-family="Liberation Sans" font-size="8.00" font-weight="bold">EAS</tspan></text>
+<polyline points="451.74,60.81 483.61,53.42" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="451.74" cy="60.81" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<circle cx="483.61" cy="53.42" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polyline points="451.74,108.32 483.61,101.92" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="1.2,1.8" stroke-linejoin="round"/>
+<rect x="449.67" y="106.25" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<rect x="481.54" y="99.85" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<polyline points="451.74,73.45 483.61,66.08" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="4,2" stroke-linejoin="round"/>
+<polygon points="451.74,70.69 454.04,73.45 451.74,76.21 449.44,73.45" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<polygon points="483.61,63.32 485.91,66.08 483.61,68.84 481.31,66.08" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<polyline points="451.74,38.28 483.61,36.64" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="6,2,1.5,2" stroke-linejoin="round"/>
+<polygon points="451.74,35.63 449.44,40.00 454.04,40.00" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<polygon points="483.61,34.00 481.31,38.37 485.91,38.37" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="459.90" y="30.00" font-family="Liberation Sans" font-size="8.00" font-weight="bold">ALL</tspan></text>
+<polyline points="46.00,161.20 64.00,161.20" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="55.00" cy="161.20" r="2.30" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="69.00" y="164.00" font-family="Liberation Sans" font-size="8.00">BFV online + decryption</tspan></text>
+<polyline points="292.00,161.20 310.00,161.20" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="1.2,1.8" stroke-linejoin="round"/>
+<rect x="298.93" y="159.13" width="4.14" height="4.14" rx="0" fill="white" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="315.00" y="164.00" font-family="Liberation Sans" font-size="8.00">Paillier online (factors precomputed)</tspan></text>
+<polyline points="46.00,173.20 64.00,173.20" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="4,2" stroke-linejoin="round"/>
+<polygon points="55.00,170.44 57.30,173.20 55.00,175.96 52.70,173.20" fill="#9A9A9A" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="69.00" y="176.00" font-family="Liberation Sans" font-size="8.00">Paillier online + decryption (factors precomputed)</tspan></text>
+<polyline points="292.00,173.20 310.00,173.20" fill="none" stroke="#000000" stroke-width="0.9" stroke-dasharray="6,2,1.5,2" stroke-linejoin="round"/>
+<polygon points="301.00,170.55 298.70,174.92 303.30,174.92" fill="#000000" stroke="#000000" stroke-width="0.6"/>
+<text fill="#000000" xml:space="preserve"><tspan x="315.00" y="176.00" font-family="Liberation Sans" font-size="8.00">Paillier, no precomputation</tspan></text>
+</svg>
